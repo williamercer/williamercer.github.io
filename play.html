@@ -4199,6 +4199,8 @@ let fineOpen=false;
 function setLine(on){S.aim=on;save();const b=$('#line');b.setAttribute('aria-pressed',on);$('#lnState').textContent=on?'On':'Off';beep(on?700:420,.06,'triangle',.05)}
 function render(){
   renderTry();
+  // the leaderboard sits right under the scores; in Levels mode the level picker goes first
+  {const lb=$('#lbCard'),lv=$('#lvCard'),lvFirst=isLevels()&&!tryOn;if(lvFirst!==(lv.nextElementSibling===lb))lb.parentNode.insertBefore(lvFirst?lv:lb,lvFirst?lb:lv)}
   {const el=$('#bank'),c=S.coins|0,prev=+el.dataset.c;
     $('#bankN').textContent=c>=100000?Math.floor(c/1000)+'k':c>=10000?(c/1000).toFixed(1).replace(/\.0$/,'')+'k':c.toLocaleString();
     $('#bankL').textContent=S.wk==='levels'?'levels':'endless';
