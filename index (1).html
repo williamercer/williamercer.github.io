@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loophole</title>
+<meta name="claude:search" content="The home page for Loophole, a one-tap arcade game where a small round creature called Loopy orbits glowing rings and you tap to fling it onto the next one. It covers the four modes (Endless, Time Trial, a daily challenge and 100 levels on each of 27 maps), the worlds and their creatures, power-ups, the store, player levels, missions, badges, upgrades, gift boxes, Loophole+, settings and controls, and links to the game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sea:#0f3a40;--deep:#0a272c;--card:#14484f;--ink:#eaf7f2;--mute:#a9cfc6;--mint:#bdf2e1;--coral:#ff7a59;--gold:#ffd166;--night:#110e30;--neon:#7fe9ff;--lilac:#b6b2e0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lede{color:var(--mute);max-width:62ch;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:16px;font:800 18px Nunito,sans-serif;text-decoration:none;background:var(--coral);color:#2a0d05}
+.btn.alt{background:#ffffff14;color:var(--ink)}
+.btn svg{width:20px;height:20px}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:#0a272cee;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff12}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;font:700 28px Fredoka,sans-serif;text-decoration:none;letter-spacing:.5px}
+.logo svg{width:24px;height:24px;margin:0 1px}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-right:auto}
+.links a{color:var(--mute);text-decoration:none;font-weight:800;font-size:15px;padding:8px 2px}
+.links a:hover{color:var(--ink)}
+nav .btn{min-height:44px;font-size:16px;padding:0 18px}
+@media(max-width:760px){.links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--night) 0%,#1a2a5a 34%,#155160 60%,var(--sea) 100%);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(56px,9vw,104px);letter-spacing:1px;display:flex;align-items:center;flex-wrap:wrap}
+.hero h1 svg{width:.82em;height:.82em;margin:0 .02em}
+.hero .tag{font:700 clamp(22px,2.6vw,30px)/1.2 Fredoka,sans-serif;color:var(--mint);margin-top:10px}
+.hero .lede{color:#d6ece6}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px;color:var(--mute);font-size:15px}
+.facts b{display:block;font:700 30px Fredoka,sans-serif;color:var(--gold)}
+.art{width:100%;height:auto;display:block;align-self:end}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:520px;margin:0 auto}}
+
+/* how to play */
+.how{background:var(--sea)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.step{background:var(--card);border-radius:22px;padding:20px}
+.step svg{width:100%;height:auto;max-height:130px;display:block;margin-bottom:14px;background:#0a272c;border-radius:14px}
+.step p{color:var(--mute);margin-top:6px;font-size:16px}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* modes */
+.modes{background:var(--deep)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.mode{border-radius:26px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:12px}
+.mode.e{background:var(--card)}
+.mode.t{background:var(--gold);color:#2b1a00}
+.mode.t p,.mode.t li{color:#4a3300}
+.mode ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.mode .btn{align-self:flex-start;margin-top:auto}
+.mode.t .btn{background:#2b1a00;color:var(--gold)}
+.mode.d{background:#2a1f5a}
+.mode.d p,.mode.d li{color:#d6d0ff}
+.mode.d .btn{background:var(--neon);color:#06202a}
+.mode.l{background:#1d5a3a}
+.mode.l p,.mode.l li{color:#cdeedb}
+.mode.l .btn{background:var(--mint);color:#06281a}
+/* levels */
+.levels{background:linear-gradient(180deg,#0a272c,#12333a)}
+.lvwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
+@media(max-width:860px){.lvwrap{grid-template-columns:minmax(0,1fr)}}
+.lvgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;background:var(--card);border-radius:22px;padding:16px}
+.lvgrid span{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font:700 clamp(10px,1.3vw,13px) Fredoka,sans-serif;background:#ffffff0d;color:var(--mute)}
+.lvgrid span.w{background:#ffd16633;color:var(--gold)}
+.lvgrid span.n{background:var(--gold);color:#2b1a00}
+.lvgrid span.b{outline:2px solid #ff5d73;outline-offset:-2px;color:#ff9aa8}
+.lvlist{display:grid;gap:10px}
+.lvlist .g{background:#ffffff0a;border-radius:16px;padding:14px 16px}
+.lvlist .g b{font:700 19px Fredoka,sans-serif;display:block;margin-bottom:2px}
+.lvlist .g p{color:var(--mute);font-size:15px}
+.rk{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rk span{background:#ffffff14;border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px}
+/* all worlds */
+.allw{background:var(--deep)}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:26px}
+.mp{border-radius:18px;padding:14px;min-height:110px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff1a}
+.mp i{position:absolute;right:-14px;top:-14px;width:70px;height:70px;border-radius:50%;border:6px solid;opacity:.85}
+.mp b{font:700 18px/1.1 Fredoka,sans-serif;text-shadow:0 1px 3px #0008}
+.mp small{font-weight:800;font-size:13px;opacity:.9;text-shadow:0 1px 3px #0008}
+.mp.lt b,.mp.lt small{text-shadow:none}
+.mp.lt small{opacity:1}
+.mp.lt em{background:#ffffffaa}
+.mp em{position:absolute;left:12px;top:10px;font-style:normal;font:700 12px Nunito,sans-serif;background:#0007;border-radius:999px;padding:2px 8px}
+/* progress */
+.prog{background:#14484f}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:960px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pg{grid-template-columns:minmax(0,1fr)}}
+.pg>div{background:#0a272c88;border-radius:20px;padding:18px}
+.pg svg{width:42px;height:42px;display:block;margin-bottom:8px}
+.pg b{font:700 21px Fredoka,sans-serif;display:block;margin-bottom:4px}
+.pg p{color:var(--mute);font-size:15px}
+.xpbar{height:12px;border-radius:999px;background:#ffffff1a;overflow:hidden;margin-top:12px}
+.xpbar i{display:block;height:100%;width:62%;border-radius:999px;background:linear-gradient(90deg,#ffd166,#ff9f43)}
+/* settings */
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sets span{background:#ffffff10;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px}
+.flag{height:24px;width:192px;border-radius:5px;background:repeating-conic-gradient(#2b1a00 0 25%,#fff7dc 0 50%) 0 0/24px 24px}
+@media(max-width:760px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* worlds */
+.worlds{padding:0}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.world{padding:clamp(40px,6vw,80px) max(5vw,16px);display:grid;gap:14px;align-content:start}
+.world.o{background:var(--sea)}
+.world.s{background:var(--night)}
+.world.s .lede{color:var(--lilac)}
+.world svg{width:100%;height:auto;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#ffffff14;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+.world.s .chips span{background:#7fe9ff1f;color:var(--neon)}
+@media(max-width:820px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* power-ups + store */
+.pows{background:var(--deep)}
+.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
+.pow{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:8px;align-content:start}
+.pow svg{width:44px;height:44px}
+.pow b{font:700 19px Fredoka,sans-serif}
+.pow p{color:var(--mute);font-size:15px}
+@media(max-width:1060px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.store{margin-top:clamp(36px,5vw,60px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}
+.shelf{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;background:#ffffff0a;border-radius:16px;padding:12px 16px}
+.item svg{width:40px;height:40px}
+.item b{font:700 18px Fredoka,sans-serif;display:block}
+.item span{color:var(--mute);font-size:15px}
+.price{font:700 20px Fredoka,sans-serif;color:var(--gold);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.price svg{width:18px;height:18px}
+@media(max-width:820px){.store{grid-template-columns:minmax(0,1fr)}}
+
+/* loophole+ */
+.plus{background:var(--gold);color:#2b1a00}
+.plus .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.plus .lede{color:#4a3300}
+.big{font:700 clamp(64px,9vw,112px)/1 Fredoka,sans-serif}
+.big small{font-size:.32em;display:block;margin-top:6px}
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.perk{background:#2b1a000f;border-radius:18px;padding:16px}
+.perk b{font:700 19px Fredoka,sans-serif;display:block}
+.perk span{font-size:15px;color:#4a3300}
+@media(max-width:820px){.plus .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.perks{grid-template-columns:minmax(0,1fr)}}
+
+/* controls */
+.keys{background:var(--sea)}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.kcard{background:var(--card);border-radius:22px;padding:22px}
+.kcard h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.kcard h3 svg{width:26px;height:26px}
+.krow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;padding:10px 0;border-top:1px solid #ffffff14}
+.krow:first-of-type{border-top:0}
+.krow span:first-child{font-weight:800}
+.krow span:last-child{color:var(--mute)}
+kbd{background:#ffffff1a;border-radius:6px;padding:1px 7px;font:800 14px Nunito,sans-serif;color:var(--ink);white-space:nowrap}
+@media(max-width:820px){.kgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* closing + footer */
+.end{background:linear-gradient(180deg,var(--sea),var(--night));text-align:center}
+.end .wrap{display:grid;justify-items:center;gap:16px}
+.end .cta{justify-content:center;margin-top:8px}
+footer{background:var(--night);color:var(--lilac);font-size:15px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:22px max(5vw,16px)}
+footer a{color:var(--lilac);font-weight:800;text-decoration:none}
+footer nav{all:unset;display:flex;gap:16px;flex-wrap:wrap}
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.tw{animation:twinkle 2.6s ease-in-out infinite}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="goldO" viewBox="0 0 40 40"><circle cx="20" cy="21.5" r="14" fill="none" stroke="#d99a1e" stroke-width="8"/><circle cx="20" cy="20" r="14" fill="none" stroke="#ffd166" stroke-width="8"/><path d="M9.5 14A13 13 0 0 1 20 7.5" fill="none" stroke="#fff3c4" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#ffd166" stroke-width="3.2"/></symbol>
+    <symbol id="loopy" viewBox="-12 -12 24 24"><circle r="10" fill="#ff7a59"/><circle r="10" fill="none" stroke="#c2462a" stroke-width="1.6"/><circle cx="-3" cy="-3.5" r="3.2" fill="#ffb59f"/><circle cx="3.2" cy="-1" r="2.6" fill="#fff"/><circle cx="3.8" cy="-.8" r="1.4" fill="#111"/></symbol>
+  </defs>
+</svg>
+
+<nav aria-label="Site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Loophole home">L<svg aria-hidden="true"><use href="#goldO"/></svg><svg aria-hidden="true"><use href="#goldO"/></svg>phole</a>
+    <div class="links">
+      <a href="#how">How to play</a>
+      <a href="#modes">Modes</a>
+      <a href="#levels">Levels</a>
+      <a href="#worlds">Worlds</a>
+      <a href="#powerups">Store</a>
+      <a href="#progress">Progress</a>
+      <a href="#controls">Controls</a>
+    </div>
+    <a class="btn" href="play.html">Play now</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 aria-label="Loophole">L<svg aria-hidden="true"><use href="#goldO"/></svg><svg aria-hidden="true"><use href="#goldO"/></svg>phole</h1>
+      <p class="tag">Orbit, fling, latch. One tap is all it takes.</p>
+      <p class="lede">Loopy circles a glowing ring on its own. You choose the moment to let go, and it flies off in a straight line toward the next ring. Climb as high as you can, jump the spikes, beat the ring timers and keep away from what lurks below. Then race the clock, take on the daily challenge, or work through 2,700 levels across 27 worlds.</p>
+      <div class="cta">
+        <a class="btn" href="play.html#endless"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Play Endless</a>
+        <a class="btn alt" href="play.html#daily"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="13" r="2" fill="currentColor"/></svg>Daily challenge</a>
+      </div>
+      <div class="facts">
+        <div><b>1 tap</b>to play</div>
+        <div><b>27</b>worlds</div>
+        <div><b>2,700</b>levels</div>
+      </div>
+    </div>
+
+    <!-- poster: rings climbing out of the sea into space -->
+    <svg class="art" viewBox="0 0 560 620" role="img" aria-label="Loopy flinging between glowing rings that climb from the ocean, past a shark, up into space with moons and a UFO">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#110e30" stop-opacity="0"/><stop offset=".5" stop-color="#1a2a5a" stop-opacity="0"/><stop offset="1" stop-color="#0f3a40"/></linearGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a0ff78" stop-opacity=".55"/><stop offset="1" stop-color="#a0ff78" stop-opacity="0"/></linearGradient>
+        <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4d9ee"/><stop offset="1" stop-color="#7c83a8"/></linearGradient>
+        <radialGradient id="moonA" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#f1ecdc"/><stop offset="1" stop-color="#b9b2a0"/></radialGradient>
+        <radialGradient id="moonB" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#e2dcff"/><stop offset="1" stop-color="#9d95cf"/></radialGradient>
+        <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdf2e1" stop-opacity="0"/><stop offset="1" stop-color="#bdf2e1" stop-opacity=".12"/></linearGradient>
+      </defs>
+      <!-- stars -->
+      <g fill="#fff">
+        <circle class="tw" cx="40" cy="30" r="1.6"/><circle cx="120" cy="70" r="1.2"/><circle class="tw" cx="210" cy="24" r="1.8" style="animation-delay:.8s"/><circle cx="330" cy="60" r="1.2"/><circle class="tw" cx="480" cy="34" r="1.6" style="animation-delay:1.4s"/><circle cx="520" cy="120" r="1.1"/><circle cx="20" cy="150" r="1.2"/><circle class="tw" cx="430" cy="170" r="1.4" style="animation-delay:.4s"/><circle cx="270" cy="150" r="1"/>
+      </g>
+      <!-- ringed planet -->
+      <circle cx="470" cy="96" r="34" fill="#3b2f7a"/><circle cx="462" cy="88" r="25" fill="#ffffff1c"/>
+      <ellipse cx="470" cy="96" rx="60" ry="12" fill="none" stroke="#7fe9ff" stroke-opacity=".55" stroke-width="3" transform="rotate(-16 470 96)"/>
+      <!-- UFO with beam -->
+      <g class="bob">
+        <path d="M84 138h36l22 92H62z" fill="url(#beam)"/>
+        <path d="M78 122a24 20 0 0 1 48 0z" fill="#7fe9ff" fill-opacity=".38"/>
+        <circle cx="102" cy="114" r="8" fill="#4fd46b"/><ellipse cx="99" cy="113" rx="2.2" ry="3" fill="#111"/><ellipse cx="105" cy="113" rx="2.2" ry="3" fill="#111"/>
+        <ellipse cx="102" cy="126" rx="56" ry="13" fill="url(#hull)"/><ellipse cx="102" cy="133" rx="34" ry="6" fill="#5a6088"/>
+        <circle cx="66" cy="128" r="3" fill="#ff3df2"/><circle cx="84" cy="131" r="3" fill="#7fe9ff"/><circle cx="102" cy="132" r="3" fill="#f4ff6a"/><circle cx="120" cy="131" r="3" fill="#ff3df2"/><circle cx="138" cy="128" r="3" fill="#7fe9ff"/>
+      </g>
+      <!-- moon ring at top (space orbit) -->
+      <circle cx="330" cy="150" r="46" fill="url(#moonB)"/><circle cx="316" cy="140" r="9" fill="#8a82bd" opacity=".55"/><circle cx="344" cy="168" r="6" fill="#8a82bd" opacity=".5"/>
+      <circle cx="330" cy="150" r="52" fill="none" stroke="#7fe9ff" stroke-opacity=".5" stroke-width="2"/>
+      <g fill="none" stroke="#3ad8ff" stroke-width="3"><circle cx="270" cy="205" r="6"/><circle cx="286" cy="196" r="6"/></g>
+      <!-- second moon -->
+      <circle cx="430" cy="270" r="40" fill="url(#moonA)"/><circle cx="420" cy="258" r="8" fill="#a59d8a" opacity=".55"/><circle cx="444" cy="286" r="5" fill="#a59d8a" opacity=".55"/>
+      <!-- diamond on a dashed side ring -->
+      <circle cx="140" cy="300" r="20" fill="#b9f3ff14" stroke="#d6f6ff" stroke-width="3" stroke-dasharray="6 4"/>
+      <path d="M128 296l5-6h14l5 6-12 15z" fill="#7fe3ff"/><path d="M128 296l5-6 7 6z" fill="#d9f8ff"/><path d="M128 296h24" stroke="#fff" stroke-width="1.5"/>
+      <!-- light shafts in the sea -->
+      <path d="M150 330h40l80 290h-60z" fill="url(#shaft)"/><path d="M330 330h34l70 290h-54z" fill="url(#shaft)"/>
+      <!-- ocean rings -->
+      <circle cx="300" cy="400" r="56" fill="#bdf2e10d" stroke="#bdf2e1" stroke-width="4"/>
+      <!-- spike on the ocean ring -->
+      <path d="M262 362l6-10 4 9 6-9 3 11" fill="#ff3b5c" transform="rotate(-8 272 360)"/>
+      <circle cx="170" cy="530" r="64" fill="#bdf2e11a" stroke="#d6fbf0" stroke-width="5"/>
+      <g><use href="#coin" x="320" y="472" width="22" height="22"/><use href="#coin" x="340" y="460" width="22" height="22"/><use href="#coin" x="236" y="300" width="22" height="22"/></g>
+      <!-- aim dots and Loopy mid-flight -->
+      <g fill="#ffd166"><circle cx="218" cy="478" r="3"/><circle cx="232" cy="462" r="3" opacity=".85"/><circle cx="246" cy="446" r="3" opacity=".7"/><circle cx="260" cy="430" r="3" opacity=".55"/></g>
+      <path d="M206 512q-6 -14 4 -22" fill="none" stroke="#ff7a59" stroke-opacity=".4" stroke-width="7" stroke-linecap="round"/>
+      <use href="#loopy" x="196" y="476" width="34" height="34"/>
+      <!-- shark below -->
+      <g transform="translate(402 520) scale(1.05)">
+        <path d="M-80 6c30-26 90-34 130-14l22-14-6 20c6 6 6 14 0 20l6 20-22-14C10 46-50 38-80 6z" fill="#5d7b8a"/>
+        <path d="M-80 6c30 16 90 22 130 18 10 0 16-2 16-2-4 8-16 18-40 20-50 6-90-6-106-36z" fill="#d7e6ea"/>
+        <path d="M-20-12l14-30 10 26z" fill="#4c6774"/>
+        <circle cx="-56" cy="0" r="3" fill="#111"/>
+        <path d="M-76 12l6 4 5-4 5 4 5-4 5 4" fill="none" stroke="#fff" stroke-width="2"/>
+      </g>
+      <!-- bubbles -->
+      <g fill="none" stroke="#bdf2e1" stroke-opacity=".5" stroke-width="1.6"><circle cx="70" cy="420" r="5"/><circle cx="84" cy="392" r="3"/><circle cx="500" cy="380" r="4"/><circle cx="512" cy="352" r="2.5"/></g>
+    </svg>
+  </div>
+</header>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>How to play</h2>
+    <p class="lede">Every move is about timing. Loopy only goes where it's facing the moment you let go.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band modes" id="modes">
+  <div class="wrap">
+    <h2>Four ways to play</h2>
+    <div class="mgrid">
+      <div class="mode e">
+        <h3>Endless</h3>
+        <p>Climb forever. The game speeds up with every ring until ring 100, rings shrink, spikes move to nastier places and ring timers get shorter. Collect loops and power-ups as you go and chase your best score.</p>
+        <ul>
+          <li>Gold loops to spend in the store</li>
+          <li>Rare diamonds worth 100 points</li>
+          <li>Pick any of the 27 worlds</li>
+          <li>Top scores go on a shared board</li>
+        </ul>
+        <a class="btn" href="play.html#endless">Play Endless</a>
+      </div>
+      <div class="mode t">
+        <div class="flag" aria-hidden="true"></div>
+        <h3>Time Trial</h3>
+        <p>One fixed 40-ring course, the same for every player. The clock starts on your first launch and stops when you land on the gold ring past the checkered finish line.</p>
+        <ul>
+          <li>Fastest times go on a shared leaderboard</li>
+          <li>No loops, store items, upgrades or perks, so it's a fair race</li>
+          <li>Learn the course, shave off seconds</li>
+        </ul>
+        <a class="btn" href="play.html#trial">Race the Time Trial</a>
+      </div>
+      <div class="mode d">
+        <h3>Daily challenge</h3>
+        <p>A brand-new 30-ring course every day, on a different world each time, and the same for everyone. It resets at midnight UTC.</p>
+        <ul>
+          <li>Your first finish of the day pays 100 Endless loops</li>
+          <li>Today's fastest times on their own board</li>
+          <li>Fair like the Time Trial: no power-ups or upgrades</li>
+        </ul>
+        <a class="btn" href="play.html#daily">Play today's challenge</a>
+      </div>
+      <div class="mode l">
+        <h3>Levels</h3>
+        <p>100 hand-tuned levels on each world, every one a little harder than the last. Win all 100 to unlock the next world, from the ocean all the way to the mineshaft.</p>
+        <ul>
+          <li>Goals, special rings and up to three stars a level</li>
+          <li>A boss creature chases you on level 100</li>
+          <li>Its own wallet of loops and power-ups</li>
+        </ul>
+        <a class="btn" href="play.html#levels">Play Levels</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band levels" id="levels">
+  <div class="wrap">
+    <h2>2,700 levels</h2>
+    <p class="lede">Each world has 100 levels with its own finish ring. Levels get longer and faster as you go, and every course is the same for everyone, so you can learn it.</p>
+    <div class="lvwrap">
+      <div>
+        <div class="lvgrid" id="lvg" role="img" aria-label="A grid of 100 levels: the first 23 won, level 24 next, and level 100 marked as the boss level"></div>
+        <p class="lede" style="font-size:15px">Worlds unlock in order: Ocean, Space, Forest, Desert, Arctic, Volcano, City Night, Candy Land, Haunted, Christmas, Easter, Greece, Mountain, Pumpkin Patch, Autumn Orchard, Love Garden, Lunar New Year, Jungle Temple, Japanese Garden, Safari Savanna, Venice Canals, Fairy Kingdom, Pirate Cove, Dinosaur Valley, Cloud Kingdom, Toy Room and Mineshaft.</p>
+      </div>
+      <div class="lvlist">
+        <div class="g"><b>Goals</b><p>Most levels just ask you to reach the finish. Others want you to collect loops, beat a time limit, grab diamonds, never jump, survive rings that vanish, or thread a maze of spikes.</p></div>
+        <div class="g"><b>Special rings</b><p>New ring types arrive as you climb, each introduced the first time you meet it.</p>
+          <div class="rk"><span>Moving rings</span><span>Pulsing rings</span><span>Reverse rings</span><span>Boost rings</span><span>Fragile rings</span><span>Portals</span></div></div>
+        <div class="g"><b>Stars</b><p>One star for winning, one for beating the par time and one for collecting at least half the loops: 300 stars on every world.</p></div>
+        <div class="g"><b>Boss levels</b><p>Level 100 is a chase. The world's biggest creature rises from below and speeds up as you climb. Reach the finish before it catches you.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="worlds" id="worlds" aria-labelledby="wTitle">
+  <div class="wgrid">
+    <div class="world o">
+      <h2 id="wTitle">27 worlds</h2>
+      <h3 style="font-size:clamp(26px,3vw,34px);margin-top:-4px">The ocean</h3>
+      <p class="lede">Glowing rings drift through sunlit water, and the loops are bubbles. Stay in the open too long and something hungry finds you. They take turns.</p>
+      <div class="chips"><span>Anglerfish</span><span>Giant squid</span><span>Shark</span><span>Whale</span></div>
+      <svg viewBox="0 0 520 200" role="img" aria-label="An anglerfish with a glowing lure swimming between two mint rings">
+        <circle cx="400" cy="90" r="58" fill="#bdf2e10d" stroke="#bdf2e1" stroke-width="4"/>
+        <circle cx="470" cy="170" r="30" fill="none" stroke="#bdf2e1" stroke-opacity=".6" stroke-width="3"/>
+        <use href="#coin" x="440" y="40" width="22" height="22"/><use href="#coin" x="455" y="60" width="22" height="22"/>
+        <g transform="translate(150 110)">
+          <circle cx="104" cy="-62" r="16" fill="#e2ff8c" fill-opacity=".25"/>
+          <path d="M20-36q40-40 84-26" fill="none" stroke="#34434d" stroke-width="3"/>
+          <circle cx="104" cy="-62" r="6" fill="#e2ff8c"/>
+          <path d="M-110 0c10-40 60-60 110-50 40 8 62 28 70 44-14 30-60 52-110 50-40-2-62-16-70-44z" fill="#34434d"/>
+          <path d="M-110 0l-30-26 4 26-4 26z" fill="#232e35"/>
+          <path d="M70-6c-10 22-40 36-70 38 24-6 46-18 58-38z" fill="#3b4a55"/>
+          <path d="M66-4l-8 10-6-10-6 12-6-12-6 12-6-10" fill="none" stroke="#e8f0d0" stroke-width="2.4"/>
+          <circle cx="24" cy="-24" r="6" fill="#e8f0d0"/><circle cx="25" cy="-24" r="2.6" fill="#111"/>
+        </g>
+      </svg>
+    </div>
+    <div class="world s">
+      <h2 aria-hidden="true" style="visibility:hidden">&nbsp;</h2>
+      <h3 style="font-size:clamp(26px,3vw,34px);margin-top:-4px">Outer space</h3>
+      <p class="lede">The same game among the stars. Moons are your rings, loops glow neon blue, and a UFO beams Loopy up if you float off.</p>
+      <div class="chips"><span>Moon rings</span><span>Neon loops</span><span>UFO</span></div>
+      <svg viewBox="0 0 520 200" role="img" aria-label="A UFO with a green tractor beam hovering over a cratered moon">
+        <g fill="#fff"><circle cx="30" cy="30" r="1.5"/><circle cx="160" cy="20" r="1.2"/><circle cx="300" cy="40" r="1.6"/><circle cx="490" cy="24" r="1.2"/><circle cx="420" cy="150" r="1.4"/></g>
+        <circle cx="140" cy="150" r="56" fill="url(#moonB)"/><circle cx="124" cy="138" r="11" fill="#8a82bd" opacity=".55"/><circle cx="160" cy="170" r="7" fill="#8a82bd" opacity=".5"/>
+        <g fill="none" stroke="#3ad8ff" stroke-width="3"><circle cx="230" cy="110" r="7"/><circle cx="250" cy="98" r="7"/></g>
+        <g transform="translate(360 60)"><g class="bob">
+          <path d="M-18 18h36l26 110h-88z" fill="url(#beam)"/>
+          <path d="M-24 2a24 20 0 0 1 48 0z" fill="#7fe9ff" fill-opacity=".38"/>
+          <circle cx="0" cy="-6" r="8" fill="#4fd46b"/><ellipse cx="-3" cy="-7" rx="2.2" ry="3" fill="#111"/><ellipse cx="3" cy="-7" rx="2.2" ry="3" fill="#111"/>
+          <ellipse cx="0" cy="6" rx="58" ry="14" fill="url(#hull)"/><ellipse cx="0" cy="13" rx="36" ry="6" fill="#5a6088"/>
+          <circle cx="-38" cy="8" r="3" fill="#ff3df2"/><circle cx="-18" cy="11" r="3" fill="#7fe9ff"/><circle cx="0" cy="12" r="3" fill="#f4ff6a"/><circle cx="18" cy="11" r="3" fill="#ff3df2"/><circle cx="38" cy="8" r="3" fill="#7fe9ff"/>
+        </g></g>
+        <use href="#loopy" x="346" y="150" width="28" height="28"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band allw" aria-labelledby="awTitle">
+  <div class="wrap">
+    <h2 id="awTitle">Every world has its own hungry creature</h2>
+    <p class="lede">All 27 worlds are free to play in Endless. Each one has its own rings, loops, scenery, music and a creature that comes for Loopy if it floats off too long.</p>
+    <div class="mapgrid" id="mapgrid"></div>
+  </div>
+</section>
+
+<section class="band pows" id="powerups">
+  <div class="wrap">
+    <h2>Power-ups</h2>
+    <p class="lede">Bubbles float between the rings in Endless. Fly through one to grab it.</p>
+    <div class="pgrid" id="pows"></div>
+
+    <div class="store">
+      <div>
+        <h3 style="font-size:clamp(28px,3.4vw,38px)">The store</h3>
+        <p class="lede">Spend the loops you collect on 12 power-ups and 4 money-saving bundles. Equip up to one of each before a run. Endless and Levels keep separate wallets: loops earned in a mode are spent in that mode. Time Trial and the daily challenge have no loops, so every run is fair.</p>
+        <p class="lede">Skins, trails and worlds are all free: 75 skins sorted by rarity, 36 trails, and a Try button to test any of them on plain rings first.</p>
+      </div>
+      <div class="shelf" id="shelf"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band prog" id="progress">
+  <div class="wrap">
+    <h2>Progress that keeps going</h2>
+    <p class="lede">Every run counts toward something. Open Progress under the game (or press G) to see it all.</p>
+    <div class="pg">
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#ffffff12" stroke="#ffd166" stroke-width="2.5"/><text x="22" y="28" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="16" font-weight="700" fill="#ffd166">12</text></svg><b>Player level</b><p>Earn XP from every run, level win, finish and mission. Each new level gives you a gift box.</p><div class="xpbar" aria-hidden="true"><i></i></div></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#ffffff12" stroke="#ffd166" stroke-width="2.5"/><rect x="12" y="20" width="20" height="13" rx="2" fill="#ff5d73"/><rect x="10" y="16" width="24" height="6" rx="2" fill="#ff7a8c"/><rect x="20" y="16" width="4" height="17" fill="#ffd166"/></svg><b>Gift boxes</b><p>Open them for loops, power-ups, XP, or one of six gift-only gem skins: Ruby, Sapphire, Emerald, Amethyst, Topaz and Opal.</p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#ffffff12" stroke="#ffd166" stroke-width="2.5"/><path d="M14 15h16M14 22h16M14 29h10" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></svg><b>Missions</b><p>Three at a time, like "reach ring 25" or "win 4 levels". Finish one for loops and XP and a new one takes its place. Swap one a day.</p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#ffffff12" stroke="#ffd166" stroke-width="2.5"/><path d="M22 11l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L22 27.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z" fill="#ffd166"/></svg><b>Badges</b><p>Over 30 badges for milestones, plus 8 achievement skins like Veteran, Speedster and Monster that you earn by playing.</p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#ffffff12" stroke="#ffd166" stroke-width="2.5"/><path d="M22 31V14M15 20l7-7 7 7" fill="none" stroke="#ffd166" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Upgrades</b><p>Permanent boosts bought with loops: longer magnet, quicker rebound, more air time, lucky loops and faster XP. Five tiers each.</p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#ffffff12" stroke="#ffd166" stroke-width="2.5"/><path d="M13 31V23M20 31V17M27 31V20M34 31V13" stroke="#ffd166" stroke-width="3.2" stroke-linecap="round"/></svg><b>Stats and boards</b><p>Your runs, rings, loops, diamonds, play time, favourite worlds and who ate you most. Shared boards for Time Trial, the daily challenge, Endless and Levels.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band plus" id="plus">
+  <div class="wrap">
+    <div>
+      <h2>Loophole+</h2>
+      <p class="big">250<small>loops to unlock. Paid in loops, never in money.</small></p>
+      <p class="lede">Collect loops in Endless or Levels and unlock six perks for good.</p>
+    </div>
+    <div class="perks" id="perks"></div>
+  </div>
+</section>
+
+<section class="band keys" id="controls">
+  <div class="wrap">
+    <h2>Controls</h2>
+    <div class="kgrid">
+      <div class="kcard">
+        <h3><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="6" width="22" height="14" rx="3" fill="none" stroke="#bdf2e1" stroke-width="2"/><path d="M6 10h2M10 10h2M14 10h2M18 10h2M8 15h10" stroke="#bdf2e1" stroke-width="2" stroke-linecap="round"/></svg>Keyboard and mouse</h3>
+        <div id="kb"></div>
+      </div>
+      <div class="kcard">
+        <h3><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="7" y="2" width="12" height="22" rx="3" fill="none" stroke="#bdf2e1" stroke-width="2"/><circle cx="13" cy="20" r="1.4" fill="#bdf2e1"/></svg>Phone and tablet</h3>
+        <div id="touch"></div>
+      </div>
+    </div>
+    <div class="kcard" style="margin-top:18px">
+      <h3><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="4" fill="none" stroke="#bdf2e1" stroke-width="2"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.2 5.2l2.8 2.8M18 18l2.8 2.8M5.2 20.8L8 18M18 8l2.8-2.8" stroke="#bdf2e1" stroke-width="2" stroke-linecap="round"/></svg>Play your way</h3>
+      <p class="lede" style="margin-top:6px">New players get a short tutorial on their first run. Under Menu, Settings you can change:</p>
+      <div class="sets"><span>Sound effects volume</span><span>Music volume</span><span>Screen shake</span><span>Close-call slow motion</span><span>Vibration</span><span>Reduce motion</span><span>High-contrast spikes</span><span>Aim line</span><span>Replay the tutorial</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap">
+    <svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><use href="#loopy" width="24" height="24"/></svg>
+    <h2>Loopy is waiting on the first ring</h2>
+    <p class="lede">No download needed. Your loops, levels, unlocks and best scores are saved in your browser.</p>
+    <div class="cta">
+      <a class="btn" href="play.html#endless">Play Endless</a>
+      <a class="btn alt" href="play.html#daily">Daily challenge</a>
+      <a class="btn alt" href="play.html#levels">Levels</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Loophole · a one-tap arcade game</span>
+    <nav aria-label="Footer"><a href="#how">How to play</a><a href="#modes">Modes</a><a href="#levels">Levels</a><a href="#progress">Progress</a><a href="#controls">Controls</a><a href="play.html">Play</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+  const ring=(cx,cy,r,c='#bdf2e1')=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="3"/>`;
+  const loopy=(x,y,s=20)=>`<use href="#loopy" x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}"/>`;
+  const steps=[
+    ['Orbit','Loopy circles the ring by itself. Watch where it is heading.',
+      `${ring(70,65,36)}<path d="M70 29a36 36 0 0 1 36 36" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="4 5"/>${loopy(106,65)}${ring(170,40,22,'#bdf2e180')}`],
+    ['Let go','Tap, click or press Space. Loopy flies straight off along the line it was moving.',
+      `${ring(60,85,32)}<g fill="#ffd166"><circle cx="100" cy="66" r="3"/><circle cx="116" cy="58" r="3"/><circle cx="132" cy="50" r="3"/></g>${loopy(86,74)}${ring(168,36,24)}`],
+    ['Latch','Touch the next ring to grab on. Too long in the air and something comes for you.',
+      `${ring(60,95,26,'#bdf2e170')}${ring(150,55,34)}${loopy(119,64)}<path d="M116 70a6 6 0 0 1 8-8" fill="none" stroke="#fff" stroke-width="2"/>`],
+    ['Jump the spikes','Swipe up or press the up arrow to hop over red spikes on big rings.',
+      `${ring(110,70,44)}<path d="M66 64l6-10 5 9 6-10 4 12" fill="#ff3b5c"/><path d="M60 62q8-22 26-18" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="3 4"/>${loopy(62,48)}`]
+  ];
+  document.getElementById('steps').innerHTML=steps.map(([t,d,svg])=>`<div class="step"><svg viewBox="0 0 220 130" aria-hidden="true">${svg}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const pc=(c,inner)=>`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#ffffff12" stroke="${c}" stroke-width="2.5"/>${inner}</svg>`;
+  const pows=[
+    ['Rebound','Automatic. Hit the edge of the screen and Loopy bounces back onto a ring. Recharges over 5 new rings.',pc('#bdf2e1','<path d="M13 11v22M30 12l-11 10 11 10" fill="none" stroke="#bdf2e1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')],
+    ['Recharge','The mint bubble refills Rebound instantly.',pc('#bdf2e1','<path d="M16 14v16M20 28l5-8 5 6" fill="none" stroke="#bdf2e1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')],
+    ['Magnet','The pink bubble pulls nearby loops to Loopy for 8 seconds.',pc('#ff9ecb','<path d="M15 21a7 7 0 0 0 14 0v-6M15 21v-6" fill="none" stroke="#ff9ecb" stroke-width="3.2" stroke-linecap="round"/>')],
+    ['Hourglass','The lilac bubble halves the game speed for 6 seconds, ring timers included.',pc('#cfc4ff','<path d="M15 12h14L15 32h14z" fill="none" stroke="#cfc4ff" stroke-width="3" stroke-linejoin="round"/>')],
+    ['Diamonds','Rare, on small dashed rings off the path. Worth 100 points.',pc('#b9f3ff','<path d="M12 19l5-6h10l5 6-10 13z" fill="#7fe3ff"/><path d="M12 19h20" stroke="#fff" stroke-width="1.5"/>')]
+  ];
+  document.getElementById('pows').innerHTML=pows.map(([n,d,i])=>`<div class="pow">${i}<b>${n}</b><p>${d}</p></div>`).join('');
+
+  const coin='<svg viewBox="0 0 20 20" aria-hidden="true"><use href="#coin"/></svg>';
+  const shelf=[["Shield", "Survive one spike hit. The spike breaks instead of you.", 50], ["Extra Rebound", "Start the run with two Rebound charges.", 75], ["Head Start", "Begin at ring 25 with the speed and score already up.", 100], ["Magnet+", "Start the run with the magnet on for 15 seconds.", 150], ["Spike Breaker", "The first 3 spikes you touch shatter instead of hurting you.", 90], ["Coin Doubler", "Every loop you collect this run counts twice.", 80], ["Time Freeze", "Ring timers stay frozen for the first 20 rings.", 110], ["Lucky Diamond", "A diamond ring is guaranteed every 10 rings.", 100], ["Wide Aim", "A long aim line that shows where you will bounce off the walls.", 40], ["Big Catch", "The first 30 rings are 18% bigger and easier to land on.", 90], ["Second Wind", "When you would lose, you are put back on your highest ring with 3 seconds of protection.", 140], ["Predator Repellent", "If a creature comes to eat Loopy, it misses and Loopy is spat back onto a ring.", 120]].map(([n,d,p])=>[n,d,p,'']);
+  const MAPS=[["ocean", "Ocean", "anglerfish, squid, shark, whale", "#bdf2e1", ["#0e4a52", "#061a1e"]], ["space", "Space", "a UFO", "#3ad8ff", ["#1a1450", "#03020c"]], ["forest", "Forest", "a hawk", "#9a6a3c", ["#4f8a45", "#0d2612"]], ["desert", "Desert", "a sandworm", "#d6914c", ["#c9612a", "#f7cf86"]], ["arctic", "Arctic", "a walrus", "#cdeffa", ["#16365c", "#3d7aa6"]], ["volcano", "Volcano", "a fire bird", "#4a2c27", ["#1c0707", "#5a160a"]], ["city", "City Night", "an alley cat", "#ff4fd8", ["#1a1240", "#06050f"]], ["candy", "Candy Land", "a gummy worm", "#ff7eb6", ["#ffd9ec", "#ff9fcb"]], ["haunted", "Haunted", "a ghost", "#c8ffd9", ["#2b1f3a", "#0b0812"]], ["xmas", "Christmas", "Santa's sleigh", "#1f5e2c", ["#0b1a3a", "#2a4a78"]], ["easter", "Easter", "a sly fox", "#5cb04c", ["#8fd3ff", "#e6f7ff"]], ["beach", "Greece", "a seagull", "#ffffff", ["#4fb8ee", "#c9ecff"]], ["mountain", "Mountain", "a yeti", "#a6845c", ["#5f6fc8", "#f4b3a6"]], ["pumpkin", "Pumpkin Patch", "a scarecrow", "#e8731a", ["#3a1a4a", "#e8783a"]], ["autumn", "Autumn Orchard", "a badger", "#6e4826", ["#8ac4e8", "#ffe0a8"]], ["valentine", "Love Garden", "a cheeky cupid", "#4f9a43", ["#ffc6da", "#fff0f5"]], ["lunar", "Lunar New Year", "a paper dragon", "#d41e2a", ["#2a0a2a", "#6a1020"]], ["jungle", "Jungle Temple", "a jaguar", "#8a9480", ["#0e3a24", "#2a6a3a"]], ["japan", "Japanese Garden", "a giant koi", "#8ec45a", ["#ffc0b0", "#fff0e0"]], ["savanna", "Safari Savanna", "a lion", "#d4a050", ["#d8543a", "#ffc86a"]], ["venice", "Venice Canals", "a flock of pigeons", "#2a4ab8", ["#2a2a5a", "#ff9a8a"]], ["fairy", "Fairy Kingdom", "the fairy king's toad", "#3a8a5a", ["#1e1450", "#8a4ab8"]], ["pirate", "Pirate Cove", "the kraken", "#a8642a", ["#5ab8f0", "#c8ecff"]], ["dino", "Dinosaur Valley", "a T. rex", "#efe4c8", ["#e8b86a", "#d8e4a8"]], ["cloud", "Cloud Kingdom", "a thundercloud", "#ffe24a", ["#7ac4ff", "#e8f6ff"]], ["toy", "Toy Room", "a wind-up robot", "#ff4d6d", ["#ffe8c8", "#ffd0a0"]], ["mine", "Mineshaft", "a giant mole", "#7a7a88", ["#2a1e18", "#0e0a08"]]];
+  document.getElementById('mapgrid').innerHTML=MAPS.map(([id,n,c,r,sk],i)=>{const L=h=>{const v=parseInt(h.slice(1),16);return(.299*(v>>16)+.587*(v>>8&255)+.114*(v&255))/255},lt=(L(sk[0])+L(sk[1]))/2>.62;return `<div class="mp${lt?' lt':''}" style="background:linear-gradient(160deg,${sk[0]},${sk[1]});color:${lt?'#1d1730':'#fff'}"><em>${i+1}</em><i style="border-color:${r}" aria-hidden="true"></i><b>${n}</b><small>${c[0].toUpperCase()+c.slice(1)}</small></div>`}).join('');
+  document.getElementById('lvg').innerHTML=Array.from({length:100},(_,i)=>`<span class="${i<23?'w':i===23?'n':i===99?'b':''}">${i+1}</span>`).join('');
+  document.getElementById('shelf').innerHTML=shelf.map(([n,d,p,i])=>`<div class="item">${i||'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#ffffff12" stroke="#ffd166" stroke-width="2.5"/><path d="M17 7l-6 10h4l-1 8 6-10h-4z" fill="#ffd166"/></svg>'}<div><b>${n}</b><span>${d}</span></div><span class="price">${coin}${p}</span></div>`).join('');
+
+  const perks=[
+    ['Foresight','The aim line stretches nearly three times further.'],
+    ['Time loop','Hold Shift to slow time, three seconds per run.'],
+    ['Loop back','One rewind per run to your last safe ring.'],
+    ['Double loops','Every loop you collect counts twice.'],
+    ['Quick rebound','On timed rings, Rebound recharges in 7 seconds instead of 12.'],
+    ['Gold Loopy','A gilded skin with a tiny crown, added to your locker.']
+  ];
+  document.getElementById('perks').innerHTML=perks.map(([n,d])=>`<div class="perk"><b>${n}</b><span>${d}</span></div>`).join('');
+
+  const row=([a,b])=>`<div class="krow"><span>${a}</span><span>${b}</span></div>`;
+  document.getElementById('kb').innerHTML=[
+    ['Let go','Click the game or <kbd>Space</kbd>'],
+    ['Jump','<kbd>↑</kbd>, <kbd>W</kbd> or <kbd>J</kbd>'],
+    ['Pause','<kbd>P</kbd>'],
+    ['Store','<kbd>B</kbd>'],
+    ['Progress','<kbd>G</kbd>'],
+    ['Power-ups to equip','<kbd>E</kbd>'],
+    ['Menu','<kbd>M</kbd>'],
+    ['Locker, map, aim line','<kbd>K</kbd>, <kbd>T</kbd>, <kbd>L</kbd>'],
+    ['Music on or off','<kbd>N</kbd>'],
+    ['Slow time (Loophole+)','Hold <kbd>Shift</kbd>']
+  ].map(row).join('');
+  document.getElementById('touch').innerHTML=[
+    ['Let go','Tap the game. Loopy lets go as your finger lifts.'],
+    ['Jump','Swipe up on the game'],
+    ['Pause','Pause button under the game'],
+    ['Progress, store, map','Buttons under the game'],
+    ['Everything else','Buttons beside the game and the Menu']
+  ].map(row).join('');
+}
+</script>
+</body>
+</html>
