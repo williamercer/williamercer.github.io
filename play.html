@@ -174,6 +174,9 @@ canvas{display:block;width:100%;aspect-ratio:2/3;border-radius:18px;background:#
 canvas:focus-visible{box-shadow:0 0 0 3px var(--gold)}
 .bar{display:flex;gap:0 10px;margin-top:12px;flex-wrap:wrap}
 .bar .brk{flex-basis:100%;height:0}
+.mapsw{display:flex;gap:4px;align-items:stretch}
+.mapsw #mapPrev,.mapsw #mapNext{padding:0;width:44px;min-width:44px;display:grid;place-items:center}
+.mapsw svg{width:20px;height:20px}
 .bar .brk~*{margin-top:10px}
 #progBtn{position:relative;display:inline-flex;align-items:center;gap:8px}
 #progBtn .lvb{min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--gold);color:#2b1a00;font:700 14px/26px Fredoka,sans-serif;text-align:center}
@@ -519,7 +522,7 @@ footer button{font-size:13px;min-height:36px}
       <button id="progBtn" class="ghost" aria-haspopup="dialog" aria-controls="prog"><span class="lvb" id="progLv">1</span><span>Progress</span><i class="dot" id="progDot" hidden></i></button>
       <button id="tutSkip" class="ghost" hidden>Skip tutorial</button>
       <span class="brk" aria-hidden="true"></span>
-      <button id="map" class="ghost" aria-label="Change map"><i aria-hidden="true"></i><span id="mapName">Map: Ocean</span></button>
+      <div class="mapsw" id="mapSw"><button id="mapPrev" class="ghost" aria-label="Previous map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="map" class="ghost" aria-label="Maps: open the map store"><i aria-hidden="true"></i><span id="mapName">Map: Desert</span></button><button id="mapNext" class="ghost" aria-label="Next map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <div id="vol">
         <button id="volBtn" class="ghost" aria-expanded="false" aria-controls="volPop"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><g id="volWaves" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 7.5a3.5 3.5 0 0 1 0 5"/><path d="M15.5 5a7 7 0 0 1 0 10"/></g><path id="volX" d="M13 7.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"/></svg><span>Volume</span> <span id="volNum">80%</span></button>
         <div id="volPop" hidden><label for="volRange">Volume</label><input type="range" id="volRange" min="0" max="100" step="5" value="80"><output for="volRange" id="volOut">80%</output><label for="musRange">Music</label><input type="range" id="musRange" min="0" max="100" step="5" value="60"><output for="musRange" id="musOut">60%</output></div>
@@ -636,7 +639,7 @@ window.FB_CONFIG={apiKey:"AIzaSyDX4_L1YsDxZLibyn_Ch6VncEA_Or9aZsc",authDomain:"l
 {
 const $=s=>document.querySelector(s);
 const TAU=Math.PI*2, W=400, H=600, PRICE=10000, KEY='loophole-v1';
-const S={coins:0,best:0,prem:false,skin:'coral',aim:true,map:'ocean',inv:{},vol:80,music:60,mode:'endless',tbest:0};
+const S={coins:0,best:0,prem:false,skin:'coral',aim:true,map:'desert',inv:{},vol:80,music:60,mode:'endless',tbest:0};
 // Maps: the ocean (original) and deep space. Only colours and scenery change; the rules are the same.
 const space=()=>S.map==='space';
 const forest=()=>S.map==='forest';
@@ -674,15 +677,24 @@ const TH={
   grid:{sky:['#161616','#000000'],ring:'#ffffff',ringAhead:'#c8c8c8',fill:'255,255,255',spike:'#ffffff',spikeDark:'#000000',glow:'255,255,255',edge:'255,255,255',deep:'0,0,0',panel:'12,12,12',mute:'#bdbdbd',burst:'#ffffff',hud:'#d8d8d8'},
   haunted:{sky:['#2b1f3a','#0b0812'],ring:'#c8ffd9',ringAhead:'#86d8a8',fill:'150,255,190',spike:'#ff8a1f',spikeDark:'#8a3a00',glow:'150,255,190',edge:'255,138,31',deep:'8,4,14',panel:'14,8,24',mute:'#c9c0dd',burst:'#c8ffd9'}};
 const thCB={};
+// Endless maps cost 300 to 700 Endless loops each; Desert is the free starter. Levels, Daily and Time Trial maps are never charged.
+const MAP_PRICE={desert:0,ocean:300,space:300,forest:300,toy:400,pumpkin:400,autumn:400,easter:400,arctic:400,valentine:500,lunar:500,jungle:500,savanna:500,cloud:500,mine:500,
+  japan:600,venice:600,fairy:600,pirate:600,dino:600,volcano:600,candy:600,mountain:700,beach:700,xmas:700,city:700,haunted:700};
+const START_MAP='desert';
+function ownMap(id){return !MAP_PRICE[id]||!!(S.own&&S.own.m&&S.own.m[id])}
+const endLoops=()=>S.wk==='endless'?S.coins|0:((S.wal.endless||{}).coins|0);
+const ownedMaps=()=>MAPS.filter(ownMap);
 // Time Trial's own map. It is not in MAPS, so it never shows in the store, the map button or Levels.
 const TRIAL_MAP='grid';const isMap=m=>MAPS.includes(m)||m===TRIAL_MAP;MAP_NAMES.grid='Monochrome';
 const th=()=>{const k=isMap(S.map)?S.map:'ocean',t=TH[k];if(!(S.set&&S.set.cb))return t;return thCB[k]||(thCB[k]=Object.assign({},t,{spike:'#ffffff',spikeDark:'#000000'}))};
-function applyMap(){if(S.map===TRIAL_MAP&&S.mode!=='trial')S.map=MAPS.includes(S.endMap)?S.endMap:'ocean';if(!isMap(S.map))S.map='ocean';document.documentElement.dataset.map=S.map;const b=document.getElementById('mapName');if(b)b.textContent='Map: '+MAP_NAMES[S.map]}
-function nextMap(){if(S.mode==='trial'&&!tryOn){toast('Time Trial always runs on Monochrome. Switch to Endless to pick a map.');return}
+function applyMap(){if(S.map===TRIAL_MAP&&S.mode!=='trial')S.map=MAPS.includes(S.endMap)?S.endMap:START_MAP;if(!isMap(S.map))S.map=START_MAP;
+  if(S.mode==='endless'&&!tryOn&&!ownMap(S.map))S.map=START_MAP;document.documentElement.dataset.map=S.map;const b=document.getElementById('mapName');if(b)b.textContent='Map: '+MAP_NAMES[S.map]}
+function nextMap(dir=1){if(S.mode==='trial'&&!tryOn){toast('Time Trial always runs on Monochrome. Switch to Endless to pick a map.');return}
   if(isDaily()&&!tryOn){toast("Today's challenge is on "+MAP_NAMES[dailyMap()]+'. Switch to Endless to pick a map.');return}
   if(isLevels()&&!tryOn){const op=LV_ORDER.filter(lvOpen);if(op.length<2){toast('Win all 100 levels to unlock the next map.');return}
-    const m=op[(op.indexOf(S.lvm)+1)%op.length];S.lvm=m;S.lvn=Math.min(LV_N,lvWon(m)+1);lvView=m;save();setPause(false);newRun();render();renderLevels();return}
-  S.map=MAPS[(MAPS.indexOf(S.map)+1)%MAPS.length];save();applyMap();beep({pumpkin:311,autumn:523,valentine:1319,lunar:698,jungle:392,japan:880,savanna:466,venice:622,fairy:1568,pirate:349,dino:233,cloud:1397,toy:988,mine:262,mountain:587,ocean:440,space:880,forest:660,desert:550,easter:1047,beach:784,xmas:1175,arctic:990,volcano:330,city:740,candy:1046,haunted:294}[S.map],.12,'sine',.06)}
+    const m=op[(op.indexOf(S.lvm)+(dir<0?op.length-1:1))%op.length];S.lvm=m;S.lvn=Math.min(LV_N,lvWon(m)+1);lvView=m;save();setPause(false);newRun();render();renderLevels();return}
+  const own=tryOn?MAPS:ownedMaps();if(own.length<2&&!tryOn){toast('You only own '+MAP_NAMES[S.map]+'. Buy more maps in the store.');openMaps();return}
+  S.map=own[(Math.max(0,own.indexOf(S.map))+(dir<0?own.length-1:1))%own.length];save();applyMap();toast(MAP_NAMES[S.map]);beep({pumpkin:311,autumn:523,valentine:1319,lunar:698,jungle:392,japan:880,savanna:466,venice:622,fairy:1568,pirate:349,dino:233,cloud:1397,toy:988,mine:262,mountain:587,ocean:440,space:880,forest:660,desert:550,easter:1047,beach:784,xmas:1175,arctic:990,volcano:330,city:740,candy:1046,haunted:294}[S.map],.12,'sine',.06)}
 const MOON_TONES=[['#ece8dc','#c9c3d3'],['#dcd6f2','#b9b1db'],['#f1dcc6','#d4b99e'],['#d4e6ee','#a9c3cf']];
 function drawMoon(x,y,r,seed,glow=.14){
   const [base,crater]=MOON_TONES[Math.abs(Math.floor(seed))%MOON_TONES.length];
@@ -2808,6 +2820,8 @@ const GIFT_SKINS=['ruby','sapphire','emerald','amethyst','topaz','opal'];
 for(const id of GIFT_SKINS)ACH[id]={gift:1,goal:'Found only in gift boxes. Earn gift boxes by levelling up (Progress).',prog:()=>'Gift box find',done:()=>false};
 const isLocked=id=>!!ACH[id]&&!S.unl[id];
 if(!S.own){S.own={s:{},t:{}};if(S.skin)S.own.s[S.skin]=1;if(S.trail)S.own.t[S.trail]=1}
+// maps became paid: keep the Endless map a player was already using
+if(!S.own.m){S.own.m={};const em=['levels','daily','trial'].includes(S.mode)?S.endMap:S.map;if(MAPS.includes(em))S.own.m[em]=1}
 function checkAch(){
   let got=null;for(const id in ACH)if(!ACH[id].gift&&!S.unl[id]&&ACH[id].done()){S.unl[id]=true;got=id}
   if(got){save();const k=SKINS.find(x=>x[0]===got);toast('Achievement! You earned the '+k[1]+' skin. Wear it from the store.');
@@ -4291,6 +4305,7 @@ function setLine(on){S.aim=on;save();const b=$('#line');b.setAttribute('aria-pre
 function render(){
   renderTry();
   // each mode shows only its own side cards: the level picker in Levels (right side), Loophole+ in Endless and Levels (left side)
+  $('#mapPrev').hidden=$('#mapNext').hidden=isTrial()&&!tryOn;
   $('#lvCard').hidden=!isLevels();$('#premCard').hidden=isTrial();
   if(typeof BOARDS!=='undefined'){const want=(S.mode||'endless');if(lbTab!==want){lbTab=want;drawLB()}}
   {const el=$('#bank'),c=S.coins|0,prev=+el.dataset.c;
@@ -4384,7 +4399,7 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyL'&&!e.repeat){setLine(!S.aim);render()}
   if(e.code==='KeyK'&&!e.repeat){e.preventDefault();openLocker();return}
   if(e.code==='KeyE'&&!e.repeat){e.preventDefault();openKit();return}
-  if(e.code==='KeyT'&&!e.repeat)nextMap();
+  if(e.code==='KeyT'&&!e.repeat)nextMap(e.shiftKey?-1:1);
   if(e.key==='Shift')slowHeld=true;
 });
 addEventListener('keyup',e=>{if(e.key==='Shift')slowHeld=false;if(e.code==='Space'&&e.target.tagName==='BUTTON')e.preventDefault()});
@@ -4484,12 +4499,12 @@ var tryOn=null;
 const playSkin=()=>tryOn?(SKINS.find(k=>k[0]===tryOn.skin)||skinNow()):skinNow();
 const playTrail=()=>tryOn?tryOn.trail:trailNow();
 function startTry(kind,id){
-  tryOn={skin:kind==='skin'?id:skinNow()[0],trail:kind==='trail'?id:trailNow()};
+  tryOn={skin:kind==='skin'?id:skinNow()[0],trail:kind==='trail'?id:trailNow(),map0:S.map};
   toggleStore(false);setPause(false);newRun();render();
   beep(660,.07,'triangle',.05);setTimeout(()=>beep(990,.09,'triangle',.05),80);
   $('#game').focus({preventScroll:true});$('#tryBar').scrollIntoView({block:'start',behavior:'smooth'});
 }
-function exitTry(){if(!tryOn)return;tryOn=null;newRun();render();beep(440,.07,'triangle',.05);$('#game').focus({preventScroll:true})}
+function exitTry(){if(!tryOn)return;const m0=tryOn.map0;tryOn=null;if(S.mode==='endless'&&!ownMap(S.map)&&m0)S.map=m0;applyMap();newRun();render();beep(440,.07,'triangle',.05);$('#game').focus({preventScroll:true})}
 function renderTry(){
   const bar=$('#tryBar');if(!bar)return;bar.hidden=!tryOn;document.querySelector('.modes').hidden=!!tryOn;if(!tryOn)return;
   const sk=playSkin(),tr=TRAILS.find(x=>x[0]===tryOn.trail)||TRAILS[0],lock=isLocked(sk[0])||!ownSkin(sk[0])||!ownTrail(tr[0]),same=S.skin===sk[0]&&trailNow()===tr[0];
@@ -4530,13 +4545,13 @@ function renderStore(){
   if(isTrial()&&stTab==='pow')stTab='skin';  // no loops or power-ups in Time Trial
   $('#store').classList.toggle('locker',lockerMode);$('#store').classList.toggle('tab-map',stTab==='map');$('#stTabMap').hidden=lockerMode;$('#stTitle').textContent=lockerMode?'Locker':'Store';
   $('#stSwap').textContent=lockerMode?'Go to store':'My locker';
-  document.querySelector('#store .wallet').hidden=lockerMode||stTab==='map'||(isTrial()&&stTab==='pow');$('#stTabPow').hidden=lockerMode||isTrial();
-  $('#stCoins').textContent=S.coins;$('#stWal').innerHTML='Your '+walletName()+' loops <small>'+(stTab==='pow'?'Power-ups bought here only work in '+walletName()+'.':'Skins and trails you buy are yours in every mode.')+'</small>';
+  document.querySelector('#store .wallet').hidden=lockerMode||(isTrial()&&stTab==='pow');$('#stTabPow').hidden=lockerMode||isTrial();
+  $('#stCoins').textContent=(stTab==='map'?endLoops():S.coins).toLocaleString();$('#stWal').innerHTML=stTab==='map'?'Your Endless loops <small>Maps are bought with Endless loops and played in Endless.</small>':'Your '+walletName()+' loops <small>'+(stTab==='pow'?'Power-ups bought here only work in '+walletName()+'.':'Skins and trails you buy are yours in every mode.')+'</small>';
   $('#stNPow').textContent=STORE_ITEMS.length+BUNDLES.length;$('#stNSkin').textContent=lockerMode?allSkins().filter(k=>hasSkin(k[0])).length:allSkins().length;$('#stNTrail').textContent=lockerMode?TRAILS.filter(t=>ownTrail(t[0])).length:TRAILS.length;$('#stNMap').textContent=MAPS.length;
   document.querySelectorAll('#store .sttabs [role=tab]').forEach(t=>{const on=t.id===TAB_ID[stTab];t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
   $('#stGrid').removeAttribute('aria-label');$('#stGrid').setAttribute('aria-labelledby',TAB_ID[stTab]);
   $('#stNote').textContent=lockerMode?'Everything you have unlocked. Tap Wear or Use to put a skin or trail on, or Try to take it for a spin. Find more in the store.':stTab==='skin'?'Buy skins with loops: the rarer the skin, the more it costs (Uncommon 200, Rare 600, Epic 2,000, Legendary 6,000). Plain colours are free, and Achievement and Gift skins are earned by playing. Tap Try to test one first. The game pauses while the store is open.'
-    :stTab==='map'?'Maps are free. Each one has its own scenery, rings, music and creature, with the same rules. You can also switch maps with the Map button or the T key. The game pauses while the store is open.'
+    :stTab==='map'?'Desert is free. Every other map costs 300 to 700 Endless loops and is yours for good. Each one has its own scenery, rings, music and creature, with the same rules. Switch between your maps with the arrows by the Map button or the T key. Levels, Daily and Time Trial maps are always free to play there. The game pauses while the store is open.'
     :stTab==='trail'?'Buy trails with loops: Common 100, Rare 500, Epic 1,500, Legendary 4,000. Skin Default is free. Trails work with any skin. Tap Try to test one first. The game pauses while the store is open.'
     :'Bought power-ups are equipped for your next run, one of each, and used up on your first launch. Turn one off to save it for later, here or with the Power-ups button beside the game. Bundles add several power-ups to what you own. Power-ups are not used in Time Trial. The game pauses while the store is open.';
   $('#stChips').hidden=!(stTab==='skin'||stTab==='trail');$('#stStage').hidden=stTab==='pow'||stTab==='map';
@@ -4583,10 +4598,15 @@ function renderStore(){
       document.querySelectorAll('#stChips [data-coll]').forEach(b=>b.onclick=()=>{lkTColl=b.dataset.coll;renderStore();$('#stGrid').scrollTop=0;document.querySelector('#stChips [data-coll="'+lkTColl+'"]')?.focus()})}
   }
   if(stTab==='map'){
-    const mcard=id=>{const on=S.map===id,nw=!CORE_MAPS.includes(id);
-      return '<div class="it ready mapc'+(on?' on':'')+'">'+(nw?'<span class="rar new">New</span>':'')+'<canvas class="mth" width="320" height="240" data-mth="'+id+'" aria-hidden="true"></canvas><b>'+MAP_NAMES[id]+'</b><p>'+MAP_BLURB[id]+'</p>'+
-        '<span class="own">'+(on?'Playing now':'Free')+'</span><div class="btns"><button data-pick="'+id+'"'+(on?' disabled':'')+' aria-label="'+MAP_NAMES[id]+' map: '+(on?'playing now':'play here')+'">'+(on?'Playing':'Play here')+'</button></div></div>'};
-    $('#stGrid').innerHTML='<h3 class="sec">New maps</h3>'+MAPS.filter(m=>!CORE_MAPS.includes(m)).map(mcard).join('')+'<h3 class="sec">Original maps</h3>'+CORE_MAPS.map(mcard).join('');
+    const eb=endLoops();
+    const mcard=id=>{const on=S.mode==='endless'&&S.map===id,own=ownMap(id),pr=MAP_PRICE[id]|0,ask=buyAsk==='map:'+id,poor=!own&&eb<pr;
+      if(!own)return '<div class="it ready mapc forsale"><canvas class="mth" width="320" height="240" data-mth="'+id+'" aria-hidden="true"></canvas><b>'+MAP_NAMES[id]+'</b><p>'+MAP_BLURB[id]+'</p>'+
+        '<span class="own price">'+pr.toLocaleString()+' loops</span><div class="btns"><button data-buymap="'+id+'"'+(poor?' disabled':'')+(ask?' class="ask"':'')+' aria-label="'+MAP_NAMES[id]+' map: '+(poor?'need '+(pr-eb)+' more Endless loops':ask?'tap again to buy for '+pr+' loops':'buy for '+pr+' loops')+'">'+(poor?'Need '+(pr-eb).toLocaleString()+' more':ask?'Tap to confirm':'Buy')+'</button></div></div>';
+      return '<div class="it ready mapc'+(on?' on':'')+'"><canvas class="mth" width="320" height="240" data-mth="'+id+'" aria-hidden="true"></canvas><b>'+MAP_NAMES[id]+'</b><p>'+MAP_BLURB[id]+'</p>'+
+        '<span class="own">'+(on?'Playing now':pr?'Owned':'Free starter map')+'</span><div class="btns"><button data-pick="'+id+'"'+(on?' disabled':'')+' aria-label="'+MAP_NAMES[id]+' map: '+(on?'playing now':'play here')+'">'+(on?'Playing':'Play here')+'</button></div></div>'};
+    const mine=MAPS.filter(ownMap),sale=MAPS.filter(m=>!ownMap(m)).sort((a,b)=>MAP_PRICE[a]-MAP_PRICE[b]);
+    $('#stGrid').innerHTML='<h3 class="sec">Your maps <small>'+mine.length+' / '+MAPS.length+'</small></h3>'+mine.map(mcard).join('')+(sale.length?'<h3 class="sec">For sale</h3>'+sale.map(mcard).join(''):'');
+    document.querySelectorAll('#stGrid button[data-buymap]').forEach(b=>b.onclick=()=>buyMap(b.dataset.buymap));
     document.querySelectorAll('#stGrid canvas[data-mth]').forEach(c=>drawMapThumb(c,c.dataset.mth));
     document.querySelectorAll('#stGrid button[data-pick]').forEach(b=>b.onclick=()=>pickMap(b.dataset.pick));
   }
@@ -4630,7 +4650,14 @@ const MAP_BLURB={
   beach:'Life-buoy rings by a white village with blue domes, a turquoise sea with sailboats and a sandy beach. A seagull snatches stragglers.',
   xmas:'Wreath rings over a snowy village with a lit-up tree, garlands of lights and reindeer in the sky. A flying sleigh scoops up stragglers.',
   haunted:'Ghostly rings by a spooky old house, with bats, tombstones and fog. A ghost drifts in.'};
-function pickMap(id){if(!MAPS.includes(id))return;if(isTrial()||isLevels()){S.endMap=id;setMode('endless')}S.map=id;save();applyMap();beep(880,.07,'triangle',.05);setTimeout(()=>beep(1320,.09,'triangle',.05),80);
+function buyMap(id){
+  const pr=MAP_PRICE[id]|0,eb=endLoops();if(ownMap(id)||!MAPS.includes(id))return;
+  if(eb<pr){toast('You need '+(pr-eb).toLocaleString()+' more Endless loops for '+MAP_NAMES[id]+'.');beep(200,.12,'square',.04);return}
+  if(buyAsk!=='map:'+id){buyAsk='map:'+id;renderStore();document.querySelector('#stGrid [data-buymap="'+id+'"]')?.focus();return}
+  buyAsk=null;addLoops('endless',-pr);S.own.m[id]=1;save();[659,880,1175].forEach((f,i)=>setTimeout(()=>beep(f,.1,'triangle',.06),i*80));
+  pickMap(id);toast('Unlocked '+MAP_NAMES[id]+' for '+pr.toLocaleString()+' loops!')}
+function openMaps(){stTab='map';toggleStore(true)}
+function pickMap(id){if(!MAPS.includes(id)||!ownMap(id))return;if(isTrial()||isLevels()){S.endMap=id;setMode('endless')}S.map=id;save();applyMap();beep(880,.07,'triangle',.05);setTimeout(()=>beep(1320,.09,'triangle',.05),80);
   toast('Now playing on '+MAP_NAMES[id]+'.');toggleStore(false);render()}
 function drawLock(g,x,y){sC(g,x,y,6.5,'rgba(0,0,0,.55)');g.strokeStyle='#ffd166';g.lineWidth=1.4;g.beginPath();g.arc(x,y-1.6,2.2,Math.PI,TAU);g.stroke();g.fillStyle='#ffd166';g.fillRect(x-3,y-1.4,6,4.6)}
 function drawTrailIcon(c,tid){
@@ -4690,7 +4717,7 @@ function setMode(m){if(S.mode===m&&G&&!tryOn)return;tryOn=null;
   const cm=x=>x==='levels'||x==='daily'||x==='trial';
   if(cm(m)&&!cm(S.mode))S.endMap=S.map;
   if(!cm(m)&&cm(S.mode)&&S.endMap&&MAPS.includes(S.endMap)){S.map=S.endMap;applyMap()}
-  S.mode=m;if(!cm(m)&&!MAPS.includes(S.map)){S.map='ocean';applyMap()}useWallet(walletOf(m));save();setPause(false);newRun();uiKey='';render();drawLB();renderLevels();
+  S.mode=m;if(!cm(m)&&(!MAPS.includes(S.map)||!ownMap(S.map))){S.map=START_MAP;applyMap()}useWallet(walletOf(m));save();setPause(false);newRun();uiKey='';render();drawLB();renderLevels();
   lbTab=m==='endless'?'endless':m;S.lbTab=lbTab;drawLB();beep(m==='trial'?784:m==='daily'?698:m==='levels'?659:523,.1,'triangle',.06)}
 $('#modeLevels').onclick=()=>setMode('levels');
 // the Levels card: browse the maps, see what's won, and pick a level
@@ -4862,7 +4889,7 @@ $('#modal').addEventListener('pointerdown',e=>{if(e.target.id==='modal')closeMod
 $('#line').addEventListener('click',()=>{setLine(!S.aim);render()});
 $('#skin').addEventListener('click',()=>openLocker());
 $('#powBtn').addEventListener('click',()=>openKit());
-$('#map').onclick=nextMap;
+$('#map').onclick=()=>{if(S.mode==='endless'||tryOn)openMaps();else nextMap(1)};$('#mapPrev').onclick=()=>{nextMap(-1);render()};$('#mapNext').onclick=()=>{nextMap(1);render()};
 function showVol(){const v=S.vol??80,m=S.music??60;$('#volRange').value=v;$('#volOut').textContent=$('#volNum').textContent=v+'%';$('#musRange').value=m;$('#musOut').textContent=m+'%';
   $('#volX').style.display=v>0?'none':'';$('#volWaves').style.display=v>0?'':'none';$('#volWaves').lastElementChild.style.display=v>=50?'':'none'}
 function volPop(open){$('#volPop').hidden=!open;$('#volBtn').setAttribute('aria-expanded',open);if(open)$('#volRange').focus()}
