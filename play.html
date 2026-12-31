@@ -5011,7 +5011,7 @@ function draw(){
       ctx.fillStyle=c;ctx.fillText(tx,tx0+(many?6:8),ty+(many?0:1));if(many)tx0+=w+4;else ty+=22}
   }
   {const T=th(),ab=ctx.createLinearGradient(0,H-46,0,H);ab.addColorStop(0,'rgba('+T.deep+',0)');ab.addColorStop(1,'rgba('+T.deep+',.85)');ctx.fillStyle=ab;ctx.fillRect(0,H-46,W,46);
-   ctx.fillStyle='rgba('+T.edge+','+(.35+.2*Math.sin(G.t*3))+')';ctx.fillRect(0,H-3,W,3)}
+   if(!document.documentElement.classList.contains('fsm')){ctx.fillStyle='rgba('+T.edge+','+(.35+.2*Math.sin(G.t*3))+')';ctx.fillRect(0,H-3,W,3)}}
   if(slowOn()){ctx.fillStyle='rgba(255,209,102,.08)';ctx.fillRect(0,0,W,H)}
   if(G.half>0&&G.state==='play'){
     ctx.fillStyle='rgba(207,196,255,.07)';ctx.fillRect(0,0,W,H);
