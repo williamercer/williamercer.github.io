@@ -5421,7 +5421,7 @@ $('#npIn').addEventListener('input',()=>{$('#npErr').textContent='';if(npAsk)npR
 $('#npForm').onsubmit=e=>{e.preventDefault();if(!nameCan())return;const v=$('#npIn').value.trim().replace(/\s+/g,' '),bad=nameCheck(v);
   if(bad){$('#npErr').textContent=bad;$('#npIn').focus();beep(200,.12,'square',.04);return}
   if(nameMode==='change'&&v===(S.lbName||'').trim()){$('#npErr').textContent="That's already your username.";$('#npIn').focus();return}
-  if(npAsk!==v){npAsk=v;$('#npGo').textContent='Tap again to keep \u201c'+v+'\u201d';$('#npGo').className='ask';beep(660,.06,'triangle',.04);return}
+  if(nameMode==='change'&&npAsk!==v){npAsk=v;$('#npGo').textContent='Tap again to keep \u201c'+v+'\u201d';$('#npGo').className='ask';beep(660,.06,'triangle',.04);return}
   const was=nameMode;S.lbName=v;S.nameAt=Date.now();save();nameOpen=false;$('#namePop').hidden=true;nameShow();if(window.__fbRename)window.__fbRename();else if(LB.db&&LB.me&&LB.canWrite)LB.writing=LB.writing.then(async()=>{for(const k of Object.keys(BOARDS)){try{const ref=LB.db.doc(BOARDS[k].col+'/'+LB.me),c=await ref.get();if(c.exists)await ref.set(Object.assign({},c.data()||{},{name:v}))}catch(err){}}});
   if(was==='change')drawLB&&drawLB();
   toast(was==='change'?'Your username is now '+v+'.':'Welcome, '+v+'!');[659,880,1175].forEach((f,i)=>setTimeout(()=>beep(f,.1,'triangle',.06),i*80));
