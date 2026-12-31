@@ -435,10 +435,8 @@ html[data-map=space] h1 .ring svg{filter:drop-shadow(0 0 6px #3ad8ffaa)}
 .prem button{background:#2b1a00;color:var(--gold);width:100%}
 .meter{height:10px;background:#2b1a0022;border-radius:6px;overflow:hidden;margin:6px 0 10px}
 .meter i{display:block;height:100%;background:#2b1a00;width:0}
-.prem .fine{background:none;color:#5a3d00;font:700 13px Nunito,sans-serif;min-height:44px;padding:0;text-decoration:underline;width:auto!important}
 ol{font-size:13px;margin:6px 0 0;padding-left:20px;color:#4a3200}
 ol li{display:list-item;margin-bottom:4px}
-#claim{display:inline;min-height:32px;padding:0 10px;margin-top:4px;font-size:13px;width:auto;background:var(--coral);color:#2a0d05}
 .on{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .on button{width:auto;flex:1}
 .how h3{font:700 20px Fredoka,sans-serif;margin:0 0 8px}
@@ -479,15 +477,6 @@ footer button{font-size:13px;min-height:36px}
       <div><b id="sBest">0</b><small id="sBestL">Best</small></div>
       <div class="g"><b id="sCoins">0</b><small id="sCoinsL">Loops saved</small></div>
     </div>
-    <div class="card lv" id="lvCard">
-      <h2>Levels</h2>
-      <p class="sub">100 levels on every map, each one harder than the last. Win all 100 to unlock the next map.</p>
-      <div class="lvmap"><button id="lvPrev" class="ghost" aria-label="Previous map">&lsaquo;</button><div><b id="lvMapName">Ocean</b><small id="lvMapProg"></small></div><button id="lvNext" class="ghost" aria-label="Next map">&rsaquo;</button></div>
-      <div class="lvbar" id="lvBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="lvbt"><span id="lvBarL">Progress to unlock</span><b id="lvBarN">0 / 100</b></div><div class="lvtrack"><i id="lvBarFill"></i></div></div>
-      <div id="lvGrid" class="lvgrid" role="group" aria-label="Levels"></div>
-      <p class="lvnote" id="lvNote"></p>
-      <button id="lvPlay">Play level 1</button>
-    </div>
     <div class="card prem" id="premCard">
       <h2>Loophole<em>+</em></h2>
       <div id="premBody"></div>
@@ -522,7 +511,7 @@ footer button{font-size:13px;min-height:36px}
     </div>
     <div class="goal" id="goal">
       <div aria-hidden="true"><i id="gBank"></i><i id="gRun"></i></div>
-      <p><span id="gText">250 more loops to Loophole+</span><span id="gNum">0 / 250</span></p>
+      <p><span id="gText">10,000 more loops to Loophole+</span><span id="gNum">0 / 10,000</span></p>
     </div>
     <div class="bar">
       <button id="pauseBtn" class="ghost" aria-pressed="false" aria-label="Pause"><svg class="pi" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="12" y="3" width="4" height="14" rx="1.2" fill="currentColor"/></svg><svg class="ri" viewBox="0 0 20 20" aria-hidden="true" style="display:none"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg><span>Pause</span></button>
@@ -547,6 +536,15 @@ footer button{font-size:13px;min-height:36px}
       <form id="lbName" hidden><label for="lbNameIn">Your name on the boards</label><div><input id="lbNameIn" maxlength="20" autocomplete="nickname" placeholder="Player"><button type="submit">Save</button></div></form>
       <button id="lbPlay">Play Time Trial</button>
     </div>
+    <div class="card lv" id="lvCard">
+      <h2>Levels</h2>
+      <p class="sub">100 levels on every map, each one harder than the last. Win all 100 to unlock the next map.</p>
+      <div class="lvmap"><button id="lvPrev" class="ghost" aria-label="Previous map">&lsaquo;</button><div><b id="lvMapName">Ocean</b><small id="lvMapProg"></small></div><button id="lvNext" class="ghost" aria-label="Next map">&rsaquo;</button></div>
+      <div class="lvbar" id="lvBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="lvbt"><span id="lvBarL">Progress to unlock</span><b id="lvBarN">0 / 100</b></div><div class="lvtrack"><i id="lvBarFill"></i></div></div>
+      <div id="lvGrid" class="lvgrid" role="group" aria-label="Levels"></div>
+      <p class="lvnote" id="lvNote"></p>
+      <button id="lvPlay">Play level 1</button>
+    </div>
   </aside>
 </main>
 <footer>Progress is kept in this browser only. Loops are earned by playing; no real money is involved. <button id="reset" class="ghost">Reset progress</button></footer>
@@ -562,7 +560,7 @@ footer button{font-size:13px;min-height:36px}
       <path d="M40 40V22l9 9 11-14 11 14 9-9v18z" fill="#2b1a00"/><path d="M44 36V30l5 5 11-12 11 12 5-5v6z" fill="#fff3c4"/>
     </svg>
     <h2 id="mTitle">Loophole+ unlocked</h2>
-    <p id="mSub">Welcome to the good side of the fine print.</p>
+    <p id="mSub">Welcome aboard.</p>
     <ul id="mPerks"></ul>
     <button id="mGo">Start looping</button>
     <small>Press Space or Enter to jump back in</small>
@@ -637,7 +635,7 @@ window.FB_CONFIG={apiKey:"AIzaSyDX4_L1YsDxZLibyn_Ch6VncEA_Or9aZsc",authDomain:"l
 <script>
 {
 const $=s=>document.querySelector(s);
-const TAU=Math.PI*2, W=400, H=600, PRICE=250, KEY='loophole-v1';
+const TAU=Math.PI*2, W=400, H=600, PRICE=10000, KEY='loophole-v1';
 const S={coins:0,best:0,prem:false,skin:'coral',aim:true,map:'ocean',inv:{},vol:80,music:60,mode:'endless',tbest:0};
 // Maps: the ocean (original) and deep space. Only colours and scenery change; the rules are the same.
 const space=()=>S.map==='space';
@@ -4043,7 +4041,7 @@ function draw(){
     ctx.font='700 20px Fredoka, sans-serif';ctx.fillStyle='#ffd166';
     if(!G.trial)ctx.fillText('+'+G.earned+(G.lv?' Levels':' Endless')+' loops'+(G.prize?' (includes '+G.prize+' prize)':S.prem&&G.got?' (doubled)':''),W/2,H/2+60);
     if(!S.prem&&!G.trial){const need=Math.max(0,PRICE-S.coins);ctx.fillStyle='#a9cfc6';ctx.font='700 14px Nunito, sans-serif';
-      ctx.fillText(need?need+' more loops to Loophole+':'You can afford Loophole+ now',W/2,H/2+88)}
+      ctx.fillText(need?need.toLocaleString()+' more loops to Loophole+':'You can afford Loophole+ now',W/2,H/2+88)}
     if(G.xpGain){ctx.fillStyle='#bdf2e1';ctx.font='700 15px Nunito, sans-serif';ctx.fillText('+'+G.xpGain+' XP'+(G.lvUp?'  ·  Level '+G.lvUp+'! Gift box earned':''),W/2,H/2+112)}
     if(G.overT>.45){ctx.fillStyle='#eaf7f2';ctx.font='700 18px Nunito, sans-serif';ctx.fillText(G.lv&&G.finished?'Tap or press Space for the next level':'Tap or press Space to try again',W/2,H/2+140)}
   }
@@ -4062,8 +4060,8 @@ function syncUI(){
     $('#gBank').style.width=Math.min(100,S.coins/PRICE*100)+'%';
     $('#gRun').style.width=Math.max(0,Math.min(100,have/PRICE*100)-Math.min(100,S.coins/PRICE*100))+'%';
     const need=Math.max(0,PRICE-have);
-    $('#gText').innerHTML=need?'<b>'+need+'</b> more loops to Loophole+':'<b>Enough loops.</b> Unlock Loophole+ in the panel';
-    $('#gNum').textContent=Math.min(have,PRICE)+' / '+PRICE+(pend?' (incl. this run)':'');
+    $('#gText').innerHTML=need?'<b>'+need.toLocaleString()+'</b> more loops to Loophole+':'<b>Enough loops.</b> Unlock Loophole+ in the panel';
+    $('#gNum').textContent=Math.min(have,PRICE).toLocaleString()+' / '+PRICE.toLocaleString()+(pend?' (incl. this run)':'');
   }
 }
 // The creatures, each in local coordinates facing +x. open is the jaw angle (squid: how far its arms spread).
@@ -4280,7 +4278,7 @@ const perks=[
   ['Gold Loopy','A gilded skin with a tiny crown, added to your locker.',ico('<path d="M8 18V10l3 3 3-4 3 4 3-3v8z" fill="#ffd166"/>')]
 ];
 const terms=[
-  'Loophole+ costs 250 loops, earned by playing. No real money is involved, ever.',
+  'Loophole+ costs 10,000 loops, earned by playing. No real money is involved, ever.',
   'Loops are non-refundable, non-transferable and mostly round.',
   'Foresight shows where you are going, not where you should go.',
   'Time loop slows time for up to three seconds per run. Physics regrets nothing.',
@@ -4292,8 +4290,8 @@ let fineOpen=false;
 function setLine(on){S.aim=on;save();const b=$('#line');b.setAttribute('aria-pressed',on);$('#lnState').textContent=on?'On':'Off';beep(on?700:420,.06,'triangle',.05)}
 function render(){
   renderTry();
-  // each mode shows only its own side cards: the level picker in Levels, Loophole+ in Endless
-  $('#lvCard').hidden=!isLevels();$('#premCard').hidden=(S.mode||'endless')!=='endless';
+  // each mode shows only its own side cards: the level picker in Levels (right side), Loophole+ in Endless and Levels (left side)
+  $('#lvCard').hidden=!isLevels();$('#premCard').hidden=isTrial();
   if(typeof BOARDS!=='undefined'){const want=(S.mode||'endless');if(lbTab!==want){lbTab=want;drawLB()}}
   {const el=$('#bank'),c=S.coins|0,prev=+el.dataset.c;
     $('#bankN').textContent=c>=100000?Math.floor(c/1000)+'k':c>=10000?(c/1000).toFixed(1).replace(/\.0$/,'')+'k':c.toLocaleString();
@@ -4316,16 +4314,12 @@ function render(){
     $('#tAim').onclick=()=>{setLine(!S.aim);render()};
     $('#tSkin').onclick=()=>openLocker();
   }else{
-    if(isTrial()){$('#premBody').innerHTML=`<p style="margin:0">Six perks for serious loopers. ${isDaily()?'The daily challenge':'Time Trial'} has no loops: switch to Endless or Levels to unlock it with 250 loops.</p>${perkHtml}`;return}
+    if(isTrial()){$('#premBody').innerHTML=`<p style="margin:0">Six perks for serious loopers. ${isDaily()?'The daily challenge':'Time Trial'} has no loops: switch to Endless or Levels to unlock it with '+PRICE.toLocaleString()+' loops.</p>${perkHtml}`;return}
     const pct=Math.min(100,S.coins/PRICE*100),can=S.coins>=PRICE;
-    $('#premBody').innerHTML=`<p style="margin:0">Six perks for serious loopers. Paid in loops, never in money.</p>${perkHtml}
+    $('#premBody').innerHTML=`<p style="margin:0">Six perks for serious loopers, in Endless and Levels. Paid with your ${walletName()} loops, never with money.</p>${perkHtml}
       <div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div>
-      <button id="buy" ${can?'':'disabled'}>${can?'Unlock for 250 loops':S.coins+' of 250 loops'}</button>
-      <button class="fine" id="fine" aria-expanded="${fineOpen}">${fineOpen?'Hide':'Read'} the fine print</button>
-      ${fineOpen?'<ol>'+terms.map((t,i)=>`<li>${t}${i===6?' <button id="claim">Claim the loophole</button>':''}</li>`).join('')+'</ol>':''}`;
+      <button id="buy" ${can?'':'disabled'}>${can?'Unlock for '+PRICE.toLocaleString()+' loops':S.coins.toLocaleString()+' of '+PRICE.toLocaleString()+' loops'}</button>`;
     $('#buy').onclick=()=>{if(S.coins>=PRICE){S.coins-=PRICE;unlock('Loophole+ unlocked. Welcome aboard.')}};
-    $('#fine').onclick=()=>{fineOpen=!fineOpen;render()};
-    if(fineOpen)$('#claim').onclick=()=>unlock('You found the loophole. Loophole+ is yours, free.');
   }
 }
 function unlock(msg){
