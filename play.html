@@ -637,6 +637,17 @@ html.fsm #toast{z-index:16}
 @media(prefers-reduced-motion:reduce){#modal .box,.conf i{animation:none}.conf{display:none}}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 24px}
 footer button{font-size:13px;min-height:36px}
+
+/* New Year fireworks around the logo: shown on Dec 31 and Jan 1 only (see the script at the end) */
+h1.ny{position:relative}
+h1 .fw{position:absolute;inset:-.3em -.4em -.3em;pointer-events:none;z-index:0}
+h1 .fwb{position:absolute;width:0;height:0}
+h1 .fwb i{position:absolute;left:-.07em;top:-.07em;width:.14em;height:.14em;border-radius:50%;background:var(--c);box-shadow:0 0 .2em var(--c);opacity:0;
+  animation:fwPop var(--d,2.6s) cubic-bezier(.15,.7,.3,1) infinite;animation-delay:var(--w,0s)}
+h1 .fwb i:nth-child(odd){width:.1em;height:.1em;left:-.05em;top:-.05em}
+@keyframes fwPop{0%{opacity:0;transform:rotate(var(--a)) translateX(0) scale(1)}6%{opacity:1}55%{opacity:1}
+  100%{opacity:0;transform:rotate(var(--a)) translateX(var(--r,.75em)) translateY(.25em) scale(.4)}}
+@media (prefers-reduced-motion:reduce){h1 .fwb i{animation:none;opacity:.8;transform:rotate(var(--a)) translateX(calc(var(--r,.75em) * .6))}}
 </style>
 </head>
 <body>
@@ -6342,6 +6353,23 @@ function start(d){
 window.claude?.hot?.snapshot?.(()=>({...S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
+</script>
+
+<script>
+// New Year fireworks on the logo: Dec 31 and Jan 1 (the player's own date). Gone from Jan 2.
+(function(){
+  const isNY=()=>{const d=new Date(),m=d.getMonth(),n=d.getDate();return (m===11&&n===31)||(m===0&&n===1)};
+  const BURSTS=[[3,30,'#ffd166',0],[30,12,'#ff5d73',.7],[58,24,'#7fe3ff',1.4],[84,10,'#b6e35a',.35],[100,38,'#cfc4ff',1.05],[44,80,'#ffb0d8',1.8]];
+  function add(){const h=document.querySelector('header h1');if(!h||h.querySelector('.fw'))return;h.classList.add('ny');
+    const fw=document.createElement('span');fw.className='fw';fw.setAttribute('aria-hidden','true');
+    BURSTS.forEach(([x,y,c,w],k)=>{const b=document.createElement('span');b.className='fwb';b.style.cssText='left:'+x+'%;top:'+y+'%;--c:'+c;
+      const n=12,r=(.65+(k%3)*.18).toFixed(2)+'em',dur=(2.4+(k%2)*.5)+'s';
+      for(let i=0;i<n;i++){const s=document.createElement('i');s.style.cssText='--a:'+(i*360/n+k*9)+'deg;--r:'+r+';--w:'+w+'s;--d:'+dur;b.appendChild(s)}
+      fw.appendChild(b)});
+    h.insertBefore(fw,h.firstChild)}
+  function remove(){const h=document.querySelector('header h1');if(!h)return;h.classList.remove('ny');const f=h.querySelector('.fw');if(f)f.remove()}
+  const sync=()=>isNY()?add():remove();sync();setInterval(sync,60000);
+})();
 </script>
 </body>
 </html>
