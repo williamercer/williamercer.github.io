@@ -628,6 +628,9 @@ html.fsm #toast{z-index:16}
 .prem .psw i{position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff8e6;box-shadow:0 1px 2px #0004;transition:transform .15s}
 .prem .psw[aria-checked=true]{background:#2b1a00;box-shadow:none}.prem .psw[aria-checked=true] i{transform:translateX(20px);background:var(--gold)}
 .prem .psw:focus-visible{outline:3px solid #2b1a00;outline-offset:2px}
+.prem .pmaster{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:6px;padding:10px 12px;border-radius:16px;background:#2b1a0018;box-shadow:inset 0 0 0 2px #2b1a0030}
+.prem .pmaster b{display:block;font:700 18px/1.2 Fredoka,sans-serif}.prem .pmaster span{font-size:14px}
+.prem .perksw.off li{opacity:.45}.prem .psw:disabled{cursor:not-allowed}
 .prem button{background:#2b1a00;color:var(--gold);width:100%}
 .meter{height:10px;background:#2b1a0022;border-radius:6px;overflow:hidden;margin:6px 0 10px}
 .meter i{display:block;height:100%;background:#2b1a00;width:0}
@@ -3609,7 +3612,9 @@ const ownSkin=id=>!skinPrice(id)||!!(S.own&&S.own.s[id]), ownTrail=id=>!trailPri
 const isSpecial=id=>SPECIAL.some(k=>k[0]===id), hasSkin=id=>!isLocked(id)&&ownSkin(id);
 // Loophole+ perks can each be switched off in the Loophole+ panel (S.perkOff). perk(k): owned and switched on
 const PERK_KEYS=['aim','slow','back','dbl','reb','gold'];
-const perk=k=>!!S.prem&&!(S.perkOff&&S.perkOff[k]);
+// S.plusOff switches Loophole+ off entirely (every perk and the gold logo); the perk choices are kept for when it goes back on
+const plusOn=()=>!!S.prem&&!S.plusOff;
+const perk=k=>plusOn()&&!(S.perkOff&&S.perkOff[k]);
 const skinList=()=>SKINS.filter(k=>k[0]==='gold'?perk('gold'):isSpecial(k[0])?hasSkin(k[0]):true);
 const skinNow=()=>skinList().find(k=>k[0]===S.skin)||SKINS[0];
 function nextSkin(){const l=skinList(),i=l.indexOf(skinNow());S.skin=l[(i+1)%l.length][0];save();render();beep(620+i*40,.06,'triangle',.05)}
@@ -5379,7 +5384,7 @@ const terms=[
 let fineOpen=false;
 function setLine(on){S.aim=on;save();const b=$('#line');b.setAttribute('aria-pressed',on);$('#lnState').textContent=on?'On':'Off';beep(on?700:420,.06,'triangle',.05)}
 function render(){
-  {const pr=!!S.prem;document.documentElement.classList.toggle('plus-on',pr);const h=document.querySelector('header h1');if(h)h.setAttribute('aria-label',pr?'Loophole+':'Loophole');document.title=pr?'Loophole+':'Loophole'}
+  {const pr=plusOn();document.documentElement.classList.toggle('plus-on',pr);const h=document.querySelector('header h1');if(h)h.setAttribute('aria-label',pr?'Loophole+':'Loophole');document.title=pr?'Loophole+':'Loophole'}
   renderTry();
   // the level picker shows in Levels (right side); Loophole+ shows in every mode (left side)
   $('#mapPrev').hidden=$('#mapNext').hidden=isTrial()&&!tryOn;
@@ -5402,13 +5407,15 @@ function render(){
   $('#sCoins').textContent=S.coins;$('#sCoinsL').textContent=walletName()+' loops';
   const perkHtml='<ul>'+perks.map(([n,d,i])=>`<li>${i}<div><b>${n}</b><span>${d}</span></div></li>`).join('')+'</ul>';
   if(S.prem){
-    const sw='<ul class="perksw">'+perks.map(([n,d,i],k)=>{const key=PERK_KEYS[k],on=perk(key);return `<li>${i}<div><b>${n}</b><span>${d}</span></div><button class="psw" role="switch" aria-checked="${on}" data-perk="${key}" aria-label="${n}"><i></i></button></li>`}).join('')+'</ul>';
-    $('#premBody').innerHTML=`<p style="margin:0"><b>Active.</b> Switch any perk off or on whenever you like.</p>${sw}
+    const all=plusOn(),sw='<ul class="perksw'+(all?'':' off')+'">'+perks.map(([n,d,i],k)=>{const key=PERK_KEYS[k],on=!(S.perkOff&&S.perkOff[key]);return `<li>${i}<div><b>${n}</b><span>${d}</span></div><button class="psw" role="switch" aria-checked="${on}" data-perk="${key}" aria-label="${n}"${all?'':' disabled'}><i></i></button></li>`}).join('')+'</ul>';
+    $('#premBody').innerHTML=`<div class="pmaster"><div><b>Loophole+</b><span>${all?'On. Switch any perk off or on whenever you like.':'Off. Every perk is paused, and you play like everyone else.'}</span></div><button class="psw" role="switch" aria-checked="${all}" id="plusAll" aria-label="Loophole+ on or off"><i></i></button></div>${sw}
       <div class="on"><button id="tAim">Aim line: ${S.aim?'on':'off'}</button><button id="tSkin">Locker: ${skinNow()[1].toLowerCase()}</button></div>`;
     $('#tAim').onclick=()=>{setLine(!S.aim);render()};
-    $('#premBody').querySelectorAll('.psw').forEach(b=>b.onclick=()=>{const k=b.dataset.perk;S.perkOff=S.perkOff||{};S.perkOff[k]=perk(k);
-      if(k==='back'&&G&&G.state==='play'&&!G.launched&&!G.try)G.revive=perk('back')?1:0;
-      if(k==='gold'&&!perk('gold')&&S.skin==='gold')S.skin=SKINS[0][0];
+    const afterPerks=()=>{if(G&&G.state==='play'&&!G.launched&&!G.try)G.revive=perk('back')?1:0;if(!perk('gold')&&S.skin==='gold')S.skin=SKINS[0][0]};
+    $('#plusAll').onclick=()=>{S.plusOff=plusOn();afterPerks();save();uiKey='';render();beep(plusOn()?988:392,.07,'triangle',.05);
+      toast(plusOn()?'Loophole+ is back on.':'Loophole+ is off. Switch it back on any time.');$('#plusAll').focus()};
+    $('#premBody').querySelectorAll('.psw[data-perk]').forEach(b=>b.onclick=()=>{const k=b.dataset.perk;S.perkOff=S.perkOff||{};S.perkOff[k]=!S.perkOff[k];
+      afterPerks();
       save();uiKey='';render();beep(perk(k)?880:440,.05,'triangle',.04);const nb=$('#premBody').querySelector('[data-perk="'+k+'"]');if(nb)nb.focus()});
     $('#tSkin').onclick=()=>openLocker();
   }else{
