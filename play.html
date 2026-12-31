@@ -6230,6 +6230,9 @@ function checkBadges(){
 let inRun=false;
 // Loophole+ opens once 10,000 loops have been collected in total, in any mode (Endless and Levels together). Nothing is spent.
 const plusHave=()=>ST().loopsAll,plusCan=()=>plusHave()>=PRICE;
+// Loophole+ is only for players who have collected 10,000 loops in total. Unlocks made while the goal was briefly 1 loop are taken back
+// until the player really reaches 10,000; then the normal box (goal bar and unlock button) shows again.
+function plusCheck(){if(S.prem&&plusHave()<PRICE){S.prem=false;S.plusOff=false;if(S.skin==='gold')S.skin=SKINS[0][0];save()}}
 function plusSeed(){const s=ST();if(s.plusSeed)return;s.plusSeed=1;const lv=S.wk==='levels'?S.coins|0:((S.wal&&S.wal.levels||{}).coins|0);s.loopsAll=Math.max(s.loopsAll,endLoops()+lv);save()}
 function runEnd(kind){
   if(!G||G.try||G.ended)return;G.ended=1;inRun=true;const s=ST(),rr=G.top+(G.off||0),endless=!G.trial&&!G.lv;
@@ -6390,7 +6393,7 @@ function start(d){
   let has=false;try{has=!!localStorage.getItem(KEY)}catch(e){}
   if(d&&typeof d==='object'&&'coins' in d&&!has)Object.assign(S,d);
   {const hm=location.hash.slice(1);if(['endless','trial','daily','levels'].includes(hm)&&hm!==S.mode){const cm=x=>x==='levels'||x==='daily'||x==='trial';if(cm(hm)&&!cm(S.mode))S.endMap=S.map;if(!cm(hm)&&cm(S.mode)&&S.endMap&&MAPS.includes(S.endMap))S.map=S.endMap;S.mode=hm}}
-  useWallet(walletOf(S.mode));progInit();plusSeed();setInit();applyMap();newRun();renderLevels();fit();requestAnimationFrame(loop);nameShow();openNamePop();
+  useWallet(walletOf(S.mode));progInit();plusSeed();plusCheck();setInit();applyMap();newRun();renderLevels();fit();requestAnimationFrame(loop);nameShow();openNamePop();
 }
 window.claude?.hot?.snapshot?.(()=>({...S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
