@@ -585,7 +585,9 @@ html.fsm .cab{position:fixed!important;inset:0;z-index:15;width:auto!important;m
 html.fsm .cab #tryBar{display:none}
 html.fsm .play{width:min(100vw,calc(100vh / var(--ar,1.5)));width:min(100vw,calc(100dvh / var(--ar,1.5)))}
 html.fsm canvas{aspect-ratio:1 / var(--ar,1.5)}
-html.fsm canvas{border-radius:0}
+html.fsm canvas{border-radius:clamp(28px,11vw,48px)}
+/* rounded like the phone's screen: keep the corner buttons clear of the curves */
+html.fsm #pauseBtn{left:16px;top:16px}html.fsm #fsBtn{right:16px;bottom:16px}html.fsm #rbMini{left:18px;bottom:18px}html.fsm .play #tutSkip{right:70px;bottom:16px}
 html.fsm #toast{z-index:16}
 #pauseBtn[hidden]{display:none}#pauseBtn[aria-pressed=true]{background:var(--gold);color:#2b1a00}
 #volBtn{display:flex;align-items:center;gap:8px}#volBtn svg{width:20px;height:20px}
