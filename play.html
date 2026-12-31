@@ -250,6 +250,10 @@ html[data-map=volcano] #map i{background:#ff7a2a;box-shadow:0 0 8px #ff7a2a}
 html[data-map=city]{--bg:#120e2c;--deep:#08061a;--card:#221b4a;--mute:#c7b8ee;--mint:#ff8fe6}
 html[data-map=city] .cab{background:linear-gradient(#3a2a7a,#0c0a24);box-shadow:0 18px 40px #0008,inset 0 2px 0 #ff4fd833,0 0 40px #ff4fd822}
 html[data-map=city] canvas{background:#0d0a24}
+html[data-map=grid]{--bg:#0c0c0c;--deep:#000;--card:#1a1a1a;--mute:#bdbdbd;--mint:#ffffff}
+html[data-map=grid] .cab{background:linear-gradient(#3a3a3a,#050505);box-shadow:0 18px 40px #000a,inset 0 2px 0 #ffffff40,0 0 40px #ffffff18}
+html[data-map=grid] canvas{background:#000}
+html[data-map=grid] #map i{background:#fff;box-shadow:0 0 8px #fff}
 html[data-map=city] #map i{background:#ff4fd8;box-shadow:0 0 10px #ff4fd8}
 html[data-map=candy]{--bg:#5a1e44;--deep:#3a1230;--card:#7a2c5e;--mute:#ffd1e6;--mint:#ffc2df}
 html[data-map=candy] .cab{background:linear-gradient(#ff9fcb,#9a3a72);box-shadow:0 18px 40px #0008,inset 0 2px 0 #ffffff55}
@@ -669,11 +673,15 @@ const TH={
   easter:{sky:['#8fd3ff','#e6f7ff'],ring:'#5cb04c',ringAhead:'#4a9a3c',fill:'255,255,255',spike:'#6a1fd0',spikeDark:'#35107a',glow:'255,255,255',edge:'106,31,208',deep:'20,40,20',panel:'30,62,40',mute:'#e6f6d8',timer:'rgba(30,70,30,.9)',burst:'#ffe066',coinEdge:'#9a5a00',shadow:'rgba(255,255,255,.7)',hud:'#2a5a2a',hudGold:'#a0560a'},
   beach:{sky:['#4fb8ee','#c9ecff'],ring:'#ffffff',ringAhead:'#e9eef2',fill:'255,255,255',spike:'#16307a',spikeDark:'#081640',glow:'255,255,255',edge:'22,48,122',deep:'4,30,60',panel:'6,40,80',mute:'#d6efff',timer:'rgba(10,40,90,.9)',burst:'#ffffff',coinEdge:'#9a5a00',shadow:'rgba(255,255,255,.7)',hud:'#0d3b6e',hudGold:'#a0560a'},
   xmas:{sky:['#0b1a3a','#2a4a78'],ring:'#1f5e2c',ringAhead:'#174a22',fill:'255,230,170',spike:'#ffd23f',spikeDark:'#8a6a00',glow:'255,230,170',edge:'212,36,60',deep:'4,10,26',panel:'8,18,40',mute:'#cfe0f4',burst:'#ffffff'},
+  grid:{sky:['#161616','#000000'],ring:'#ffffff',ringAhead:'#c8c8c8',fill:'255,255,255',spike:'#ffffff',spikeDark:'#000000',glow:'255,255,255',edge:'255,255,255',deep:'0,0,0',panel:'12,12,12',mute:'#bdbdbd',burst:'#ffffff',hud:'#d8d8d8'},
   haunted:{sky:['#2b1f3a','#0b0812'],ring:'#c8ffd9',ringAhead:'#86d8a8',fill:'150,255,190',spike:'#ff8a1f',spikeDark:'#8a3a00',glow:'150,255,190',edge:'255,138,31',deep:'8,4,14',panel:'14,8,24',mute:'#c9c0dd',burst:'#c8ffd9'}};
 const thCB={};
-const th=()=>{const k=MAPS.includes(S.map)?S.map:'ocean',t=TH[k];if(!(S.set&&S.set.cb))return t;return thCB[k]||(thCB[k]=Object.assign({},t,{spike:'#ffffff',spikeDark:'#000000'}))};
-function applyMap(){if(!MAPS.includes(S.map))S.map='ocean';document.documentElement.dataset.map=S.map;const b=document.getElementById('mapName');if(b)b.textContent='Map: '+MAP_NAMES[S.map]}
-function nextMap(){if(isDaily()&&!tryOn){toast("Today's challenge is on "+MAP_NAMES[dailyMap()]+'. Switch to Endless to pick a map.');return}
+// Time Trial's own map. It is not in MAPS, so it never shows in the store, the map button or Levels.
+const TRIAL_MAP='grid';const isMap=m=>MAPS.includes(m)||m===TRIAL_MAP;MAP_NAMES.grid='Monochrome';
+const th=()=>{const k=isMap(S.map)?S.map:'ocean',t=TH[k];if(!(S.set&&S.set.cb))return t;return thCB[k]||(thCB[k]=Object.assign({},t,{spike:'#ffffff',spikeDark:'#000000'}))};
+function applyMap(){if(S.map===TRIAL_MAP&&S.mode!=='trial')S.map=MAPS.includes(S.endMap)?S.endMap:'ocean';if(!isMap(S.map))S.map='ocean';document.documentElement.dataset.map=S.map;const b=document.getElementById('mapName');if(b)b.textContent='Map: '+MAP_NAMES[S.map]}
+function nextMap(){if(S.mode==='trial'&&!tryOn){toast('Time Trial always runs on Monochrome. Switch to Endless to pick a map.');return}
+  if(isDaily()&&!tryOn){toast("Today's challenge is on "+MAP_NAMES[dailyMap()]+'. Switch to Endless to pick a map.');return}
   if(isLevels()&&!tryOn){const op=LV_ORDER.filter(lvOpen);if(op.length<2){toast('Win all 100 levels to unlock the next map.');return}
     const m=op[(op.indexOf(S.lvm)+1)%op.length];S.lvm=m;S.lvn=Math.min(LV_N,lvWon(m)+1);lvView=m;save();setPause(false);newRun();render();renderLevels();return}
   S.map=MAPS[(MAPS.indexOf(S.map)+1)%MAPS.length];save();applyMap();beep({pumpkin:311,autumn:523,valentine:1319,lunar:698,jungle:392,japan:880,savanna:466,venice:622,fairy:1568,pirate:349,dino:233,cloud:1397,toy:988,mine:262,mountain:587,ocean:440,space:880,forest:660,desert:550,easter:1047,beach:784,xmas:1175,arctic:990,volcano:330,city:740,candy:1046,haunted:294}[S.map],.12,'sine',.06)}
@@ -2366,6 +2374,81 @@ function drawRobot(pr,t){
   ctx.restore();
 }
 
+/* --- Monochrome: Time Trial's own world. Black and white, futuristic: a glowing grid floor running to the horizon,
+   a sliced white sun, far towers with blinking beacons, drifting data streaks and faint scanlines. Rings are white
+   neon tubes with a turning HUD bracket. A security drone hunts stragglers. --- */
+const MONO=(()=>{const r=XR(5309);return {
+  towers:Array.from({length:11},(_,i)=>({x:i*38+r(-8,8),w:r(18,34),h:r(60,190),win:Array.from({length:40},()=>r(0,1))})),
+  near:Array.from({length:6},(_,i)=>({x:i*72+r(-10,10),w:r(30,48),h:r(110,240)})),
+  dust:Array.from({length:34},()=>({x:r(0,W),y:r(0,1100),l:r(6,26),s:r(.2,.7)})),
+  rails:Array.from({length:4},(_,i)=>({y:i*280+r(0,80),left:i%2===0}))}})();
+function drawMonoBack(t){
+  const cam=G.cam,hz=H-178;
+  // the sliced sun
+  {const cx=W/2,cy=hz-58,R=78;glowAt(cx,cy,R*1.9,'255,255,255',.08);
+   const g=ctx.createLinearGradient(0,cy-R,0,cy+R);g.addColorStop(0,'#f4f4f4');g.addColorStop(1,'#5a5a5a');
+   ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.clip();ctx.fillStyle=g;ctx.fillRect(cx-R,cy-R,R*2,R*2);
+   ctx.fillStyle='#000';for(let i=0;i<7;i++){const y=cy+6+i*11+((t*6)%11),hgt=1.5+i*1.1;ctx.fillRect(cx-R,y,R*2,hgt)}ctx.restore()}
+  // stars and data streaks drifting down
+  for(const d of MONO.dust){const y=wrapY(d.y-cam*d.s+t*14*d.s,1100)-100;if(y>hz||y<-30)continue;
+    ctx.fillStyle='rgba(255,255,255,'+(.15+.35*d.s)+')';ctx.fillRect(d.x,y,1.2,d.l*d.s)}
+  // far towers, grey, with lit windows and blinking tops
+  for(const b of MONO.towers){const top=hz-b.h;ctx.fillStyle='#161616';ctx.fillRect(b.x,top,b.w,b.h);
+    ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=1;ctx.strokeRect(b.x+.5,top+.5,b.w-1,b.h);
+    let k=0;for(let wy=top+8;wy<hz-6;wy+=9)for(let wx=b.x+4;wx<b.x+b.w-5;wx+=7){const v=b.win[k++%40];if(v<.6)continue;
+      ctx.fillStyle='rgba(255,255,255,'+(v>.93?.55:.18)+')';ctx.fillRect(wx,wy,3,4)}
+    if(Math.sin(t*2.4+b.x)>.2){glowAt(b.x+b.w/2,top-4,9,'255,255,255',.5);ctx.fillStyle='#fff';ctx.fillRect(b.x+b.w/2-1,top-5,2,2)}}
+  // the horizon line, then the grid floor rushing toward you
+  ctx.fillStyle='#000';ctx.fillRect(0,hz,W,H-hz);
+  const hg=ctx.createLinearGradient(0,hz-14,0,hz+14);hg.addColorStop(0,'rgba(255,255,255,0)');hg.addColorStop(.5,'rgba(255,255,255,.35)');hg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=hg;ctx.fillRect(0,hz-14,W,28);
+  ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=1;ctx.beginPath();
+  for(let i=-12;i<=12;i++){ctx.moveTo(W/2+i*6,hz);ctx.lineTo(W/2+i*70,H)}
+  const ph=(t*.55+cam*-.002)%1;
+  for(let i=0;i<12;i++){const f=Math.pow((i+((ph%1)+1)%1)/12,2.2),y=hz+f*(H-hz);ctx.moveTo(0,y);ctx.lineTo(W,y)}
+  ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillRect(0,hz,W,1);
+  // near towers at the sides, dark with white edge lights
+  for(const b of MONO.near){if(b.x>60&&b.x<W-90)continue;const top=hz+30-b.h;ctx.fillStyle='#0b0b0b';ctx.fillRect(b.x,top,b.w,H-top);
+    ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillRect(b.x,top,1.5,H-top);ctx.fillRect(b.x+b.w-1.5,top,1.5,H-top);
+    for(let y=top+12;y<H;y+=26){ctx.fillStyle='rgba(255,255,255,'+(.25+.25*Math.sin(t*3+y*.1))+')';ctx.fillRect(b.x+4,y,b.w-8,2)}}
+  // light rails on the side walls with a pulse running along them
+  for(const rl of MONO.rails){const y=wrapY(rl.y-cam*.6,1120)-120;if(y<-30||y>H+30)continue;
+    const x0=rl.left?0:W-74,x1=rl.left?74:W;ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(x0,y,74,3);
+    const px=x0+((t*90+rl.y)%74);glowAt(px,y+1,14,'255,255,255',.7);ctx.fillStyle='#fff';ctx.fillRect(px-6,y,12,3)}
+  // scanlines
+  ctx.fillStyle='rgba(0,0,0,.18)';for(let y=(t*20)%4;y<H;y+=4)ctx.fillRect(0,y,W,1);
+}
+// a ring as a white neon tube, with a turning HUD bracket and tick marks
+function drawMonoRing(x,y,r,seed,active,ahead,t){
+  ctx.fillStyle='rgba(255,255,255,'+(active?.07:.03)+')';ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+  ctx.save();ctx.globalAlpha=ahead?.7:1;ctx.shadowColor='#fff';ctx.shadowBlur=active?22:10;
+  ctx.lineWidth=active?6:5;ctx.strokeStyle=ahead?'#c8c8c8':'#ffffff';ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();ctx.restore();
+  ctx.lineWidth=1.5;ctx.strokeStyle='#000';ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();
+  // HUD bracket: two arcs that turn slowly, and little ticks
+  const a0=t*(seed%2?.6:-.6)+seed;ctx.strokeStyle='rgba(255,255,255,'+(active?.85:.4)+')';ctx.lineWidth=2;
+  for(const o of [0,Math.PI]){ctx.beginPath();ctx.arc(x,y,r+9,a0+o,a0+o+.9);ctx.stroke()}
+  ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<12;i++){const a=i*TAU/12;ctx.moveTo(x+Math.cos(a)*(r-9),y+Math.sin(a)*(r-9));ctx.lineTo(x+Math.cos(a)*(r-5),y+Math.sin(a)*(r-5))}ctx.stroke();
+}
+// the hunter: a security drone that glides in from the side with a scanning eye and a grabber
+function drawDrone(pr,t){
+  const o=pr.open;ctx.save();
+  // rotors
+  for(const rx of [-62,-14]){ctx.fillStyle='#2a2a2a';ctx.fillRect(rx-2,-34,4,10);ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;const s=Math.abs(Math.sin(t*40+rx));ctx.beginPath();ctx.ellipse(rx,-36,22*s+4,3,0,0,TAU);ctx.stroke()}
+  // body
+  ctx.fillStyle='#e8e8e8';ctx.beginPath();ctx.roundRect(-74,-26,72,34,12);ctx.fill();
+  ctx.fillStyle='#111';ctx.beginPath();ctx.roundRect(-70,-4,64,10,4);ctx.fill();
+  ctx.fillStyle='#fff';for(let i=0;i<6;i++)if(Math.floor(t*8+i)%6===i)ctx.fillRect(-66+i*10,-1,6,4);
+  // the eye
+  ctx.fillStyle='#000';ctx.beginPath();ctx.arc(-12,-12,11,0,TAU);ctx.fill();
+  glowAt(-10,-12,16,'255,255,255',.5+.3*Math.sin(t*6));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-9+Math.sin(t*3)*2,-12,4,0,TAU);ctx.fill();
+  // a scanning beam
+  ctx.fillStyle='rgba(255,255,255,.08)';ctx.beginPath();ctx.moveTo(-8,-12);ctx.lineTo(70,-40-o*10);ctx.lineTo(70,16+o*10);ctx.closePath();ctx.fill();
+  // grabber arm and claw
+  ctx.strokeStyle='#bdbdbd';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-2,4);ctx.lineTo(10,4);ctx.stroke();
+  ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(10,4);ctx.lineTo(18,-4-o*7);ctx.lineTo(24,0);ctx.moveTo(10,4);ctx.lineTo(18,12+o*7);ctx.lineTo(24,8);ctx.stroke();
+  ctx.restore();
+}
+
 /* --- 14. Underground Mine --- */
 const MINE=(()=>{const r=XR(1409);return {gems:Array.from({length:14},()=>({x:r(10,W-10),y:r(0,1040),c:['#4ae0ff','#ff4a8a','#7aff6a','#ffd23f','#b06bff'][Math.floor(r(0,5))]})),beams:mkSides(r)}})();
 function drawMineBack(t){
@@ -2419,6 +2502,7 @@ function drawBack(t){
   const m=S.map;
   if(m==='arctic')drawArcticBack(G.t);
   else if(m==='volcano')drawVolcanoBack(G.t);
+  else if(m==='grid')drawMonoBack(G.t);
   else if(m==='city')drawCityBack(G.t);
   else if(m==='candy')drawCandyBack(G.t);
   else if(m==='haunted')drawHauntedBack(G.t);
@@ -2436,6 +2520,7 @@ function drawMapRing(x,y,r,i,active,ahead,t){
   else if(m==='space'){drawMoon(x,y,r-3,i,active?.3:.12);if(active){ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke()}}
   else if(m==='arctic')drawIceRing(x,y,r,i,active,ahead);
   else if(m==='volcano')drawLavaRing(x,y,r,i,active,ahead,t);
+  else if(m==='grid')drawMonoRing(x,y,r,i,active,ahead,t);
   else if(m==='city')drawNeonRing(x,y,r,i,active,ahead,t);
   else if(m==='candy')drawDonutRing(x,y,r,i,active,ahead);
   else if(m==='haunted')drawGhostRing(x,y,r,i,active,ahead,t);
@@ -2978,6 +3063,7 @@ const SONGS={
   space:{bpm:100,chords:[[45,[57,60,64,71]],[41,[57,60,65,69]],[38,[57,62,65,72]],[40,[55,59,64,67]]],arp:'square',pad:'sawtooth',padCut:900,bright:.4},
   arctic:{bpm:86,chords:[[50,[62,66,69,74]],[47,[62,66,71,74]],[43,[62,67,71,74]],[45,[61,64,69,73]]],arp:'sine',pad:'sine',padCut:1800,bright:.3},
   volcano:{bpm:104,chords:[[40,[52,55,59,64]],[36,[48,52,55,60]],[38,[50,54,57,62]],[35,[47,51,54,59]]],arp:'triangle',pad:'sawtooth',padCut:700,bright:.1},
+  grid:{bpm:120,chords:[[45,[57,60,64,69]],[41,[53,57,60,64]],[43,[55,59,62,67]],[40,[52,55,59,64]]],arp:'square',pad:'sawtooth',padCut:800,bright:.15},
   city:{bpm:108,chords:[[45,[57,60,64,69]],[41,[53,57,60,65]],[48,[55,60,64,67]],[43,[55,59,62,67]]],arp:'square',pad:'sawtooth',padCut:1100,bright:.3},
   candy:{bpm:112,chords:[[48,[60,64,67,72]],[45,[60,64,69,72]],[41,[60,65,69,72]],[43,[59,62,67,71]]],arp:'triangle',pad:'triangle',padCut:1600,bright:.4},
   pumpkin:{bpm:96,chords:[[40,[52,55,59,64]],[36,[52,55,60,64]],[38,[50,54,57,62]],[35,[51,54,59,63]]],arp:'square',pad:'sawtooth',padCut:900,bright:.2},
@@ -3035,7 +3121,7 @@ function musTick(){
   const quiet=paused||helpOpen||storeOpen||progOpen||modalOpen||document.hidden;
   const lvl=quiet?0:musLevel()*(G&&G.state==='over'?.6:1);
   mus.out.gain.setTargetAtTime(lvl,ac.currentTime,.25);
-  const song=SONGS[MAPS.includes(S.map)?S.map:'ocean'];
+  const song=SONGS[isMap(S.map)?S.map:'ocean'];
   const sp=G?Math.max(0,Math.min(1,(speed()-200)/100)):0;
   const bpm=song.bpm+sp*28, st=60/bpm/4;   // a sixteenth note
   if(mus.next<ac.currentTime-.5)mus.next=ac.currentTime+.05;   // catch up after the tab slept
@@ -3293,6 +3379,7 @@ function newRun(){
   if(!trial&&!tryOn)for(const it of STORE_ITEMS)arm[it.id]=it.ready&&isEq(it.id);
   let lv=null; const daily=trial&&isDaily();
   if(daily&&S.map!==dailyMap()){S.map=dailyMap();applyMap()}
+  if(trial&&!daily&&S.map!==TRIAL_MAP){if(MAPS.includes(S.map)&&!S.endMap)S.endMap=S.map;S.map=TRIAL_MAP;applyMap()}
   if(levels){lvFix();arm.head=false;lv=Object.assign({m:S.lvm,n:S.lvn,goal:lvGoal(S.lvn)},lvSpec(S.lvm,S.lvn));if(S.map!==lv.m){S.map=lv.m;applyMap()}}
   G={trial,daily,clock:0,lv,finishI:daily?DAILY_RINGS:trial?TRIAL_RINGS:lv?lv.rings:-1,arm,off:lv?lv.off:daily?dailyOff():arm.head?HEAD_START:0,shield:0,rings:[],coins:[],parts:[],score:0,got:0,state:'play',launched:false,
      try:tryOn?1:0,bonus:[],gems:[],slow:3,revive:S.prem&&!trial&&!tryOn?1:0,rb:{charge:1},mag:0,half:0,pows:[],grace:0,t:0,overT:0,trail:[],tp:[],best:false,
@@ -3526,9 +3613,11 @@ PREDS.thunder={name:'a thundercloud',verb:'Zapped by ',k:1.1,axis:'side',start:1
   sound(){for(let i=0;i<5;i++)setTimeout(()=>beep(60+Math.random()*40,.25,'sawtooth',.07),i*60);setTimeout(()=>beep(1800,.1,'square',.04),400)}};
 PREDS.robot={name:'a wind-up robot',verb:'Grabbed by ',k:1.1,axis:'side',start:160,m:[14,0],tEat:1.2,dieT:2.5,openMax:1,exit:'through',spd:[80,140],draw:drawRobot,
   sound(){for(let i=0;i<8;i++)setTimeout(()=>beep(i%2?660:440,.05,'square',.04),i*70)}};
+PREDS.drone={name:'a security drone',verb:'Caught by ',k:1.1,axis:'side',start:160,m:[22,4],tEat:1.1,dieT:2.4,openMax:1,exit:'through',spd:[90,150],draw:drawDrone,
+  sound(){for(let i=0;i<6;i++)setTimeout(()=>beep(i%2?1760:1320,.05,'square',.04),i*60)}};
 PREDS.mole={name:'a giant mole',k:1.1,axis:'below',start:160,m:[12,0],tEat:1.05,dieT:2.4,openMax:.9,exit:'retreat',spd:[90,170],draw:drawMole,ink:'rgba(100,70,45,.85)',
   sound(){for(let i=0;i<6;i++)setTimeout(()=>beep(120+Math.random()*60,.07,'square',.05),i*80)}};
-const MAP_PRED={pumpkin:'scarecrow',autumn:'badger',valentine:'cupid',lunar:'dragon',jungle:'jaguar',japan:'koi',savanna:'lion',venice:'pigeons',fairy:'toad',pirate:'kraken',dino:'trex',cloud:'thunder',toy:'robot',mine:'mole',mountain:'yeti',easter:'fox',beach:'seagull',xmas:'sleigh',arctic:'walrus',volcano:'firebird',city:'cat',candy:'gummy',haunted:'ghost'};
+const MAP_PRED={grid:'drone',pumpkin:'scarecrow',autumn:'badger',valentine:'cupid',lunar:'dragon',jungle:'jaguar',japan:'koi',savanna:'lion',venice:'pigeons',fairy:'toad',pirate:'kraken',dino:'trex',cloud:'thunder',toy:'robot',mine:'mole',mountain:'yeti',easter:'fox',beach:'seagull',xmas:'sleigh',arctic:'walrus',volcano:'firebird',city:'cat',candy:'gummy',haunted:'ghost'};
 const ALIEN_NAMES={anglerfish:'a three-eyed lure alien',squid:'a tentacled alien',ufo:'a UFO',whale:'a giant star-eater'};
 const PRED_ORDER=['anglerfish','squid','shark','whale'];
 // world offset of a creature's mouth from its origin (side: flipped by dir; below: turned to face up)
@@ -4545,7 +4634,7 @@ const MAP_BLURB={
   beach:'Life-buoy rings by a white village with blue domes, a turquoise sea with sailboats and a sandy beach. A seagull snatches stragglers.',
   xmas:'Wreath rings over a snowy village with a lit-up tree, garlands of lights and reindeer in the sky. A flying sleigh scoops up stragglers.',
   haunted:'Ghostly rings by a spooky old house, with bats, tombstones and fog. A ghost drifts in.'};
-function pickMap(id){if(!MAPS.includes(id))return;if(isLevels()||isDaily()){S.endMap=id;setMode('endless')}S.map=id;save();applyMap();beep(880,.07,'triangle',.05);setTimeout(()=>beep(1320,.09,'triangle',.05),80);
+function pickMap(id){if(!MAPS.includes(id))return;if(isTrial()||isLevels()){S.endMap=id;setMode('endless')}S.map=id;save();applyMap();beep(880,.07,'triangle',.05);setTimeout(()=>beep(1320,.09,'triangle',.05),80);
   toast('Now playing on '+MAP_NAMES[id]+'.');toggleStore(false);render()}
 function drawLock(g,x,y){sC(g,x,y,6.5,'rgba(0,0,0,.55)');g.strokeStyle='#ffd166';g.lineWidth=1.4;g.beginPath();g.arc(x,y-1.6,2.2,Math.PI,TAU);g.stroke();g.fillStyle='#ffd166';g.fillRect(x-3,y-1.4,6,4.6)}
 function drawTrailIcon(c,tid){
@@ -4602,10 +4691,10 @@ $('#stSwap').onclick=()=>{if(kitMode){kitMode=false;lockerMode=false;stTab='pow'
 $('#storeBtn').onclick=()=>toggleStore(true);
 /* ---------- modes ---------- */
 function setMode(m){if(S.mode===m&&G&&!tryOn)return;tryOn=null;
-  const cm=x=>x==='levels'||x==='daily';
+  const cm=x=>x==='levels'||x==='daily'||x==='trial';
   if(cm(m)&&!cm(S.mode))S.endMap=S.map;
   if(!cm(m)&&cm(S.mode)&&S.endMap&&MAPS.includes(S.endMap)){S.map=S.endMap;applyMap()}
-  S.mode=m;useWallet(walletOf(m));save();setPause(false);newRun();uiKey='';render();drawLB();renderLevels();
+  S.mode=m;if(!cm(m)&&!MAPS.includes(S.map)){S.map='ocean';applyMap()}useWallet(walletOf(m));save();setPause(false);newRun();uiKey='';render();drawLB();renderLevels();
   lbTab=m==='endless'?'endless':m;S.lbTab=lbTab;drawLB();beep(m==='trial'?784:m==='daily'?698:m==='levels'?659:523,.1,'triangle',.06)}
 $('#modeLevels').onclick=()=>setMode('levels');
 // the Levels card: browse the maps, see what's won, and pick a level
@@ -5074,7 +5163,7 @@ function drawTut(){
 function start(d){
   let has=false;try{has=!!localStorage.getItem(KEY)}catch(e){}
   if(d&&typeof d==='object'&&'coins' in d&&!has)Object.assign(S,d);
-{const hm=location.hash.slice(1);if(['endless','trial','daily','levels'].includes(hm)&&hm!==S.mode){const cm=x=>x==='levels'||x==='daily';if(cm(hm)&&!cm(S.mode))S.endMap=S.map;if(!cm(hm)&&cm(S.mode)&&S.endMap&&MAPS.includes(S.endMap))S.map=S.endMap;S.mode=hm}}
+{const hm=location.hash.slice(1);if(['endless','trial','daily','levels'].includes(hm)&&hm!==S.mode){const cm=x=>x==='levels'||x==='daily'||x==='trial';if(cm(hm)&&!cm(S.mode))S.endMap=S.map;if(!cm(hm)&&cm(S.mode)&&S.endMap&&MAPS.includes(S.endMap))S.map=S.endMap;S.mode=hm}}
   useWallet(walletOf(S.mode));progInit();setInit();applyMap();newRun();renderLevels();fit();requestAnimationFrame(loop);
 }
 window.claude?.hot?.snapshot?.(()=>({...S}));
