@@ -125,7 +125,7 @@ html.plus-on h1 .crown{display:block;position:absolute;left:-.12em;top:-.36em;wi
 #store .sec small{font:800 12px Nunito,sans-serif;color:var(--mute);margin-left:6px}
 #store .note{font-size:13px;color:var(--mute);margin:0 20px 18px}
 #help .note{font-size:13px;color:var(--mute);margin:12px 0 0}
-main{display:grid;grid-template-columns:minmax(0,320px) minmax(0,auto) minmax(0,320px);grid-template-areas:'d g r' 'l g r';grid-template-rows:auto 1fr;justify-content:center;gap:24px;padding:8px max(3vw,16px) 32px;max-width:1440px;margin:0 auto;align-items:start}
+main{display:grid;grid-template-columns:minmax(0,320px) minmax(0,auto) minmax(0,320px);grid-template-areas:'l g r' 'l g d';grid-template-rows:auto 1fr;justify-content:center;gap:24px;padding:8px max(3vw,16px) 32px;max-width:1440px;margin:0 auto;align-items:start}
 main>.cab{grid-area:g}
 main>.side.l{grid-area:l}
 main>.dock{grid-area:d}
@@ -143,15 +143,16 @@ aside [hidden]{display:none!important}
 .dock .dk[hidden]{display:none!important}
 .dock .dk>:first-child{grid-row:1/3}
 .dock .dk b{align-self:end}.dock .dk small{align-self:start}
-.dock .mapsw{grid-column:1/-1}.dock .mapsw #map{flex:1;justify-content:center;min-width:0}.dock .mapsw #map span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dock .mapsw{grid-column:1/-1}
+.dock .dkp{width:100%;min-height:58px;border-radius:18px;justify-content:center;background:#ffffff14;color:var(--ink)}.dock .mapsw #map{flex:1;justify-content:center;min-width:0}.dock .mapsw #map span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dock #volBtn{width:100%;height:100%;justify-content:center;border-radius:18px}
 .dock #volPop{left:auto;right:0}
 .dock #volBtn{padding:0 8px;gap:6px}.dock #volBtn span{flex:none}
 .dock .goal{grid-column:1/-1;margin-top:2px}
-@media(max-width:1100px){.dock{grid-template-columns:repeat(5,minmax(0,1fr))}.dock .mapsw{grid-column:1/4;grid-row:2}.dock #vol{grid-column:4/6;grid-row:2}.dock .goal{display:none!important}}
-@media(max-width:640px){.dock{gap:6px;padding:8px}.dock .dk{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:0;padding:6px 2px!important;border-radius:14px!important}.dock .dk>:first-child{grid-row:auto}
+@media(max-width:1100px){.dock{grid-template-columns:repeat(5,minmax(0,1fr))}.dock .mapsw{grid-column:1/4;grid-row:2}.dock .dkp{grid-column:4/6;grid-row:2;min-height:44px}.dock .goal{display:none!important}}
+@media(max-width:640px){.dock .mapsw{grid-column:1/5}.dock .dkp{grid-column:5/6;padding:0;min-height:38px}.dock .dkp>span:not(.lvb){display:none}.dock .mapsw #map i{display:none}
+  .dock{gap:6px;padding:8px}.dock .dk{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:0;padding:6px 2px!important;border-radius:14px!important}.dock .dk>:first-child{grid-row:auto}
   .dock .dk b{font-size:11px;white-space:nowrap}.dock .dk small{font-size:10px!important;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.dock .mapsw #map,.dock #volBtn,.dock .mapsw button{min-height:38px}
-  .dock .mapsw{grid-column:1/5}.dock #vol{grid-column:5/6}.dock #volBtn>span:first-of-type{display:none}.dock #volBtn{padding:0 4px;gap:4px;font-size:13px}
   .dock #bank svg{width:20px;height:20px}.dock #bank b{font-size:13px}.dock #line svg{width:22px;height:22px}.dock #skin i,.dock #powBtn .pi{width:22px;height:22px}.dock #rebound .rm{width:26px;height:26px}.dock #rebound .rm svg{width:20px;height:20px}.dock #rebound{box-shadow:none}}
 #line{width:100%;padding:12px 4px;border-radius:36px;display:flex;flex-direction:column;align-items:center;gap:4px;background:#ffffff14;color:var(--ink);font-size:13px;line-height:1.15}
 #line svg{width:30px;height:30px}#line small{font:700 13px Nunito,sans-serif;opacity:.85}
@@ -201,10 +202,6 @@ aside [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){#rebound,.goal i{transition:none}}
 canvas{display:block;width:100%;aspect-ratio:2/3;border-radius:18px;background:#082125;touch-action:none;cursor:pointer;outline:none}
 canvas:focus-visible{box-shadow:0 0 0 3px var(--gold)}
-.bar{display:flex;gap:8px;margin-top:10px;flex-wrap:nowrap;justify-content:center}
-.bar>*{flex:0 1 auto;min-width:0;white-space:nowrap}
-@media(max-width:640px){.bar>button{padding:0 12px;font-size:15px}}
-.bar .brk{flex-basis:100%;height:0}
 .mapsw{display:flex;gap:4px;align-items:stretch}
 .mapsw #mapPrev,.mapsw #mapNext{padding:0;width:44px;min-width:44px;display:grid;place-items:center}
 .mapsw svg{width:20px;height:20px}
@@ -380,8 +377,13 @@ html[data-map=space] h1 .ring svg{filter:drop-shadow(0 0 6px #3ad8ffaa)}
 #vol{position:relative;display:flex}
 .modes{display:flex;gap:6px;margin:0 auto;align-self:center;flex-wrap:wrap;justify-content:center}
 header #menuBtn{margin-left:0}
-@media(max-width:1180px){header>p{display:none}}
-@media(max-width:820px){header .modes{order:3;flex-basis:100%;margin:4px 0 0}header #menuBtn{margin-left:auto}}
+.hbtns{display:flex;gap:8px;align-items:center;align-self:center}
+.hbtns .hb,.hbtns #volBtn{background:#ffffff14;color:var(--ink)}
+header #volPop{top:calc(100% + 8px);bottom:auto;left:auto;right:0}
+@media(max-width:640px){.hbtns #volBtn span,#menuBtn span{display:none}.hbtns button{padding:0 12px}.hbtns{gap:6px}}
+@media(max-width:1500px){header>p{display:none}}
+.hbtns #volBtn>span:first-of-type{display:none}.hbtns #volBtn{gap:6px}
+@media(max-width:1100px){header .modes{order:3;flex-basis:100%;margin:4px 0 0}header .hbtns{margin-left:auto}}
 .modes[hidden]{display:none}
 #tryBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px;border-radius:16px;background:#ffffff12;border:2px solid var(--mint)}
 #tryBar[hidden]{display:none}
@@ -450,7 +452,8 @@ header #menuBtn{margin-left:0}
 #lbName input:focus{outline:none;border-color:var(--gold)}
 .lb #lbName button{width:auto;margin:0;padding:0 16px}
 .lb button{width:100%;margin-top:12px}
-#pauseBtn{display:flex;align-items:center;gap:8px}#pauseBtn svg{width:18px;height:18px}
+#pauseBtn{position:absolute;left:10px;top:10px;z-index:2;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:#000000a0;color:#fff;box-shadow:0 0 0 2px #ffffff40}
+#pauseBtn svg{width:18px;height:18px}#pauseBtn[hidden]{display:none}#pauseBtn[aria-pressed=true]{background:var(--gold);color:#2b1a00}
 #volBtn{display:flex;align-items:center;gap:8px}#volBtn svg{width:20px;height:20px}
 #volPop{position:absolute;bottom:calc(100% + 8px);left:0;z-index:5;background:var(--card);border-radius:16px;box-shadow:0 14px 40px #0009;padding:10px 14px;display:grid;grid-template-columns:auto minmax(120px,1fr) auto;align-items:center;gap:6px 10px;min-width:260px}
 #volPop[hidden]{display:none}
@@ -511,7 +514,14 @@ footer button{font-size:13px;min-height:36px}
       <button role="tab" id="modeDaily" aria-selected="false" aria-controls="game" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="13" r="2" fill="currentColor"/></svg>Daily</button>
       <button role="tab" id="modeLevels" aria-selected="false" aria-controls="game" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h4v-5H3zM8 17h4V8H8zM13 17h4V3h-4z" fill="currentColor"/></svg>Levels</button>
     </div>
-  <button id="menuBtn" aria-haspopup="dialog" aria-controls="help"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Menu</button>
+  <div class="hbtns">
+    <button id="storeBtn" class="ghost hb" aria-haspopup="dialog" aria-controls="store">Store</button>
+    <div id="vol">
+      <button id="volBtn" class="ghost" aria-expanded="false" aria-controls="volPop"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><g id="volWaves" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 7.5a3.5 3.5 0 0 1 0 5"/><path d="M15.5 5a7 7 0 0 1 0 10"/></g><path id="volX" d="M13 7.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"/></svg><span>Volume</span> <span id="volNum">80%</span></button>
+      <div id="volPop" hidden><label for="volRange">Volume</label><input type="range" id="volRange" min="0" max="100" step="5" value="80"><output for="volRange" id="volOut">80%</output><label for="musRange">Music</label><input type="range" id="musRange" min="0" max="100" step="5" value="60"><output for="musRange" id="musOut">60%</output></div>
+    </div>
+  <button id="menuBtn" aria-haspopup="dialog" aria-controls="help"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Menu</span></button>
+  </div>
 </header>
 <main>
   <div class="card dock" id="dock" role="group" aria-label="Game controls">
@@ -526,10 +536,7 @@ footer button{font-size:13px;min-height:36px}
         <span class="rm"><svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6v18"/><path d="M23 8l-12 7 12 7"/><path d="M17 22h6v-5"/></g></svg></span>
         <b>Rebound</b><small id="rbState">Ready</small>
       </div>
-      <div id="vol">
-        <button id="volBtn" class="ghost" aria-expanded="false" aria-controls="volPop"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><g id="volWaves" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 7.5a3.5 3.5 0 0 1 0 5"/><path d="M15.5 5a7 7 0 0 1 0 10"/></g><path id="volX" d="M13 7.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"/></svg><span>Volume</span> <span id="volNum">80%</span></button>
-        <div id="volPop" hidden><label for="volRange">Volume</label><input type="range" id="volRange" min="0" max="100" step="5" value="80"><output for="volRange" id="volOut">80%</output><label for="musRange">Music</label><input type="range" id="musRange" min="0" max="100" step="5" value="60"><output for="musRange" id="musOut">60%</output></div>
-      </div>
+      <button id="progBtn" class="ghost dkp" aria-haspopup="dialog" aria-controls="prog"><span class="lvb" id="progLv">1</span><span>Progress</span><i class="dot" id="progDot" hidden></i></button>
       <div class="mapsw" id="mapSw"><button id="mapPrev" class="ghost" aria-label="Previous map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="map" class="ghost" aria-label="Maps: open the map store"><i aria-hidden="true"></i><span id="mapName">Map: Desert</span></button><button id="mapNext" class="ghost" aria-label="Next map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="goal" id="goal">
       <div aria-hidden="true"><i id="gBank"></i><i id="gRun"></i></div>
@@ -554,12 +561,8 @@ footer button{font-size:13px;min-height:36px}
     </div>
     <div class="play">
       <button id="tutSkip" class="ghost" hidden>Skip tutorial</button>
+      <button id="pauseBtn" class="ghost" aria-pressed="false" aria-label="Pause" title="Pause (P)"><svg class="pi" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="12" y="3" width="4" height="14" rx="1.2" fill="currentColor"/></svg><svg class="ri" viewBox="0 0 20 20" aria-hidden="true" style="display:none"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg></button>
       <canvas id="game" tabindex="0" aria-label="Loophole game. Press space or tap to launch."></canvas>
-    </div>
-    <div class="bar">
-      <button id="pauseBtn" class="ghost" aria-pressed="false" aria-label="Pause"><svg class="pi" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="12" y="3" width="4" height="14" rx="1.2" fill="currentColor"/></svg><svg class="ri" viewBox="0 0 20 20" aria-hidden="true" style="display:none"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg><span>Pause</span></button>
-      <button id="storeBtn" class="ghost" aria-haspopup="dialog" aria-controls="store">Store</button>
-      <button id="progBtn" class="ghost" aria-haspopup="dialog" aria-controls="prog"><span class="lvb" id="progLv">1</span><span>Progress</span><i class="dot" id="progDot" hidden></i></button>
     </div>
   </section>
   <aside class="side r" aria-label="Leaderboard">
@@ -4008,11 +4011,12 @@ function draw(){
   ctx.textAlign='right';ctx.font='700 18px Fredoka, sans-serif';ctx.fillStyle=th().hudGold||(space()?'#7fe9ff':'#ffd166');
   if(G.state!=='over'&&!G.trial)ctx.fillText(G.got+(G.got===1?' loop':' loops'),W-16,34);
   ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  const PY=canPause()?44:0;
   if(S.prem){
-    ctx.textAlign='left';ctx.fillStyle='rgba(255,255,255,.15)';ctx.fillRect(16,22,80,8);
-    ctx.fillStyle='#ffd166';ctx.fillRect(16,22,80*G.slow/3,8);
-    ctx.font='700 13px Nunito, sans-serif';ctx.fillText('time',16,48);
-    if(G.revive)ctx.fillText('rewind ready',16,66);
+    ctx.textAlign='left';ctx.fillStyle='rgba(255,255,255,.15)';ctx.fillRect(16,22+PY,80,8);
+    ctx.fillStyle='#ffd166';ctx.fillRect(16,22+PY,80*G.slow/3,8);
+    ctx.font='700 13px Nunito, sans-serif';ctx.fillText('time',16,48+PY);
+    if(G.revive)ctx.fillText('rewind ready',16,66+PY);
   }
   if(G.state==='play'){  // store items in play (or waiting for the first launch)
     const tags=[];
@@ -4023,7 +4027,7 @@ function draw(){
       if(G.arm.big&&G.top<BIG_RINGS)tags.push(['big catch','#bdf2e1']);if(G.arm.lucky)tags.push(['lucky diamond','#7fe3ff']);if(G.arm.aim)tags.push(['wide aim','#ffd166']);
       if(G.wind)tags.push(['second wind','#c9f7ff']);if(G.repel)tags.push(['repellent','#b6e35a'])}
     // labels wrap into rows across the top-left so a long list doesn't cover the play area
-    const many=tags.length>4;ctx.textAlign='left';ctx.font='800 '+(many?11:12)+'px Nunito, sans-serif';let ty=S.prem?(G.revive?90:72):26,tx0=14;
+    const many=tags.length>4;ctx.textAlign='left';ctx.font='800 '+(many?11:12)+'px Nunito, sans-serif';let ty=(S.prem?(G.revive?90:72):26)+PY,tx0=14;
     for(const [tx,c] of tags){const w=ctx.measureText(tx).width+(many?12:16);if(tx0>14&&tx0+w>(many?162:200)){tx0=14;ty+=many?19:22}
       ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.roundRect(tx0,ty-12,w,many?16:18,8);ctx.fill();
       ctx.fillStyle=c;ctx.fillText(tx,tx0+(many?6:8),ty+(many?0:1));if(many)tx0+=w+4;else ty+=22}
@@ -4283,10 +4287,12 @@ function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h
 
 const slowOn=()=>S.prem&&slowHeld&&G.slow>0&&G.state==='play'&&!paused;
 /* ---------- pause ---------- */
+// pausing is for Endless and Levels; Time Trial and Daily run on the clock
+const canPause=()=>!isTrial()||!!tryOn;
 function setPause(on){
-  if(on&&(!G||G.state!=='play'))return;
+  if(on&&(!G||G.state!=='play'||!canPause()))return;
   paused=on; slowHeld=false;
-  const b=$('#pauseBtn'); b.setAttribute('aria-pressed',on); b.querySelector('span').textContent=on?'Resume':'Pause';
+  const b=$('#pauseBtn'); b.setAttribute('aria-pressed',on); b.setAttribute('aria-label',on?'Resume':'Pause'); b.title=on?'Resume (P)':'Pause (P)';
   b.querySelector('.pi').style.display=on?'none':''; b.querySelector('.ri').style.display=on?'':'none';
 }
 function drawPause(){
@@ -4323,7 +4329,7 @@ function fitCab(){
     const w=Math.max(280,Math.min(below?colW:Math.min(colW,760),Math.floor(Math.max(240,avail)*2/3+side)));
     if(Math.abs(cab.offsetWidth-w)<2)break;cab.style.width=w+'px'}
 }
-addEventListener('resize',fitCab);{const fro=new ResizeObserver(()=>requestAnimationFrame(fitCab));fro.observe(document.querySelector('header'));fro.observe(document.querySelector('.bar'));fro.observe($('#dock'))}
+addEventListener('resize',fitCab);{const fro=new ResizeObserver(()=>requestAnimationFrame(fitCab));fro.observe(document.querySelector('header'));fro.observe($('#dock'))}
 setTimeout(fitCab,0);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitCab);
 
 /* ---------- premium panel ---------- */
@@ -4352,6 +4358,7 @@ function render(){
   renderTry();
   // the level picker shows in Levels (right side); Loophole+ shows in every mode (left side)
   $('#mapPrev').hidden=$('#mapNext').hidden=isTrial()&&!tryOn;
+  $('#pauseBtn').hidden=!canPause();
   $('#lvCard').hidden=!isLevels();$('#premCard').hidden=false;
   if(typeof BOARDS!=='undefined'){const want=(S.mode||'endless');if(lbTab!==want){lbTab=want;drawLB()}}
   {const el=$('#bank'),c=S.coins|0,prev=+el.dataset.c;
