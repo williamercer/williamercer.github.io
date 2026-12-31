@@ -3908,7 +3908,9 @@ function draw(){
     ctx.fillStyle='rgba(255,209,102,.8)';
     for(let d=0;d<reach;d+=2){x+=tx*2;y+=ty*2;
       if(wide&&((x<9&&tx<0)||(x>W-9&&tx>0))){tx=-tx;bounced=true}
-      if(d>=18&&d%14===0){ctx.globalAlpha=(1-d/reach)*(bounced?.7:1);ctx.fillStyle=bounced?'rgba(189,242,225,.9)':'rgba(255,209,102,.8)';ctx.beginPath();ctx.arc(x,y,2.2,0,TAU);ctx.fill()}}
+      // each dot is bright with a dark rim, so it shows up on light and dark maps alike
+      if(d>=18&&d%14===0){ctx.globalAlpha=.5+.5*(1-d/reach);ctx.fillStyle='rgba(10,10,20,.85)';ctx.beginPath();ctx.arc(x,y,4.6,0,TAU);ctx.fill();
+        ctx.fillStyle=bounced?'#7ff0ff':'#ffd23f';ctx.beginPath();ctx.arc(x,y,3,0,TAU);ctx.fill()}}
     ctx.globalAlpha=1;
   }
   // particles
