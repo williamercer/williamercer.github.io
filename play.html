@@ -4816,10 +4816,11 @@ function buyUpg(id){const l=(S.upg||{})[id]|0,c=UPG_COST[l];if(l>=UPG_MAX)return
 
 // ---- gift boxes ----
 let giftWon=null;
+const GEM_CHANCE=.03; // about 1 box in 33 holds a gem skin
 function openGift(){
   if((S.gifts|0)<1)return;sellAsk=null;S.gifts--;ST().giftsOpened++;
   const locked=GIFT_SKINS.filter(id=>!S.unl[id]),r=Math.random(),items=STORE_ITEMS.filter(i=>i.ready);
-  if(locked.length&&r<.15){const id=locked[Math.floor(Math.random()*locked.length)];S.unl=Object.assign({},S.unl,{[id]:true});giftWon={k:'skin',id}}
+  if(locked.length&&r<GEM_CHANCE){const id=locked[Math.floor(Math.random()*locked.length)];S.unl=Object.assign({},S.unl,{[id]:true});giftWon={k:'skin',id}}
   else if(r<.45&&items.length){const it=items[Math.floor(Math.random()*items.length)];S.inv[it.id]=(S.inv[it.id]|0)+1;S.ginv=Object.assign({},S.ginv,{[it.id]:((S.ginv||{})[it.id]|0)+1});giftWon={k:'pow',it}}
   else if(r<.6){giftWon={k:'xp',n:0};giftWon.n=addXP(60,true)}
   else{const n=20+5*Math.floor(Math.random()*21);S.coins+=n;giftWon={k:'loops',n}}
@@ -4970,7 +4971,7 @@ function renderProg(){
         '<button data-upg="'+u.id+'"'+(max||S.coins<c?' disabled':'')+' aria-label="'+(max?u.name+' is maxed':'Buy '+u.name+' level '+(l+1)+' for '+c+' loops')+'">'+(max?'Max':c+' loops')+'</button></div>'}).join('')}
   else if(pgTab==='gift'){
     const n=S.gifts|0,w=giftWon;let won='<p>'+(n?'Tap the box to open it.':'Level up or earn badges to get gift boxes.')+'</p>';
-    if(w){if(w.k==='skin'){const k=SKINS.find(x=>x[0]===w.id);won='<canvas width="192" height="192" data-pgsk="'+w.id+'" aria-hidden="true"></canvas><b>'+k[1]+' skin!</b><p>A gift-only skin. Wear it from the store or locker.</p>'}
+    if(w){if(w.k==='skin'){const k=SKINS.find(x=>x[0]===w.id);won='<canvas width="192" height="192" data-pgsk="'+w.id+'" aria-hidden="true"></canvas><b>'+k[1]+' skin!</b><p>A rare gift-only skin, found in about 1 box in 33. Wear it from the store or locker.</p>'}
       else if(w.k==='pow')won='<span class="ic" style="width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:#ffffff14;color:'+w.it.color+'" aria-hidden="true">'+w.it.icon+'</span><b>'+w.it.name+'</b><p>One added to your '+walletName()+' power-ups.</p>';
       else if(w.k==='xp')won='<b>+'+w.n+' XP</b><p>A boost toward your next level.</p>';
       else won='<b>+'+w.n+' loops</b><p>Added to your '+walletName()+' wallet.</p>'}
@@ -4982,7 +4983,7 @@ function renderProg(){
       ...STORE_ITEMS.filter(it=>giftPowLeft(it.id)>0).map(it=>'<div class="row"><span class="ic" aria-hidden="true" style="color:'+it.color+'">'+it.icon+'</span><div><b>'+it.name+' × '+giftPowLeft(it.id)+'</b><small>From gift boxes, in your '+walletName()+' power-ups.</small></div>'+sellBtn('pow',it.id,it.name)+'</div>')];
     h='<div class="gift">'+GIFT_SVG+'<p class="lead" style="margin:0">'+(n?'You have <b style="color:var(--gold)">'+n+'</b> gift box'+(n>1?'es':'')+'.':'No gift boxes right now.')+'</p>'+
       '<button id="pgOpen"'+(n?'':' disabled')+'>Open a gift box</button><div class="won" aria-live="polite">'+won+'</div>'+
-      '<p class="lead">Boxes hold loops, power-ups, XP or one of '+GIFT_SKINS.length+' gift-only gem skins ('+sk+' found).</p></div>'+
+      '<p class="lead">Boxes hold loops, power-ups, XP or one of '+GIFT_SKINS.length+' gift-only gem skins ('+sk+' found). Gem skins are rare: about 1 box in 33.</p></div>'+
       '<h3>Your gift items</h3><p class="lead">Sell anything that came from a gift box for '+GIFT_SELL+' '+walletName()+' loops each.</p>'+(mine.length?mine.join(''):'<p class="lead">Nothing to sell yet.</p>')}
   else{
     const s=ST(),eat=Object.entries(s.eatenN).sort((a,b)=>b[1]-a[1]),mr=Object.entries(s.mapRuns).filter(([m])=>MAPS.includes(m)).sort((a,b)=>b[1]-a[1]),row=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>';
