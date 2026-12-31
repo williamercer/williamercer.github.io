@@ -676,7 +676,7 @@ footer button{font-size:13px;min-height:36px}
       <div class="mapsw" id="mapSw"><button id="mapPrev" class="ghost" aria-label="Previous map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="map" class="ghost" aria-label="Maps: open the map store"><i aria-hidden="true"></i><span id="mapName">Map: Desert</span></button><button id="mapNext" class="ghost" aria-label="Next map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="goal" id="goal">
       <div aria-hidden="true"><i id="gBank"></i><i id="gRun"></i></div>
-      <p><span id="gText">Collect 10,000 loops for Loophole+</span><span id="gNum">0 / 10,000</span></p>
+      <p><span id="gText">Collect 1 loop for Loophole+</span><span id="gNum">0 / 1</span></p>
     </div>
   </div>
   <aside class="side l" aria-label="Your scores">
@@ -814,7 +814,7 @@ window.FB_CONFIG={apiKey:"AIzaSyDX4_L1YsDxZLibyn_Ch6VncEA_Or9aZsc",authDomain:"l
 {
 const $=s=>document.querySelector(s);
 let H=600; // the game is 400 wide; full screen on a tall phone makes it taller (up to 900)
-const TAU=Math.PI*2, W=400, PRICE=10000, KEY='loophole-v1';
+const TAU=Math.PI*2, W=400, PRICE=1, KEY='loophole-v1';
 const S={coins:0,best:0,prem:false,skin:'coral',aim:true,map:'desert',inv:{},vol:80,music:60,mode:'endless',tbest:0};
 // Maps: the ocean (original) and deep space. Only colours and scenery change; the rules are the same.
 const space=()=>S.map==='space';
@@ -5070,7 +5070,7 @@ function draw(){
     ctx.font='700 20px Fredoka, sans-serif';ctx.fillStyle='#ffd166';
     if(!G.trial)ctx.fillText('+'+G.earned+(G.lv?' Levels':' Endless')+' loops'+(G.prize?' (includes '+G.prize+' prize)':S.prem&&G.got?' (doubled)':''),W/2,H/2+60);
     if(!S.prem&&!G.trial){const need=Math.max(0,PRICE-plusHave());ctx.fillStyle='#a9cfc6';ctx.font='700 14px Nunito, sans-serif';
-      ctx.fillText(need?'Collect '+need.toLocaleString()+' more loops for Loophole+':'Loophole+ is ready to unlock',W/2,H/2+88)}
+      ctx.fillText(need?'Collect '+need.toLocaleString()+' more loop'+(need===1?'':'s')+' for Loophole+':'Loophole+ is ready to unlock',W/2,H/2+88)}
     if(G.xpGain){ctx.fillStyle='#bdf2e1';ctx.font='700 15px Nunito, sans-serif';ctx.fillText('+'+G.xpGain+' XP'+(G.lvUp?'  ·  Level '+G.lvUp+'! Gift box earned':''),W/2,H/2+112)}
     if(G.overT>.45){ctx.fillStyle='#eaf7f2';ctx.font='700 18px Nunito, sans-serif';ctx.fillText(G.lv&&G.finished?'Tap or press Space for the next level':'Tap or press Space to try again',W/2,H/2+140)}
   }
@@ -5090,7 +5090,7 @@ function syncUI(){
     $('#gBank').style.width=Math.min(100,base/PRICE*100)+'%';
     $('#gRun').style.width=Math.max(0,Math.min(100,have/PRICE*100)-Math.min(100,base/PRICE*100))+'%';
     const need=Math.max(0,PRICE-have);
-    $('#gText').innerHTML=need?'Collect <b>'+need.toLocaleString()+'</b> more loops for Loophole+':'<b>10,000 collected.</b> Unlock Loophole+ in the panel';
+    $('#gText').innerHTML=need?'Collect <b>'+need.toLocaleString()+'</b> more loop'+(need===1?'':'s')+' for Loophole+':'<b>'+PRICE.toLocaleString()+' collected.</b> Unlock Loophole+ in the panel';
     $('#gNum').textContent=Math.min(have,PRICE).toLocaleString()+' / '+PRICE.toLocaleString()+(pend?' (incl. this run)':'');
   }
 }
@@ -5335,7 +5335,7 @@ const perks=[
   ['Gold Loopy','A gilded skin with a tiny crown, added to your locker.',ico('<path d="M8 18V10l3 3 3-4 3 4 3-3v8z" fill="#ffd166"/>')]
 ];
 const terms=[
-  'Loophole+ unlocks once you have collected 10,000 loops in total across Endless and Levels. Nothing is spent, and no real money is involved, ever.',
+  'Loophole+ unlocks once you have collected your first loop across Endless and Levels. Nothing is spent, and no real money is involved, ever.',
   'Loops are non-refundable, non-transferable and mostly round.',
   'Foresight shows where you are going, not where you should go.',
   'Time loop slows time for up to three seconds per run. Physics regrets nothing.',
@@ -5375,9 +5375,9 @@ function render(){
     $('#tSkin').onclick=()=>openLocker();
   }else{
     const hv=plusHave(),pct=Math.min(100,hv/PRICE*100),can=plusCan();
-    $('#premBody').innerHTML=`<p style="margin:0">Six perks for serious loopers, in every mode. Unlocks once you've collected ${PRICE.toLocaleString()} loops in total across Endless and Levels. You keep your loops: nothing is spent.</p>${perkHtml}
+    $('#premBody').innerHTML=`<p style="margin:0">Six perks for serious loopers, in every mode. Unlocks once you've collected your first loop, in Endless or Levels. You keep your loops: nothing is spent.</p>${perkHtml}
       <div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div>
-      <button id="buy" ${can?'':'disabled'}>${can?'Unlock Loophole+':Math.min(hv,PRICE).toLocaleString()+' of '+PRICE.toLocaleString()+' loops collected'}</button>`;
+      <button id="buy" ${can?'':'disabled'}>${can?'Unlock Loophole+':Math.min(hv,PRICE).toLocaleString()+' of '+PRICE.toLocaleString()+' loop'+(PRICE===1?'':'s')+' collected'}</button>`;
     $('#buy').onclick=()=>{if(plusCan())unlock('Loophole+ unlocked. Welcome aboard.')};
   }
 }
@@ -6176,12 +6176,12 @@ function checkBadges(){
 
 // ---- the end of every real run (not Try) goes through here ----
 let inRun=false;
-// Loophole+ opens once 10,000 loops have been collected in total, in any mode (Endless and Levels together). Nothing is spent.
+// Loophole+ opens once 1 loop have been collected in total, in any mode (Endless and Levels together). Nothing is spent.
 const plusHave=()=>ST().loopsAll,plusCan=()=>plusHave()>=PRICE;
 function plusSeed(){const s=ST();if(s.plusSeed)return;s.plusSeed=1;const lv=S.wk==='levels'?S.coins|0:((S.wal&&S.wal.levels||{}).coins|0);s.loopsAll=Math.max(s.loopsAll,endLoops()+lv);save()}
 function runEnd(kind){
   if(!G||G.try||G.ended)return;G.ended=1;inRun=true;const s=ST(),rr=G.top+(G.off||0),endless=!G.trial&&!G.lv;
-  const was=s.loopsAll;s.runs++;s.ringsAll+=G.top;s.loopsAll+=G.got;if(!S.prem&&was<PRICE&&s.loopsAll>=PRICE)setTimeout(()=>note('You\u2019ve collected 10,000 loops! Loophole+ is ready to unlock.'),400);s.gemsAll+=G.gemsRun|0;s.time+=G.pt||0;s.mapRuns[S.map]=(s.mapRuns[S.map]|0)+1;
+  const was=s.loopsAll;s.runs++;s.ringsAll+=G.top;s.loopsAll+=G.got;if(!S.prem&&was<PRICE&&s.loopsAll>=PRICE)setTimeout(()=>note('You\u2019ve collected your first loop! Loophole+ is ready to unlock.'),400);s.gemsAll+=G.gemsRun|0;s.time+=G.pt||0;s.mapRuns[S.map]=(s.mapRuns[S.map]|0)+1;
   if(G.daily){s.dailyRuns++;if(kind==='daily')s.dailyWins++}else if(G.trial){s.trialRuns++;if(kind==='trial')s.trialWins++}
   if(kind==='win'){s.lvWins++;s.starsWon+=G.stars|0}
   if(endless&&G.score>s.bestRun)s.bestRun=G.score;
