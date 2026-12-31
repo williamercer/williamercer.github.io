@@ -157,12 +157,12 @@ aside [hidden]{display:none!important}
 @media(max-width:640px){.dock .mapsw{grid-column:1/5}.dock .dkp{grid-column:5/6;padding:0;min-height:38px}.dock .dkp>span:not(.lvb){display:none}.dock .mapsw #map i{display:none}
   .dock{gap:6px;padding:8px}.dock .dk{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:0;padding:6px 2px!important;border-radius:14px!important}.dock .dk>:first-child{grid-row:auto}
   .dock .dk b{font-size:11px;white-space:nowrap}.dock .dk small{font-size:10px!important;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.dock .mapsw #map,.dock #volBtn,.dock .mapsw button{min-height:38px}
-  .dock #bank svg{width:20px;height:20px}.dock #bank b{font-size:13px}.dock #line svg{width:22px;height:22px}.dock #skin i,.dock #powBtn .pi{width:22px;height:22px}.dock #rebound .rm{width:26px;height:26px}.dock #rebound .rm svg{width:20px;height:20px}.dock #rebound{box-shadow:none}}
+  .dock #bank svg{width:20px;height:20px}.dock #bank b{font-size:13px}.dock #line svg{width:22px;height:22px}.dock #skin .skcv{width:30px;height:30px}.dock #powBtn .pi{width:22px;height:22px}.dock #rebound .rm{width:26px;height:26px}.dock #rebound .rm svg{width:20px;height:20px}.dock #rebound{box-shadow:none}}
 #line{width:100%;padding:12px 4px;border-radius:36px;display:flex;flex-direction:column;align-items:center;gap:4px;background:#ffffff14;color:var(--ink);font-size:13px;line-height:1.15}
 #line svg{width:30px;height:30px}#line small{font:700 13px Nunito,sans-serif;opacity:.85}
 #line[aria-pressed=true]{background:var(--gold);color:#2b1a00}
 #skin{width:100%;padding:12px 4px;border-radius:36px;display:flex;flex-direction:column;align-items:center;gap:4px;background:#ffffff14;color:var(--ink);font-size:13px;line-height:1.15}
-#skin i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#ffffff88 0 14%,var(--sk) 15% 62%,var(--skd) 63%);box-shadow:0 0 0 2px #ffffff30}
+#skin .skcv{width:34px;height:34px;display:block;flex:none;background:none!important;border-radius:0;aspect-ratio:auto;cursor:inherit;touch-action:auto}
 #skin small{font:700 13px Nunito,sans-serif;opacity:.85}
 #powBtn{width:100%;padding:12px 2px;border-radius:36px;display:flex;flex-direction:column;align-items:center;gap:4px;background:#ffffff14;color:var(--ink);font-size:12px;line-height:1.15}
 #powBtn .pi{position:relative;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;color:var(--gold)}
@@ -698,7 +698,7 @@ h1 .fwb i:nth-child(odd){width:.1em;height:.1em;left:-.05em;top:-.05em}
         <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="7" cy="23" r="4" fill="currentColor"/><g fill="currentColor"><circle cx="13" cy="17" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="23" cy="7" r="2"/></g></svg>
         <b>Line</b><small id="lnState">On</small>
       </button>
-      <button id="skin" class="dk" aria-label="Open your locker of skins and trails"><i></i><b>Locker</b><small id="skName">Coral</small></button>
+      <button id="skin" class="dk" aria-label="Open your locker of skins and trails"><canvas class="skcv" id="skinCv" width="84" height="84" aria-hidden="true"></canvas><b>Locker</b><small id="skName">Coral</small></button>
       <button id="powBtn" class="dk" aria-label="Your power-ups"><span class="pi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 1L4 11h5l-1 8 7-10h-5z" fill="currentColor"/></svg><em id="powN" hidden></em></span><b>Power-ups</b><small id="powState">None</small></button>
       <div id="rebound" class="dk" data-s="ready" role="status" aria-label="Automatic rebound status" title="Automatic: bounces you back if you go off the edge">
         <span class="rm"><svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6v18"/><path d="M23 8l-12 7 12 7"/><path d="M17 22h6v-5"/></g></svg></span>
@@ -3633,6 +3633,11 @@ const addLoops=(k,n)=>{if(S.wk===k)S.coins+=n;else{const w=S.wal[k]=S.wal[k]||{c
 const walletName=()=>S.wk==='levels'?'Levels':'Endless';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const cv=$('#game');let ctx=cv.getContext('2d');
+// the Locker button shows the equipped skin itself, drawn with the same artwork as in the game (animated skins keep moving)
+function drawSkinBtn(){const c=document.getElementById('skinCv');if(!c||!c.offsetParent)return;const d=Math.min(3,window.devicePixelRatio||1),px=Math.round(c.clientWidth*d)||84;
+  if(c.width!==px){c.width=px;c.height=px}const g=c.getContext('2d'),z=c.width/34;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
+  try{g.save();g.scale(z,z);drawLoopy(g,17,18.5,1,0,skinNow(),performance.now()/1000);g.restore()}catch(e){g.restore()}}
+setInterval(drawSkinBtn,120);
 // ---------- skin artwork ----------
 // Each special skin can draw behind Loopy (back), on the body clipped to it (pat) and on top after the eye (top).
 // c = {g, x, y, vx, vy (facing), px, py (perpendicular), t, at(k,o): a point k ahead and o to the side}
