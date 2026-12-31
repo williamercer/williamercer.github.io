@@ -4669,7 +4669,7 @@ function burst(x,y,c,n=10){for(let i=0;i<n;i++){const a=rnd(0,TAU),s=rnd(40,160)
 function putBack(i,grace){
   const p=G.p, r=ringOf(i); p.fly=false; p.jt=0; p.ring=i; p.a=-Math.PI/2; p.ft=0;
   r.gone=false; r.offscreen=false; if(r.timed){r.left=r.max||null}
-  if(r.spike&&inArc(p.a,r.spike.a-.4,r.spike.len+.8))r.spike=null;
+  if(r.spike&&inArc(p.a,r.spike.a-.4,r.spike.len+.8)){if(G.maze)p.a=r.spike.a+r.spike.len/2+Math.PI;else r.spike=null}  // maze spikes stay: Loopy goes back opposite them instead
   G.grace=grace; place();
 }
 function die(why){
@@ -4680,13 +4680,14 @@ function die(why){
     return;
   }
   if(why==='spike'&&G.breaks>0){
+    if(G.maze){G.breaks--; G.grace=1.2; beep(1500,.05,'square',.04);shake(3);vib(30);toast('Spike Breaker saved you. Maze spikes can\u2019t be smashed.'+(G.breaks?' '+G.breaks+' left.':''));return}
     G.breaks--; G.grace=1.2; const r=ringOf(p.ring), sp=r.spike; r.spike=null;
     if(sp)for(let k=0;k<6;k++){const a=sp.a+sp.len*k/5;burst(r.x+Math.cos(a)*r.r,r.y+Math.sin(a)*r.r,th().spike,5)}
     beep(1500,.05,'square',.04);beep(700,.12,'triangle',.06);shake(4);vib(30);
     toast('Spike smashed! '+(G.breaks?G.breaks+' breaker'+(G.breaks>1?'s':'')+' left.':'Spike Breaker used up.')); return;
   }
   if(why==='spike'&&G.shield>0){
-    G.shield=0; G.grace=1.4; ringOf(p.ring).spike=null;
+    G.shield=0; G.grace=1.4; if(!G.maze)ringOf(p.ring).spike=null;
     burst(p.x,p.y,'#9fe7ff',22); beep(880,.12,'triangle',.07); setTimeout(()=>beep(440,.15,'triangle',.06),70);
     shake(4);vib(30);toast('Shield blocked the spike.'); return;
   }
@@ -4958,7 +4959,8 @@ function step(dt){
             else beep(400,.06);
             burst(p.x,p.y,'#bdf2e1',8);
             // never punish a landing: a spike under Loopy, or one it would reach before anyone could react, retracts until passed once
-            if(r.spike){
+            // (not in spike maze levels: there the spikes never fade or vanish)
+            if(r.spike&&!G.maze){
               const sp=r.spike, on=inArc(p.a,sp.a,sp.len);
               const ahead=on?0:(((p.dir>0?sp.a-p.a:p.a-(sp.a+sp.len))%TAU)+TAU)%TAU;
               const react=speed()/r.r*1.0;
