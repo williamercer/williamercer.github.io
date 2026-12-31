@@ -593,7 +593,7 @@ h1 .fwb i:nth-child(odd){width:.1em;height:.1em;left:-.05em;top:-.05em}
   const isNY=()=>{const d=new Date(),m=d.getMonth(),n=d.getDate();return (m===11&&n===31)||(m===0&&n===1)};
   const BURSTS=[[3,30,'#ffd166',0],[30,12,'#ff5d73',.7],[58,24,'#7fe3ff',1.4],[84,10,'#b6e35a',.35],[100,38,'#cfc4ff',1.05],[44,80,'#ffb0d8',1.8]];
   function add(){const h=document.querySelector('.hero h1');if(!h||h.querySelector('.fw'))return;h.classList.add('ny');
-    const fw=document.createElement('span');fw.className='fw';fw.setAttribute('aria-hidden','true');
+    const fw=document.createElement('i');fw.className='fw';fw.style.fontStyle='normal';fw.setAttribute('aria-hidden','true');
     BURSTS.forEach(([x,y,c,w],k)=>{const b=document.createElement('span');b.className='fwb';b.style.cssText='left:'+x+'%;top:'+y+'%;--c:'+c;
       const n=12,r=(.65+(k%3)*.18).toFixed(2)+'em',dur=(2.4+(k%2)*.5)+'s';
       for(let i=0;i<n;i++){const s=document.createElement('i');s.style.cssText='--a:'+(i*360/n+k*9)+'deg;--r:'+r+';--w:'+w+'s;--d:'+dur;b.appendChild(s)}
