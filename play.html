@@ -595,6 +595,9 @@ html.fsm canvas{aspect-ratio:1 / var(--ar,1.5)}
 @keyframes storeShim{from{background-position:100% 0}to{background-position:-150% 0}}
 @keyframes storeGlow{0%,100%{opacity:.35}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#storeBtn::before,#storeBtn::after{animation:none}}
+/* while a pop-up is open the page behind it must not scroll (see lockScroll in the script) */
+html.noscroll,html.noscroll body{overflow:hidden!important}
+[role=dialog],[role=dialog] *{overscroll-behavior:contain}
 html.fsm canvas{border-radius:clamp(28px,11vw,48px)}
 /* rounded like the phone's screen: keep the corner buttons clear of the curves */
 html.fsm #pauseBtn{left:16px;top:16px}html.fsm #fsBtn{right:16px;bottom:16px}html.fsm #rbMini{left:18px;bottom:18px}html.fsm .play #tutSkip{right:70px;bottom:16px}
@@ -6398,6 +6401,23 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
     h.insertBefore(fw,h.firstChild)}
   function remove(){const h=document.querySelector('header h1');if(!h)return;h.classList.remove('ny');const f=h.querySelector('.fw');if(f)f.remove()}
   const sync=()=>isNY()?add():remove();sync();setInterval(sync,60000);
+})();
+</script>
+
+<script>
+// Keep the page behind pop-ups still: when the store, menu, progress, preview, username or result pop-up is open,
+// the page can't scroll, and scrolling past the end of a pop-up's list doesn't spill over to the page.
+(function(){
+  const ids=['store','help','prog','modal','namePop','mapPv'],els=ids.map(id=>document.getElementById(id)).filter(Boolean);
+  const h=document.documentElement;
+  function sync(){const open=els.some(e=>!e.hidden);if(open===h.classList.contains('noscroll'))return;
+    if(open){const gap=innerWidth-h.clientWidth;h.classList.add('noscroll');document.body.style.paddingRight=gap>0?gap+'px':''}
+    else{h.classList.remove('noscroll');document.body.style.paddingRight=''}}
+  const mo=new MutationObserver(sync);els.forEach(e=>mo.observe(e,{attributes:true,attributeFilter:['hidden']}));sync();
+  // touch screens: a swipe on a pop-up's backdrop (or on a list already at its end) must not move the page
+  document.addEventListener('touchmove',e=>{if(!h.classList.contains('noscroll'))return;
+    let n=e.target;while(n&&n!==document.body){if(n.scrollHeight>n.clientHeight+1){const o=getComputedStyle(n).overflowY;if(o==='auto'||o==='scroll')return}n=n.parentElement}
+    if(e.cancelable)e.preventDefault()},{passive:false});
 })();
 </script>
 </body>
