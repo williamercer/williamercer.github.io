@@ -585,6 +585,16 @@ html.fsm .cab{position:fixed!important;inset:0;justify-self:stretch!important;al
 html.fsm .cab #tryBar{display:none}
 html.fsm .play{width:min(100vw,calc(100vh / var(--ar,1.5)));width:min(100vw,calc(100dvh / var(--ar,1.5)))}
 html.fsm canvas{aspect-ratio:1 / var(--ar,1.5)}
+/* the Store button has a gold outline with a light that sweeps around it */
+#storeBtn{position:relative}
+#storeBtn::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+  background:linear-gradient(110deg,#c98a12 0%,#ffd166 20%,#fff8dc 30%,#ffd166 40%,#c98a12 55%,#ffd166 75%,#fff8dc 85%,#c98a12 100%);background-size:250% 100%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:storeShim 2.8s linear infinite}
+#storeBtn::after{content:"";position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;box-shadow:0 0 12px #ffd16640;animation:storeGlow 2.8s ease-in-out infinite}
+@keyframes storeShim{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes storeGlow{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#storeBtn::before,#storeBtn::after{animation:none}}
 html.fsm canvas{border-radius:clamp(28px,11vw,48px)}
 /* rounded like the phone's screen: keep the corner buttons clear of the curves */
 html.fsm #pauseBtn{left:16px;top:16px}html.fsm #fsBtn{right:16px;bottom:16px}html.fsm #rbMini{left:18px;bottom:18px}html.fsm .play #tutSkip{right:70px;bottom:16px}
