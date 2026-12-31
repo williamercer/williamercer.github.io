@@ -129,6 +129,8 @@ main{display:grid;grid-template-columns:minmax(0,320px) minmax(0,auto) minmax(0,
 main>.cab{grid-area:g}
 main>.side.l{grid-area:l}
 main>.dock{grid-area:d}
+/* in Levels the leaderboard box is hidden and the controls take its place at the top right */
+@media(min-width:1101px){main.lvmode{grid-template-areas:'l g d' 'l g r'}}
 main>.side.r{grid-area:r}
 @media(max-width:1100px){main{column-gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'g g' 'd d' 'l r';grid-template-rows:auto;max-width:760px}}
 @media(max-width:640px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:'g' 'd' 'l' 'r'}}
@@ -4359,7 +4361,7 @@ function render(){
   // the level picker shows in Levels (right side); Loophole+ shows in every mode (left side)
   $('#mapPrev').hidden=$('#mapNext').hidden=isTrial()&&!tryOn;
   $('#pauseBtn').hidden=!canPause();
-  $('#lvCard').hidden=!isLevels();$('#premCard').hidden=false;
+  $('#lvCard').hidden=!isLevels();$('#lbCard').hidden=isLevels();document.querySelector('main').classList.toggle('lvmode',isLevels());$('#premCard').hidden=false;
   if(typeof BOARDS!=='undefined'){const want=(S.mode||'endless');if(lbTab!==want){lbTab=want;drawLB()}}
   {const el=$('#bank'),c=S.coins|0,prev=+el.dataset.c;
     $('#bankN').textContent=c>=100000?Math.floor(c/1000)+'k':c>=10000?(c/1000).toFixed(1).replace(/\.0$/,'')+'k':c.toLocaleString();
