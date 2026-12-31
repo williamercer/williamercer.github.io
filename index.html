@@ -50,6 +50,18 @@ nav .btn{min-height:44px;font-size:16px;padding:0 18px}
 .hero h1 .tilt,.logo .tilt{display:inline-block;transform:rotate(-8deg)}
 @keyframes spin{0%,70%,100%{transform:scaleX(1)}85%{transform:scaleX(.25)}}
 @media(prefers-reduced-motion:reduce){.hero h1 .ring,.logo .ring{animation:none}}
+.hero{position:relative}
+/* pulsing arrow at the bottom of the screen that says "scroll down"; it fades away once the page is scrolled */
+.scrollHint{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;width:54px;height:54px;margin-left:-27px;display:grid;place-items:center;
+  border-radius:50%;color:#0b2a2a;background:var(--mint);box-shadow:0 0 0 0 rgba(189,242,225,.55),0 6px 18px rgba(0,0,0,.35);
+  animation:hintBob 1.6s ease-in-out infinite,hintPulse 1.6s ease-out infinite;transition:opacity .35s,visibility .35s}
+.scrollHint svg{width:30px;height:30px}
+.scrollHint:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.scrollHint.gone{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes hintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes hintPulse{0%{box-shadow:0 0 0 0 rgba(189,242,225,.6),0 6px 18px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 18px rgba(189,242,225,0),0 6px 18px rgba(0,0,0,.35)}}
+@media(max-width:700px){.scrollHint{left:auto;right:max(16px,env(safe-area-inset-right,0px));margin-left:0;width:46px;height:46px}.scrollHint svg{width:26px;height:26px}}
+@media(prefers-reduced-motion:reduce){.scrollHint{animation:none}}
 .hero .tag{font:700 clamp(22px,2.6vw,30px)/1.2 Fredoka,sans-serif;color:var(--mint);margin-top:10px}
 .hero .lede{color:#d6ece6}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
@@ -325,6 +337,7 @@ h1 .hp.flap svg{animation:hFlap .32s ease-in-out infinite alternate;transform-or
       <g fill="none" stroke="#bdf2e1" stroke-opacity=".5" stroke-width="1.6"><circle cx="70" cy="420" r="5"/><circle cx="84" cy="392" r="3"/><circle cx="500" cy="380" r="4"/><circle cx="512" cy="352" r="2.5"/></g>
     </svg>
   </div>
+  <a class="scrollHint" href="#how" aria-label="Scroll down to see how to play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </header>
 
 <section class="band how" id="how">
@@ -675,6 +688,10 @@ h1 .hp.flap svg{animation:hFlap .32s ease-in-out infinite alternate;transform-or
   function remove(){const h=document.querySelector(SEL);if(!h)return;h.classList.remove('hol');delete h.dataset.holiday;h.removeAttribute('title');const f=h.querySelector('.fw');if(f)f.remove();on=null}
   const sync=()=>{const hd=current();if(!hd){if(on)remove();return}if(hd.id!==on)add(hd)};sync();setInterval(sync,60000);
 })();
+</script>
+<script>
+// hide the scroll-down arrow once the visitor has started scrolling (it comes back at the very top)
+(function(){const a=document.querySelector('.scrollHint');if(!a)return;const f=()=>a.classList.toggle('gone',scrollY>60);f();addEventListener('scroll',f,{passive:true})})();
 </script>
 </body>
 </html>
