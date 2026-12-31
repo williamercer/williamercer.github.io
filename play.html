@@ -941,7 +941,8 @@ function nextMap(dir=1){if(S.mode==='trial'&&!tryOn){toast('Time Trial always ru
   if(isDaily()&&!tryOn){toast("Today's challenge is on "+MAP_NAMES[dailyMap()]+'. Switch to Endless to pick a map.');return}
   if(isLevels()&&!tryOn){const op=LV_ORDER.filter(lvOpen);if(op.length<2){toast('Win all 100 levels to unlock the next map.');return}
     const m=op[(op.indexOf(S.lvm)+(dir<0?op.length-1:1))%op.length];S.lvm=m;S.lvn=Math.min(LV_N,lvWon(m)+1);lvView=m;save();setPause(false);newRun();render();renderLevels();return}
-  const own=tryOn?MAPS:ownedMaps();if(own.length<2&&!tryOn){toast('You only own '+MAP_NAMES[S.map]+'. Buy more maps in the store.');openMaps();return}
+  // only maps you own, in try mode too: maps you don't own can only be previewed in the store
+  const own=ownedMaps();if(own.length<2&&(!tryOn||own.includes(S.map))){toast('You only own '+MAP_NAMES[own[0]||S.map]+'. Buy more maps in the store.');if(!tryOn)openMaps();return}
   S.map=own[(Math.max(0,own.indexOf(S.map))+(dir<0?own.length-1:1))%own.length];save();applyMap();toast(MAP_NAMES[S.map]);beep({pumpkin:311,autumn:523,valentine:1319,lunar:698,jungle:392,japan:880,savanna:466,venice:622,fairy:1568,pirate:349,dino:233,cloud:1397,toy:988,mine:262,mountain:587,ocean:440,space:880,forest:660,desert:550,easter:1047,beach:784,xmas:1175,arctic:990,volcano:330,city:740,candy:1046,haunted:294,bayou:262,steam:415,atlantis:587,alien:1109,shroom:659,carnival:880,bakery:784,library:932,viking:330,west:370,mars:494,bugs:1319,clock:698,rock:196,castle:523,station:1175,arcade:1047,paper:1568,lab:740,hive:1397,tornado:220,outback:349,lights:1245}[S.map],.12,'sine',.06)}
 const MOON_TONES=[['#ece8dc','#c9c3d3'],['#dcd6f2','#b9b1db'],['#f1dcc6','#d4b99e'],['#d4e6ee','#a9c3cf']];
 function drawMoon(x,y,r,seed,glow=.14){
