@@ -347,6 +347,8 @@ html[data-map=space] h1 .ring svg{filter:drop-shadow(0 0 6px #3ad8ffaa)}
 #tryBar button{min-height:36px;padding:0 12px;font-size:13px}
 #tryBar button.ghost{background:#ffffff14;color:var(--ink)}
 #store .btns{display:flex;gap:6px}
+#store .it .own.price{color:var(--gold);font:700 16px Fredoka,sans-serif}
+#store .it button.ask{background:var(--gold);color:#2b1a00}
 #store .wallet[hidden],#store .sttabs [role=tab][hidden]{display:none}
 #store.locker .grid{grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px}
 #store .it.mini{padding:10px 8px;gap:4px}#store .it.mini p,#store .it.mini .own{display:none}
@@ -2457,7 +2459,7 @@ function drawMapThumb(c,id){
 // Loopy's colours: body, shade. Gold (with crown) is the Loophole+ skin.
 const SKINS=[['coral','Coral','#ff7a59','#d4472a'],['sky','Sky','#5ec8ff','#2f8fc4'],['mint','Mint','#62e0b4','#2fa47e'],['berry','Berry','#ff5fa2','#c43476'],
   ['lilac','Lilac','#b9a2ff','#7d63d1'],['lime','Lime','#b6e35a','#7ea52c'],['snow','Snow','#f4f8fa','#b9c8cf'],['gold','Gold','#ffd166','#d99a1e']];
-// Special skins, all free for now. [id, name, body, shade, price, blurb, collection]
+// Special skins, priced by rarity (see SKIN_PRICE). [id, name, body, shade, price (unused), blurb, collection]
 const COLLS=['Food','Animals','Space','Elements','Sports','Characters','Legendary','Map friends','Achievements','Gifts'];
 const SPECIAL=[
   ['melon','Watermelon','#ff5d73','#2f9e44',0,'A juicy slice with a green rind and seeds.','Food'],
@@ -2528,7 +2530,13 @@ const SPECIAL=[
   ['topaz','Topaz','#ffb43d','#c06a0c',0,'Warm golden facets that glow.','Gifts'],
   ['opal','Opal','#e9f4ff','#9fb6d6',0,'Milky white with shifting rainbow flecks.','Gifts']];
 SKINS.splice(SKINS.length-1,0,...SPECIAL.map(k=>k.slice(0,4)));
-const isSpecial=id=>SPECIAL.some(k=>k[0]===id), hasSkin=id=>!isLocked(id); // free for everyone, except achievement skins until earned
+// Skins and trails are bought with loops; the rarer, the dearer. Plain colours and the Skin Default trail are free.
+// Achievement skins, gift skins and Gold are earned, never bought. Owned ones live in S.own (shared by every mode).
+const SKIN_PRICE={0:0,4:200,1:600,2:2000,3:6000}, TRAIL_PRICE={0:100,1:500,2:1500,3:4000};
+const skinPrice=id=>(ACH[id]||id==='gold')?0:SKIN_PRICE[rarOf(id)]||0;
+const trailPrice=id=>{if(id==='skin')return 0;const t=TRAILS.find(x=>x[0]===id);return t?TRAIL_PRICE[t[2]]||0:0};
+const ownSkin=id=>!skinPrice(id)||!!(S.own&&S.own.s[id]), ownTrail=id=>!trailPrice(id)||!!(S.own&&S.own.t[id]);
+const isSpecial=id=>SPECIAL.some(k=>k[0]===id), hasSkin=id=>!isLocked(id)&&ownSkin(id);
 const skinList=()=>SKINS.filter(k=>k[0]==='gold'?S.prem:isSpecial(k[0])?hasSkin(k[0]):true);
 const skinNow=()=>skinList().find(k=>k[0]===S.skin)||SKINS[0];
 function nextSkin(){const l=skinList(),i=l.indexOf(skinNow());S.skin=l[(i+1)%l.length][0];save();render();beep(620+i*40,.06,'triangle',.05)}
@@ -2714,6 +2722,7 @@ const ACH={
 const GIFT_SKINS=['ruby','sapphire','emerald','amethyst','topaz','opal'];
 for(const id of GIFT_SKINS)ACH[id]={gift:1,goal:'Found only in gift boxes. Earn gift boxes by levelling up (Progress).',prog:()=>'Gift box find',done:()=>false};
 const isLocked=id=>!!ACH[id]&&!S.unl[id];
+if(!S.own){S.own={s:{},t:{}};if(S.skin)S.own.s[S.skin]=1;if(S.trail)S.own.t[S.trail]=1}
 function checkAch(){
   let got=null;for(const id in ACH)if(!ACH[id].gift&&!S.unl[id]&&ACH[id].done()){S.unl[id]=true;got=id}
   if(got){save();const k=SKINS.find(x=>x[0]===got);toast('Achievement! You earned the '+k[1]+' skin. Wear it from the store.');
@@ -2837,7 +2846,7 @@ function drawBit(g,q,f){const s=q.r;
     case 'glint':{const k=2.6*s*(.5+.5*Math.sin(q.m*14));sP(g,[[q.x,q.y-k],[q.x+k*.25,q.y-k*.25],[q.x+k,q.y],[q.x+k*.25,q.y+k*.25],[q.x,q.y+k],[q.x-k*.25,q.y+k*.25],[q.x-k,q.y],[q.x-k*.25,q.y-k*.25]],q.c);break}
   }
 }
-const trailNow=()=>TRAILS.some(x=>x[0]===S.trail)?S.trail:'skin';
+const trailNow=()=>TRAILS.some(x=>x[0]===S.trail)&&ownTrail(S.trail)?S.trail:'skin';
 const EMIT={hearts:1,bubbles:1,notes:1,stars:1,leaves:1,flames:1};
 function sStar(g,x,y,r,f){g.fillStyle=f;g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()}
 function sHeart(g,x,y,s,f){g.fillStyle=f;g.beginPath();g.moveTo(x,y+s*.6);g.bezierCurveTo(x-s*1.3,y-s*.2,x-s*.6,y-s*1.2,x,y-s*.45);g.bezierCurveTo(x+s*.6,y-s*1.2,x+s*1.3,y-s*.2,x,y+s*.6);g.fill()}
@@ -4396,15 +4405,22 @@ function startTry(kind,id){
 function exitTry(){if(!tryOn)return;tryOn=null;newRun();render();beep(440,.07,'triangle',.05);$('#game').focus({preventScroll:true})}
 function renderTry(){
   const bar=$('#tryBar');if(!bar)return;bar.hidden=!tryOn;document.querySelector('.modes').hidden=!!tryOn;if(!tryOn)return;
-  const sk=playSkin(),tr=TRAILS.find(x=>x[0]===tryOn.trail)||TRAILS[0],lock=isLocked(sk[0]),same=S.skin===sk[0]&&trailNow()===tr[0];
+  const sk=playSkin(),tr=TRAILS.find(x=>x[0]===tryOn.trail)||TRAILS[0],lock=isLocked(sk[0])||!ownSkin(sk[0])||!ownTrail(tr[0]),same=S.skin===sk[0]&&trailNow()===tr[0];
   $('#tryName').textContent=sk[1]+' + '+tr[1]+' trail';
   $('#tryMap').textContent='Map: '+MAP_NAMES[S.map];
-  const w=$('#tryWear');w.disabled=lock||same;w.textContent=lock?'Skin locked':same?'Wearing':'Wear these';
+  const w=$('#tryWear');w.disabled=lock||same;w.textContent=isLocked(sk[0])?'Skin locked':!ownSkin(sk[0])?'Buy it in the store':!ownTrail(tr[0])?'Buy trail in store':same?'Wearing':'Wear these';
 }
 $('#tryDone').onclick=exitTry;
 $('#tryMap').onclick=()=>{nextMap();render()};
-$('#tryWear').onclick=()=>{if(!tryOn||isLocked(tryOn.skin))return;S.skin=tryOn.skin;S.trail=tryOn.trail;save();toast('Now wearing '+playSkin()[1]+'.');beep(880,.06,'triangle',.05);render()};
+$('#tryWear').onclick=()=>{if(!tryOn||isLocked(tryOn.skin)||!ownSkin(tryOn.skin)||!ownTrail(tryOn.trail))return;S.skin=tryOn.skin;S.trail=tryOn.trail;save();toast('Now wearing '+playSkin()[1]+'.');beep(880,.06,'triangle',.05);render()};
+let buyAsk=null;
+function payFor(kind,id,name,price){
+  if(S.coins<price){toast('You need '+(price-S.coins)+' more '+walletName()+' loops for '+name+'.');beep(200,.12,'square',.04);return false}
+  if(buyAsk!==kind+':'+id){buyAsk=kind+':'+id;renderStore();document.querySelector('#stGrid [data-'+kind+'="'+id+'"]')?.focus();return false}
+  buyAsk=null;S.coins-=price;S.own[kind==='skin'?'s':'t'][id]=1;
+  [659,880,1175].forEach((f,i)=>setTimeout(()=>beep(f,.1,'triangle',.06),i*80));toast('Unlocked '+name+' for '+price.toLocaleString()+' loops!');return true}
 function buySkin(id){
+  const k0=SKINS.find(x=>x[0]===id);if(k0&&!isLocked(id)&&!ownSkin(id)){if(!payFor('skin',id,k0[1],skinPrice(id)))return}
   const k=SKINS.find(x=>x[0]===id);if(!k||!skinList().includes(k))return;
   beep(880,.06,'triangle',.05);toast('Wearing '+k[1]+'.');
   S.skin=id;save();renderStore();render();
@@ -4412,6 +4428,7 @@ function buySkin(id){
 }
 function wearTrail(id){
   const k=TRAILS.find(x=>x[0]===id);if(!k)return;
+  if(!ownTrail(id)&&!payFor('trail',id,k[1]+' trail',trailPrice(id)))return;
   beep(990,.06,'triangle',.05);toast(k[1]+' trail on.');
   S.trail=id;save();renderStore();
   document.querySelector('#stGrid [data-trail="'+id+'"]')?.focus();
@@ -4426,14 +4443,14 @@ function renderStore(){
   if(isTrial()&&stTab==='pow')stTab='skin';  // no loops or power-ups in Time Trial
   $('#store').classList.toggle('locker',lockerMode);$('#store').classList.toggle('tab-map',stTab==='map');$('#stTabMap').hidden=lockerMode;$('#stTitle').textContent=lockerMode?'Locker':'Store';
   $('#stSwap').textContent=lockerMode?'Go to store':'My locker';
-  document.querySelector('#store .wallet').hidden=lockerMode||isTrial();$('#stTabPow').hidden=lockerMode||isTrial();
-  $('#stCoins').textContent=S.coins;$('#stWal').innerHTML='Your '+walletName()+' loops <small>'+'Power-ups bought here only work in '+walletName()+'.'+'</small>';
-  $('#stNPow').textContent=STORE_ITEMS.length+BUNDLES.length;$('#stNSkin').textContent=lockerMode?allSkins().filter(k=>!isLocked(k[0])).length:allSkins().length;$('#stNTrail').textContent=TRAILS.length;$('#stNMap').textContent=MAPS.length;
+  document.querySelector('#store .wallet').hidden=lockerMode||stTab==='map'||(isTrial()&&stTab==='pow');$('#stTabPow').hidden=lockerMode||isTrial();
+  $('#stCoins').textContent=S.coins;$('#stWal').innerHTML='Your '+walletName()+' loops <small>'+(stTab==='pow'?'Power-ups bought here only work in '+walletName()+'.':'Skins and trails you buy are yours in every mode.')+'</small>';
+  $('#stNPow').textContent=STORE_ITEMS.length+BUNDLES.length;$('#stNSkin').textContent=lockerMode?allSkins().filter(k=>hasSkin(k[0])).length:allSkins().length;$('#stNTrail').textContent=lockerMode?TRAILS.filter(t=>ownTrail(t[0])).length:TRAILS.length;$('#stNMap').textContent=MAPS.length;
   document.querySelectorAll('#store .sttabs [role=tab]').forEach(t=>{const on=t.id===TAB_ID[stTab];t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
   $('#stGrid').removeAttribute('aria-label');$('#stGrid').setAttribute('aria-labelledby',TAB_ID[stTab]);
-  $('#stNote').textContent=lockerMode?'Everything you have unlocked. Tap Wear or Use to put a skin or trail on, or Try to take it for a spin. Find more in the store.':stTab==='skin'?'Skins are free and yours to keep, except Achievement skins, which you earn by playing. Tap or hover a card to preview it above. The game pauses while the store is open.'
+  $('#stNote').textContent=lockerMode?'Everything you have unlocked. Tap Wear or Use to put a skin or trail on, or Try to take it for a spin. Find more in the store.':stTab==='skin'?'Buy skins with loops: the rarer the skin, the more it costs (Uncommon 200, Rare 600, Epic 2,000, Legendary 6,000). Plain colours are free, and Achievement and Gift skins are earned by playing. Tap Try to test one first. The game pauses while the store is open.'
     :stTab==='map'?'Maps are free. Each one has its own scenery, rings, music and creature, with the same rules. You can also switch maps with the Map button or the T key. The game pauses while the store is open.'
-    :stTab==='trail'?'Trails are free and work with any skin. Tap or hover a card to preview it above. The game pauses while the store is open.'
+    :stTab==='trail'?'Buy trails with loops: Common 100, Rare 500, Epic 1,500, Legendary 4,000. Skin Default is free. Trails work with any skin. Tap Try to test one first. The game pauses while the store is open.'
     :'Bought power-ups are equipped for your next run, one of each, and used up on your first launch. Turn one off to save it for later, here or with the Power-ups button beside the game. Bundles add several power-ups to what you own. Power-ups are not used in Time Trial. The game pauses while the store is open.';
   $('#stChips').hidden=!(stTab==='skin'||stTab==='trail');$('#stStage').hidden=stTab==='pow'||stTab==='map';
   $('#stNote').hidden=stTab!=='pow'&&innerWidth<=480;
@@ -4448,13 +4465,17 @@ function renderStore(){
   };
   if(stTab==='pow')$('#stGrid').innerHTML='<h3 class="sec">Power-ups</h3>'+STORE_ITEMS.map(itemCard).join('')+'<h3 class="sec">Bundles</h3>'+BUNDLES.map(itemCard).join('');
   if(stTab==='skin'){
-    const all=allSkins().filter(k=>!lockerMode||!isLocked(k[0])), gOf=k=>lockerMode?RAR_NAMES[rarOf(k[0])]:k[6],
+    const all=allSkins().filter(k=>!lockerMode||hasSkin(k[0])), gOf=k=>lockerMode?RAR_NAMES[rarOf(k[0])]:k[6],
       GL=lockerMode?RAR_ORD.map(r=>RAR_NAMES[r]):['Classic',...COLLS];
     if(lockerMode&&!['All',...GL].filter(c=>c==='All'||all.some(k=>gOf(k)===c)).includes(lkColl))lkColl='All';
     const cur=lockerMode?lkColl:stColl, groups=GL.filter(c=>(cur==='All'||c===cur)&&all.some(k=>gOf(k)===c));
-    const card=k=>{const [id,name,,,,blurb]=k, wearing=S.skin===id, lock=isLocked(id), r=rarOf(id);
+    const card=k=>{const [id,name,,,,blurb]=k, wearing=S.skin===id, lock=isLocked(id), r=rarOf(id), pr=skinPrice(id), buy=!lock&&!ownSkin(id), ask=buyAsk==='skin:'+id, poor=buy&&S.coins<pr;
+      if(buy)return '<div class="it ready skin r'+r+' forsale" data-pvs="skin:'+id+'">'+rarBadge(r)+'<canvas class="ic" width="112" height="112" data-pv="'+id+'" aria-hidden="true"></canvas><b>'+name+'</b><p>'+blurb+'</p>'+
+        '<span class="own price">'+pr.toLocaleString()+' loops</span>'+
+        '<div class="btns"><button data-skin="'+id+'"'+(poor?' disabled':'')+(ask?' class="ask"':'')+' aria-label="'+name+', '+RAR_NAMES[r]+' skin: '+(poor?'need '+(pr-S.coins)+' more loops':ask?'tap again to buy for '+pr+' loops':'buy for '+pr+' loops')+'">'+(poor?'Need '+(pr-S.coins).toLocaleString()+' more':ask?'Tap to confirm':'Buy')+'</button>'+
+        '<button class="try" data-try="skin:'+id+'" aria-label="Try '+name+' on plain rings">Try</button></div></div>';
       return '<div class="it ready skin r'+r+(wearing?' on':'')+(lock?' locked':'')+(lockerMode?' mini':'')+'" data-pvs="skin:'+id+'">'+rarBadge(r)+'<canvas class="ic" width="112" height="112" data-pv="'+id+'" aria-hidden="true"></canvas><b>'+name+'</b><p>'+(lock?ACH[id].goal:blurb)+'</p>'+
-        '<span class="own">'+(lock?ACH[id].prog():wearing?'Wearing now':ACH[id]?'Earned!':'Free')+'</span>'+
+        '<span class="own">'+(lock?ACH[id].prog():wearing?'Wearing now':ACH[id]?'Earned!':pr?'Owned':'Free')+'</span>'+
         '<div class="btns"><button data-skin="'+id+'"'+(wearing||lock?' disabled':'')+' aria-label="'+name+', '+RAR_NAMES[r]+' skin: '+(lock?'locked. '+ACH[id].goal:wearing?'wearing':'wear')+'">'+(lock?'Locked':wearing?'Wearing':'Wear')+'</button>'+
         '<button class="try" data-try="skin:'+id+'" aria-label="Try '+name+' on plain rings">Try</button></div></div>'};
     $('#stChips').innerHTML=['All',...GL].filter(c=>c==='All'||all.some(k=>gOf(k)===c)).map(c=>'<button class="chip" data-coll="'+c+'" aria-pressed="'+(c===cur)+'">'+c+' <span>'+(c==='All'?all.length:all.filter(k=>gOf(k)===c).length)+'</span></button>').join('');
@@ -4463,15 +4484,15 @@ function renderStore(){
     document.querySelectorAll('#stChips [data-coll]').forEach(b=>b.onclick=()=>{const c=b.dataset.coll;if(lockerMode)lkColl=c;else stColl=c;renderStore();$('#stGrid').scrollTop=0;document.querySelector('#stChips [data-coll="'+c+'"]')?.focus()});
   }
   if(stTab==='trail'){
-    const tcard=([id,name,r,blurb])=>{const on=trailNow()===id;
-      return '<div class="it ready trail r'+r+(on?' on':'')+(lockerMode?' mini':'')+'" data-pvs="trail:'+id+'">'+rarBadge(r)+'<canvas class="ic" width="112" height="112" data-tr="'+id+'" aria-hidden="true"></canvas><b>'+name+'</b><p>'+blurb+'</p>'+
-        '<span class="own">'+(on?'On now':'Free')+'</span><div class="btns"><button data-trail="'+id+'"'+(on?' disabled':'')+' aria-label="'+name+', '+RAR_NAMES[r]+' trail: '+(on?'on':'use')+'">'+(on?'On':'Use')+'</button>'+
+    const tcard=([id,name,r,blurb])=>{const on=trailNow()===id,pr=trailPrice(id),buy=!ownTrail(id),ask=buyAsk==='trail:'+id,poor=buy&&S.coins<pr;
+      return '<div class="it ready trail r'+r+(on?' on':'')+(buy?' forsale':'')+(lockerMode?' mini':'')+'" data-pvs="trail:'+id+'">'+rarBadge(r)+'<canvas class="ic" width="112" height="112" data-tr="'+id+'" aria-hidden="true"></canvas><b>'+name+'</b><p>'+blurb+'</p>'+
+        '<span class="own'+(buy?' price':'')+'">'+(buy?pr.toLocaleString()+' loops':on?'On now':pr?'Owned':'Free')+'</span><div class="btns"><button data-trail="'+id+'"'+(on||poor?' disabled':'')+(ask?' class="ask"':'')+' aria-label="'+name+', '+RAR_NAMES[r]+' trail: '+(on?'on':poor?'need '+(pr-S.coins)+' more loops':buy?(ask?'tap again to buy for ':'buy for ')+pr+' loops':'use')+'">'+(on?'On':poor?'Need '+(pr-S.coins).toLocaleString()+' more':buy?(ask?'Tap to confirm':'Buy'):'Use')+'</button>'+
         '<button class="try" data-try="trail:'+id+'" aria-label="Try the '+name+' trail on plain rings">Try</button></div></div>'};
     {const GL=RAR_ORD.filter(r=>TRAILS.some(t=>t[2]===r)).map(r=>RAR_NAMES[r]),gOf=t=>RAR_NAMES[t[2]];
       if(!['All',...GL].includes(lkTColl))lkTColl='All';
       $('#stChips').innerHTML=['All',...GL].map(c=>'<button class="chip" data-coll="'+c+'" aria-pressed="'+(c===lkTColl)+'">'+c+' <span>'+(c==='All'?TRAILS.length:TRAILS.filter(t=>gOf(t)===c).length)+'</span></button>').join('');
       $('#stChips').setAttribute('aria-label','Trail rarities');
-      $('#stGrid').innerHTML=GL.filter(g=>lkTColl==='All'||g===lkTColl).map(g=>'<h3 class="sec">'+g+'</h3>'+TRAILS.filter(t=>gOf(t)===g).map(tcard).join('')).join('');
+      const TL=TRAILS.filter(t=>!lockerMode||ownTrail(t[0]));$('#stGrid').innerHTML=GL.filter(g=>(lkTColl==='All'||g===lkTColl)&&TL.some(t=>gOf(t)===g)).map(g=>'<h3 class="sec">'+g+'</h3>'+TL.filter(t=>gOf(t)===g).map(tcard).join('')).join('');
       document.querySelectorAll('#stChips [data-coll]').forEach(b=>b.onclick=()=>{lkTColl=b.dataset.coll;renderStore();$('#stGrid').scrollTop=0;document.querySelector('#stChips [data-coll="'+lkTColl+'"]')?.focus()})}
   }
   if(stTab==='map'){
@@ -4572,7 +4593,7 @@ function renderKit(){
   $('#kitNone').onclick=()=>{have.forEach(it=>setEq(it.id,false));beep(440,.07,'triangle',.05);renderKit();$('#kitNone').focus()};
 }
 function openLocker(){lockerMode=true;kitMode=false;if(stTab==='pow'||stTab==='map')stTab='skin';pv=null;toggleStore(true,true)}
-function toggleStore(open,locker){if(open&&!locker){lockerMode=false;kitMode=false}storeOpen=open;$('#store').hidden=!open;slowHeld=false;
+function toggleStore(open,locker){buyAsk=null;if(open&&!locker){lockerMode=false;kitMode=false}storeOpen=open;$('#store').hidden=!open;slowHeld=false;
   if(!open&&G&&G.state==='play'&&!G.launched)newRun();
   if(open){renderStore();$('#stClose').focus()}else $(kitMode?'#powBtn':lockerMode?'#skin':'#storeBtn').focus({preventScroll:true})}
 $('#stSwap').onclick=()=>{if(kitMode){kitMode=false;lockerMode=false;stTab='pow';pv=null;renderStore();$('#stSwap').focus();return}lockerMode=!lockerMode;if(lockerMode&&(stTab==='pow'||stTab==='map'))stTab='skin';pv=null;renderStore();$('#stSwap').focus()};
