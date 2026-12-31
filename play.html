@@ -490,7 +490,10 @@ header #volPop{top:calc(100% + 8px);bottom:auto;left:auto;right:0}
 @media(max-width:1500px){header>p{display:none}}
 .hbtns #volBtn>span:first-of-type{display:none}.hbtns #volBtn{gap:6px}
 @media(max-width:1100px){header .modes{order:3;flex-basis:100%;margin:4px 0 0}header .hbtns{margin-left:auto}}
+/* try mode hides the mode tabs but keeps their space, so the header buttons never move */
 .modes[hidden]{display:none}
+@media(min-width:1101px){.modes[hidden]{display:flex!important;visibility:hidden}}
+header .hbtns{margin-left:auto}
 #tryBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px;border-radius:16px;background:#ffffff12;border:2px solid var(--mint)}
 #tryBar[hidden]{display:none}
 #tryBar .tl{flex:1;min-width:150px;font-weight:800;font-size:14px;line-height:1.25}
