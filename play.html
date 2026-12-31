@@ -126,12 +126,11 @@ html.plus-on h1 .crown{display:block;position:absolute;left:-.12em;top:-.36em;wi
 #store .sec small{font:800 12px Nunito,sans-serif;color:var(--mute);margin-left:6px}
 #store .note{font-size:13px;color:var(--mute);margin:0 20px 18px}
 #help .note{font-size:13px;color:var(--mute);margin:12px 0 0}
-main{display:grid;grid-template-columns:minmax(0,320px) minmax(0,auto) minmax(0,320px);grid-template-areas:'l g r' 'l g d';grid-template-rows:auto 1fr;justify-content:center;gap:24px clamp(40px,5vw,110px);padding:8px max(3vw,16px) 32px;max-width:1600px;margin:0 auto;align-items:start}
+main{display:grid;grid-template-columns:minmax(0,320px) minmax(0,auto) minmax(0,320px);grid-template-areas:'l g d' 'l g r';grid-template-rows:auto 1fr;justify-content:center;gap:24px clamp(40px,5vw,110px);padding:8px max(3vw,16px) 32px;max-width:1600px;margin:0 auto;align-items:start}
 main>.cab{grid-area:g}
 main>.side.l{grid-area:l}
 main>.dock{grid-area:d}
 /* in Levels the leaderboard box is hidden and the controls take its place at the top right */
-@media(min-width:1101px){main.lvmode{grid-template-areas:'l g d' 'l g r'}}
 main>.side.r{grid-area:r}
 @media(max-width:1100px){main{column-gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'g g' 'd d' 'l r';grid-template-rows:auto;max-width:760px}}
 @media(max-width:640px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:'g' 'd' 'l' 'r'}}
