@@ -205,6 +205,8 @@ canvas:focus-visible{box-shadow:0 0 0 3px var(--gold)}
 #prog .row small{display:block;color:var(--mute);font-size:13px;margin:2px 0 6px}
 #prog .row em{font-style:normal;color:var(--gold);font-weight:800;font-size:13px;white-space:nowrap;text-align:right}
 #prog .row button{padding:0 14px;min-height:40px}
+#prog button.ask{background:var(--gold);color:#2b1a00}
+#prog .gift .won button{margin-top:6px}
 #prog .lead{margin:0 0 6px;color:var(--mute);font-size:14px}
 #prog .gift{display:grid;place-items:center;gap:10px;text-align:center;padding:10px 0}
 #prog .gift .boxi{width:120px;height:120px}
@@ -2549,8 +2551,8 @@ const walletOf=m=>m==='levels'?'levels':'endless';
 if(!S.wk){S.wal={};S.wk='endless';
   if(S.mode==='levels'){S.wal.endless={coins:S.coins|0,inv:S.inv||{},eq:S.eq||{}};S.coins=0;S.inv={};S.eq={};S.wk='levels'}}
 if(!S.wal)S.wal={};
-function useWallet(k){if(S.wk===k)return;S.wal[S.wk]={coins:S.coins|0,inv:S.inv||{},eq:S.eq||{},upg:S.upg||{}};
-  const w=S.wal[k]||{coins:0,inv:{},eq:{},upg:{}};S.coins=w.coins|0;S.inv=w.inv||{};S.eq=w.eq||{};S.upg=w.upg||{};delete S.wal[k];S.wk=k}
+function useWallet(k){if(S.wk===k)return;S.wal[S.wk]={coins:S.coins|0,inv:S.inv||{},eq:S.eq||{},upg:S.upg||{},ginv:S.ginv||{}};
+  const w=S.wal[k]||{coins:0,inv:{},eq:{},upg:{}};S.coins=w.coins|0;S.inv=w.inv||{};S.eq=w.eq||{};S.upg=w.upg||{};S.ginv=w.ginv||{};delete S.wal[k];S.wk=k}
 const addLoops=(k,n)=>{if(S.wk===k)S.coins+=n;else{const w=S.wal[k]=S.wal[k]||{coins:0,inv:{},eq:{},upg:{}};w.coins=(w.coins|0)+n}};
 const walletName=()=>S.wk==='levels'?'Levels':'Endless';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -4815,16 +4817,31 @@ function buyUpg(id){const l=(S.upg||{})[id]|0,c=UPG_COST[l];if(l>=UPG_MAX)return
 // ---- gift boxes ----
 let giftWon=null;
 function openGift(){
-  if((S.gifts|0)<1)return;S.gifts--;ST().giftsOpened++;
+  if((S.gifts|0)<1)return;sellAsk=null;S.gifts--;ST().giftsOpened++;
   const locked=GIFT_SKINS.filter(id=>!S.unl[id]),r=Math.random(),items=STORE_ITEMS.filter(i=>i.ready);
   if(locked.length&&r<.15){const id=locked[Math.floor(Math.random()*locked.length)];S.unl=Object.assign({},S.unl,{[id]:true});giftWon={k:'skin',id}}
-  else if(r<.45&&items.length){const it=items[Math.floor(Math.random()*items.length)];S.inv[it.id]=(S.inv[it.id]|0)+1;giftWon={k:'pow',it}}
+  else if(r<.45&&items.length){const it=items[Math.floor(Math.random()*items.length)];S.inv[it.id]=(S.inv[it.id]|0)+1;S.ginv=Object.assign({},S.ginv,{[it.id]:((S.ginv||{})[it.id]|0)+1});giftWon={k:'pow',it}}
   else if(r<.6){giftWon={k:'xp',n:0};giftWon.n=addXP(60,true)}
   else{const n=20+5*Math.floor(Math.random()*21);S.coins+=n;giftWon={k:'loops',n}}
   checkBadges();save();render();
   [523,784,1046,1568].forEach((f,i)=>setTimeout(()=>beep(f,.12,'triangle',.06),i*80));
   renderProg();const b=document.querySelector('#prog .boxi');if(b){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
 }
+
+// Items found in gift boxes (gem skins, and power-ups that came from a box) can be sold back for 50 loops each.
+const GIFT_SELL=50;let sellAsk=null;
+const giftPowLeft=id=>Math.min((S.ginv||{})[id]|0,(S.inv||{})[id]|0);
+function sellGift(kind,id){
+  const key=kind+':'+id;
+  if(kind==='skin'&&!(GIFT_SKINS.includes(id)&&S.unl[id]))return;
+  if(kind==='pow'&&giftPowLeft(id)<1)return;
+  if(sellAsk!==key){sellAsk=key;renderProg();document.querySelector('#pgBody [data-sell="'+key+'"]')?.focus();return}
+  sellAsk=null;
+  if(kind==='skin'){S.unl=Object.assign({},S.unl,{[id]:false});if(S.skin===id)S.skin='coral';}
+  else{S.inv[id]--;S.ginv[id]--;if(S.inv[id]<1&&S.eq)delete S.eq[id]}
+  S.coins+=GIFT_SELL;save();render();
+  const nm=kind==='skin'?SKINS.find(x=>x[0]===id)[1]+' skin':STORE_ITEMS.find(x=>x.id===id).name;
+  toast('Sold '+nm+' for '+GIFT_SELL+' '+walletName()+' loops.');beep(1046,.08,'triangle',.06);setTimeout(()=>beep(784,.1,'triangle',.05),80);renderProg()}
 
 // ---- missions: three at a time; finishing one pays loops and XP and brings a new one ----
 const MIS=[
@@ -4958,9 +4975,15 @@ function renderProg(){
       else if(w.k==='xp')won='<b>+'+w.n+' XP</b><p>A boost toward your next level.</p>';
       else won='<b>+'+w.n+' loops</b><p>Added to your '+walletName()+' wallet.</p>'}
     const sk=GIFT_SKINS.filter(id=>S.unl[id]).length;
+    const sellBtn=(kind,id,name)=>{const key=kind+':'+id,ask=sellAsk===key;return '<button class="ghost'+(ask?' ask':'')+'" data-sell="'+key+'" aria-label="'+(ask?'Tap again to sell '+name+' for '+GIFT_SELL+' loops':'Sell '+name+' for '+GIFT_SELL+' loops')+'">'+(ask?'Tap to confirm':'Sell for '+GIFT_SELL)+'</button>'};
+    if(w&&w.k==='skin'&&S.unl[w.id])won+=sellBtn('skin',w.id,SKINS.find(x=>x[0]===w.id)[1]+' skin');
+    if(w&&w.k==='pow'&&giftPowLeft(w.it.id)>0)won+=sellBtn('pow',w.it.id,w.it.name);
+    const mine=[...GIFT_SKINS.filter(id=>S.unl[id]).map(id=>{const k=SKINS.find(x=>x[0]===id);return '<div class="row"><canvas class="ic" width="88" height="88" data-pgsk="'+id+'" aria-hidden="true"></canvas><div><b>'+k[1]+' skin</b><small>'+(S.skin===id?'Wearing now. Selling it puts Coral back on.':'Gift-only gem skin.')+'</small></div>'+sellBtn('skin',id,k[1]+' skin')+'</div>'}),
+      ...STORE_ITEMS.filter(it=>giftPowLeft(it.id)>0).map(it=>'<div class="row"><span class="ic" aria-hidden="true" style="color:'+it.color+'">'+it.icon+'</span><div><b>'+it.name+' × '+giftPowLeft(it.id)+'</b><small>From gift boxes, in your '+walletName()+' power-ups.</small></div>'+sellBtn('pow',it.id,it.name)+'</div>')];
     h='<div class="gift">'+GIFT_SVG+'<p class="lead" style="margin:0">'+(n?'You have <b style="color:var(--gold)">'+n+'</b> gift box'+(n>1?'es':'')+'.':'No gift boxes right now.')+'</p>'+
       '<button id="pgOpen"'+(n?'':' disabled')+'>Open a gift box</button><div class="won" aria-live="polite">'+won+'</div>'+
-      '<p class="lead">Boxes hold loops, power-ups, XP or one of '+GIFT_SKINS.length+' gift-only gem skins ('+sk+' found).</p></div>'}
+      '<p class="lead">Boxes hold loops, power-ups, XP or one of '+GIFT_SKINS.length+' gift-only gem skins ('+sk+' found).</p></div>'+
+      '<h3>Your gift items</h3><p class="lead">Sell anything that came from a gift box for '+GIFT_SELL+' '+walletName()+' loops each.</p>'+(mine.length?mine.join(''):'<p class="lead">Nothing to sell yet.</p>')}
   else{
     const s=ST(),eat=Object.entries(s.eatenN).sort((a,b)=>b[1]-a[1]),mr=Object.entries(s.mapRuns).filter(([m])=>MAPS.includes(m)).sort((a,b)=>b[1]-a[1]),row=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>';
     h='<h3>Overall</h3><table>'+row('Player level',plv().L+' ('+(S.xp|0).toLocaleString()+' XP)')+row('Runs played',s.runs.toLocaleString())+row('Time played',fmtDur(s.time))+row('Rings reached',s.ringsAll.toLocaleString())+
@@ -4974,7 +4997,7 @@ function renderProg(){
   B.innerHTML=h;
   B.querySelectorAll('canvas[data-pgsk]').forEach(c=>{const g=c.getContext('2d'),k=SKINS.find(x=>x[0]===c.dataset.pgsk),z=c.width/30;g.clearRect(0,0,c.width,c.height);g.save();g.scale(z,z);drawLoopy(g,15,15,1,0,k,performance.now()/1000);g.restore()});
 }
-function toggleProg(open,tab){progOpen=open;$('#prog').hidden=!open;slowHeld=false;
+function toggleProg(open,tab){sellAsk=null;progOpen=open;$('#prog').hidden=!open;slowHeld=false;
   if(open){if(tab)pgTab=tab;else if(!giftWon&&(S.gifts|0)>0)pgTab='gift';checkBadges();renderProg();document.querySelector('#prog [role=tab][aria-selected=true]').focus()}
   else{giftWon=null;$('#progBtn').focus({preventScroll:true})}}
 $('#progBtn').onclick=()=>toggleProg(true);
@@ -4982,7 +5005,7 @@ $('#pgClose').onclick=()=>toggleProg(false);
 $('#prog').addEventListener('pointerdown',e=>{if(e.target.id==='prog')toggleProg(false)});
 $('#prog [role=tablist]').addEventListener('click',e=>{const t=e.target.closest('[role=tab]');if(!t)return;pgTab=t.id.slice(3);if(pgTab!=='gift')giftWon=null;renderProg();$('#pgBody').scrollTop=0});
 $('#pgBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.swap)swapMis(+b.dataset.swap);else if(b.dataset.upg)buyUpg(b.dataset.upg);else if(b.id==='pgOpen'){openGift();$('#pgOpen')&&$('#pgOpen').focus()}});
+  if(b.dataset.sell){const [k,i]=b.dataset.sell.split(':');sellGift(k,i)}else if(b.dataset.swap)swapMis(+b.dataset.swap);else if(b.dataset.upg)buyUpg(b.dataset.upg);else if(b.id==='pgOpen'){openGift();$('#pgOpen')&&$('#pgOpen').focus()}});
 $('#pgBody').addEventListener('pointerdown',e=>{if(e.target.closest('.boxi')&&(S.gifts|0)>0)openGift()});
 function progInit(){S.xp=S.xp|0;S.gifts=S.gifts|0;S.badge=S.badge||{};S.upg=S.upg||{};ST();misFix();progUI()}
 
@@ -5050,7 +5073,7 @@ function drawTut(){
 function start(d){
   let has=false;try{has=!!localStorage.getItem(KEY)}catch(e){}
   if(d&&typeof d==='object'&&'coins' in d&&!has)Object.assign(S,d);
-  {const hm=location.hash.slice(1);if(['endless','trial','daily','levels'].includes(hm)&&hm!==S.mode){const cm=x=>x==='levels'||x==='daily';if(cm(hm)&&!cm(S.mode))S.endMap=S.map;if(!cm(hm)&&cm(S.mode)&&S.endMap&&MAPS.includes(S.endMap))S.map=S.endMap;S.mode=hm}}
+{const hm=location.hash.slice(1);if(['endless','trial','daily','levels'].includes(hm)&&hm!==S.mode){const cm=x=>x==='levels'||x==='daily';if(cm(hm)&&!cm(S.mode))S.endMap=S.map;if(!cm(hm)&&cm(S.mode)&&S.endMap&&MAPS.includes(S.endMap))S.map=S.endMap;S.mode=hm}}
   useWallet(walletOf(S.mode));progInit();setInit();applyMap();newRun();renderLevels();fit();requestAnimationFrame(loop);
 }
 window.claude?.hot?.snapshot?.(()=>({...S}));
