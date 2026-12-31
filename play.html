@@ -348,7 +348,10 @@ html[data-map=space] h1 .ring circle:nth-of-type(2){stroke:#3ad8ff}
 html[data-map=space] h1 .ring path{stroke:#d6f8ff}
 html[data-map=space] h1 .ring svg{filter:drop-shadow(0 0 6px #3ad8ffaa)}
 #vol{position:relative;display:flex}
-.modes{display:flex;gap:6px;margin:0 0 10px}
+.modes{display:flex;gap:6px;margin:0 auto;align-self:center;flex-wrap:wrap;justify-content:center}
+header #menuBtn{margin-left:0}
+@media(max-width:1180px){header>p{display:none}}
+@media(max-width:820px){header .modes{order:3;flex-basis:100%;margin:4px 0 0}header #menuBtn{margin-left:auto}}
 .modes[hidden]{display:none}
 #tryBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px;border-radius:16px;background:#ffffff12;border:2px solid var(--mint)}
 #tryBar[hidden]{display:none}
@@ -472,6 +475,12 @@ footer button{font-size:13px;min-height:36px}
 <header>
   <h1 aria-label="Loophole"><span aria-hidden="true">L<span class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="21.5" r="14" fill="none" stroke="#d99a1e" stroke-width="8"/><circle cx="20" cy="20" r="14" fill="none" stroke="#ffd166" stroke-width="8"/><path d="M9.5 14A13 13 0 0 1 20 7.5" fill="none" stroke="#fff3c4" stroke-width="3" stroke-linecap="round"/><circle class="cr" cx="14" cy="15" r="4"/><circle class="cr" cx="25" cy="24" r="5"/><circle class="cr" cx="24" cy="12" r="2.5"/></svg></span><span class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="21.5" r="14" fill="none" stroke="#d99a1e" stroke-width="8"/><circle cx="20" cy="20" r="14" fill="none" stroke="#ffd166" stroke-width="8"/><path d="M9.5 14A13 13 0 0 1 20 7.5" fill="none" stroke="#fff3c4" stroke-width="3" stroke-linecap="round"/><circle class="cr" cx="14" cy="15" r="4"/><circle class="cr" cx="25" cy="24" r="5"/><circle class="cr" cx="24" cy="12" r="2.5"/></svg></span>p<span class="tilt">h</span>ole</span></h1>
   <p>Orbit, fling, latch. One tap is all it takes.</p>
+  <div class="modes" role="tablist" aria-label="Game mode">
+      <button role="tab" id="modeEndless" aria-selected="true" aria-controls="game"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 6.5a4.2 4.2 0 1 0 0 7c1.6-1 2.6-2.4 3.5-3.5s1.9-2.5 3.5-3.5a4.2 4.2 0 1 1 0 7c-1.6-1-2.6-2.4-3.5-3.5S8.1 7.5 6.5 6.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Endless</button>
+      <button role="tab" id="modeTrial" aria-selected="false" aria-controls="game" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 18V2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 3h12v8H5z" fill="currentColor" opacity=".25"/><path d="M5 3h3v2.7H5zM11 3h3v2.7h-3zM8 5.7h3v2.6H8zM14 5.7h3v2.6h-3zM5 8.3h3V11H5zM11 8.3h3V11h-3z" fill="currentColor"/></svg>Time Trial</button>
+      <button role="tab" id="modeDaily" aria-selected="false" aria-controls="game" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="13" r="2" fill="currentColor"/></svg>Daily</button>
+      <button role="tab" id="modeLevels" aria-selected="false" aria-controls="game" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h4v-5H3zM8 17h4V8H8zM13 17h4V3h-4z" fill="currentColor"/></svg>Levels</button>
+    </div>
   <button id="menuBtn" aria-haspopup="dialog" aria-controls="help"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Menu</button>
 </header>
 <main>
@@ -487,12 +496,6 @@ footer button{font-size:13px;min-height:36px}
     </div>
   </aside>
   <section class="cab">
-    <div class="modes" role="tablist" aria-label="Game mode">
-      <button role="tab" id="modeEndless" aria-selected="true" aria-controls="game"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 6.5a4.2 4.2 0 1 0 0 7c1.6-1 2.6-2.4 3.5-3.5s1.9-2.5 3.5-3.5a4.2 4.2 0 1 1 0 7c-1.6-1-2.6-2.4-3.5-3.5S8.1 7.5 6.5 6.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Endless</button>
-      <button role="tab" id="modeTrial" aria-selected="false" aria-controls="game" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 18V2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 3h12v8H5z" fill="currentColor" opacity=".25"/><path d="M5 3h3v2.7H5zM11 3h3v2.7h-3zM8 5.7h3v2.6H8zM14 5.7h3v2.6h-3zM5 8.3h3V11H5zM11 8.3h3V11h-3z" fill="currentColor"/></svg>Time Trial</button>
-      <button role="tab" id="modeDaily" aria-selected="false" aria-controls="game" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="13" r="2" fill="currentColor"/></svg>Daily</button>
-      <button role="tab" id="modeLevels" aria-selected="false" aria-controls="game" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h4v-5H3zM8 17h4V8H8zM13 17h4V3h-4z" fill="currentColor"/></svg>Levels</button>
-    </div>
     <div id="tryBar" hidden role="region" aria-label="Try mode">
       <span class="tl">Trying <b id="tryName"></b><small>Plain rings, nothing to lose. Fall off and you start again from the first ring.</small></span>
       <button id="tryMap" class="ghost"></button><button id="tryWear"></button><button id="tryDone" class="ghost">Done</button>
