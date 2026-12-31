@@ -5706,9 +5706,10 @@ function renderStore(){
   };
   if(stTab==='pow')$('#stGrid').innerHTML='<h3 class="sec">Power-ups</h3>'+STORE_ITEMS.map(itemCard).join('')+'<h3 class="sec">Bundles</h3>'+BUNDLES.map(itemCard).join('');
   if(stTab==='skin'){
-    const all=allSkins().filter(k=>!lockerMode||hasSkin(k[0])), gOf=k=>lockerMode?RAR_NAMES[rarOf(k[0])]:k[6],
-      GL=lockerMode?RAR_ORD.map(r=>RAR_NAMES[r]):['Classic',...COLLS];
-    if(lockerMode&&!['All',...GL].filter(c=>c==='All'||all.some(k=>gOf(k)===c)).includes(lkColl))lkColl='All';
+    // store and locker both group skins by rarity, rarest first (Legendary, Epic, Rare, Uncommon, Common)
+    const all=allSkins().filter(k=>!lockerMode||hasSkin(k[0])), gOf=k=>RAR_NAMES[rarOf(k[0])],
+      GL=RAR_ORD.map(r=>RAR_NAMES[r]);
+    {const ok=['All',...GL].filter(c=>c==='All'||all.some(k=>gOf(k)===c));if(lockerMode){if(!ok.includes(lkColl))lkColl='All'}else if(!ok.includes(stColl))stColl='All'}
     const cur=lockerMode?lkColl:stColl, groups=GL.filter(c=>(cur==='All'||c===cur)&&all.some(k=>gOf(k)===c));
     const card=k=>{const [id,name,,,,blurb]=k, wearing=S.skin===id, lock=isLocked(id), r=rarOf(id), pr=skinPrice(id), buy=!lock&&!ownSkin(id), ask=buyAsk==='skin:'+id, poor=buy&&S.coins<pr;
       if(buy)return '<div class="it ready skin r'+r+' forsale" data-pvs="skin:'+id+'">'+rarBadge(r)+'<canvas class="ic" width="112" height="112" data-pv="'+id+'" aria-hidden="true"></canvas><b>'+name+'</b><p>'+blurb+'</p>'+
@@ -5720,8 +5721,8 @@ function renderStore(){
         '<div class="btns"><button data-skin="'+id+'"'+(wearing||lock?' disabled':'')+' aria-label="'+name+', '+RAR_NAMES[r]+' skin: '+(lock?'locked. '+ACH[id].goal:wearing?'wearing':'wear')+'">'+(lock?'Locked':wearing?'Wearing':'Wear')+'</button>'+
         '<button class="try" data-try="skin:'+id+'" aria-label="Try '+name+' on plain rings">Try</button></div></div>'};
     $('#stChips').innerHTML=['All',...GL].filter(c=>c==='All'||all.some(k=>gOf(k)===c)).map(c=>'<button class="chip" data-coll="'+c+'" aria-pressed="'+(c===cur)+'">'+c+' <span>'+(c==='All'?all.length:all.filter(k=>gOf(k)===c).length)+'</span></button>').join('');
-    $('#stChips').setAttribute('aria-label',lockerMode?'Skin rarities':'Skin collections');
-    $('#stGrid').innerHTML=groups.map(g=>'<h3 class="sec">'+g+(g==='Achievements'&&!lockerMode?' <small>'+Object.keys(ACH).filter(id=>!isLocked(id)).length+' / '+Object.keys(ACH).length+' earned</small>':'')+'</h3>'+all.filter(k=>gOf(k)===g).map(card).join('')).join('');
+    $('#stChips').setAttribute('aria-label','Skin rarities');
+    $('#stGrid').innerHTML=groups.map(g=>'<h3 class="sec">'+g+'</h3>'+all.filter(k=>gOf(k)===g).map(card).join('')).join('');
     document.querySelectorAll('#stChips [data-coll]').forEach(b=>b.onclick=()=>{const c=b.dataset.coll;if(lockerMode)lkColl=c;else stColl=c;renderStore();$('#stGrid').scrollTop=0;document.querySelector('#stChips [data-coll="'+c+'"]')?.focus()});
   }
   if(stTab==='trail'){
