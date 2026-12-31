@@ -357,7 +357,7 @@ h1 .hp.flap svg{animation:hFlap .32s ease-in-out infinite alternate;transform-or
         <p>Climb forever. The game speeds up with every ring until ring 100, rings shrink, spikes move to nastier places and ring timers get shorter. Collect loops and power-ups as you go and chase your best score.</p>
         <ul>
           <li>Gold loops to spend in the store</li>
-          <li>Rare diamonds worth 100 points</li>
+          <li>Rare diamonds worth 100 loops</li>
           <li>Pick any of the 50 worlds</li>
           <li>Top scores go on a shared board</li>
         </ul>
@@ -577,7 +577,7 @@ h1 .hp.flap svg{animation:hFlap .32s ease-in-out infinite alternate;transform-or
     ['Recharge','The mint bubble refills Rebound instantly.',pc('#bdf2e1','<path d="M16 14v16M20 28l5-8 5 6" fill="none" stroke="#bdf2e1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')],
     ['Magnet','The pink bubble pulls nearby loops to Loopy for 8 seconds.',pc('#ff9ecb','<path d="M15 21a7 7 0 0 0 14 0v-6M15 21v-6" fill="none" stroke="#ff9ecb" stroke-width="3.2" stroke-linecap="round"/>')],
     ['Hourglass','The lilac bubble halves the game speed for 6 seconds, ring timers included.',pc('#cfc4ff','<path d="M15 12h14L15 32h14z" fill="none" stroke="#cfc4ff" stroke-width="3" stroke-linejoin="round"/>')],
-    ['Diamonds','Rare, on small dashed rings off the path. Worth 100 points.',pc('#b9f3ff','<path d="M12 19l5-6h10l5 6-10 13z" fill="#7fe3ff"/><path d="M12 19h20" stroke="#fff" stroke-width="1.5"/>')]
+    ['Diamonds','Rare, on small dashed rings off the path. Worth 100 loops.',pc('#b9f3ff','<path d="M12 19l5-6h10l5 6-10 13z" fill="#7fe3ff"/><path d="M12 19h20" stroke="#fff" stroke-width="1.5"/>')]
   ];
   document.getElementById('pows').innerHTML=pows.map(([n,d,i])=>`<div class="pow">${i}<b>${n}</b><p>${d}</p></div>`).join('');
 
