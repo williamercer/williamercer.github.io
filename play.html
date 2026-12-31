@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loophole</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%2338c4a4' stroke-width='6'/%3E%3Ccircle cx='32' cy='34' r='19' fill='%23d4472a'/%3E%3Ccircle cx='30' cy='31' r='17' fill='%23ff7a59'/%3E%3Ccircle cx='37' cy='28' r='7' fill='%23fff'/%3E%3Ccircle cx='39' cy='28' r='3.6' fill='%231b1830'/%3E%3Ccircle cx='21' cy='23' r='3.5' fill='%23fff' fill-opacity='.55'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%2338c4a4' stroke-width='6'/%3E%3Ccircle cx='32' cy='34' r='19' fill='%23d4472a'/%3E%3Ccircle cx='30' cy='31' r='17' fill='%23ff7a59'/%3E%3Ccircle cx='37' cy='30' r='7' fill='%23fff'/%3E%3Ccircle cx='39' cy='30' r='3.6' fill='%231b1830'/%3E%3Cg transform='rotate(-12 30 18)'%3E%3Cpath d='M16 18C18 8 24 1 33 1C42 1 49 6 54 13L49 16C46 11 42 9 39 10C42 12 44 15 45 18z' fill='%23e0243a'/%3E%3Cpath d='M14 17C22 14 36 14 46 18' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='53' cy='15' r='5.5' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:search" content="Loophole is a one-tap arcade game where a small round creature orbits rings and you tap to fling it onto the next one, collecting loops and rare diamonds, jumping spikes and beating ring timers. Play Endless or race a fixed Time Trial course to a checkered finish line for a shared fastest-times board, buy power-ups in a store, and unlock the Loophole+ perks. Twenty-seven maps, all free: an underwater ocean with hungry sea creatures, deep space with moons and a UFO, a green forest of round branches with vines, frogs, sloths and birds, where a hawk swoops in, and a sunset desert of sandstone rings with pyramids, blowing dunes, camels and tumbleweeds, where a sandworm leaps across the screen, plus an Arctic sea with a walrus, a volcano with a fire bird, a neon city at night with an alley cat, a candy land with a gummy worm and a haunted hill with a ghost, plus a Christmas village where a flying sleigh scoops Loopy up, an Easter meadow with a fox a Greek seaside village with a seagull and snowy mountains with a yeti, plus a pumpkin patch, an autumn orchard, a love garden, Lunar New Year, a jungle temple, a Japanese garden, a safari savanna, Venice canals, a fairy kingdom, a pirate cove, a dinosaur valley, a cloud kingdom, a toy room and a mineshaft, each with its own creature. Like an orbit-hopping mobile game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -94,7 +94,7 @@ html.plus-on h1 .crown{display:block;position:absolute;left:-.12em;top:-.36em;wi
 #store .it button.use[aria-pressed=true]{background:#ffffff26;color:var(--mint)}
 #store .sttabs{display:flex;gap:8px;margin:12px 20px 0}
 #store .sttabs [role=tab]{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;background:#ffffff10;color:var(--mute);border-radius:999px;min-height:42px;padding:0 14px;font-size:15px}
-#store .sttabs [role=tab] svg{width:16px;height:16px}
+#store .sttabs [role=tab] svg{width:16px;height:16px;flex:none}
 #store .sttabs [role=tab][aria-selected=true]{background:var(--gold);color:#2b1a00}
 #store .sttabs .n{font-size:12px;font-weight:800;background:#0000001f;border-radius:999px;padding:1px 7px}
 #store .grid{touch-action:pan-y}
@@ -474,7 +474,7 @@ html[data-map=lights] #map i{background:#ffc84a;box-shadow:0 0 8px #ffc84a}
 #mapPv .mpvBtns button:disabled{opacity:.55;cursor:default}#mapPv .mpvBtns button.ask{background:var(--gold);color:#2b1a00}#mapPv #mpvClose{background:#ffffff1a;color:var(--ink)}
 @media (max-width:640px){#mapPv{padding:10px}#mapPv .mpvBox{flex-direction:column;align-items:center;padding:12px;gap:10px;max-height:calc(100vh - 20px);overflow:auto}#mpvCv{height:min(58vh,600px)}#mapPv .mpvInfo{width:100%;gap:6px}#mpvName{font-size:22px}#mpvBlurb{font-size:13px}#mapPv .mpvBtns{flex-direction:row}#mapPv .mpvBtns button{flex:1;min-height:42px;font-size:15px}}
 #store .rar.new{background:#7be08f}
-@media (max-width:480px){#store .sttabs{gap:5px}#store .sttabs [role=tab]{padding:0 4px;font-size:13px;gap:4px}#store .sttabs [role=tab] svg{width:13px;height:13px}#store.tab-map .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#store .it.mapc p{display:none}}
+@media (max-width:480px){#store .sttabs{gap:5px}#store .sttabs [role=tab]{flex:1 1 auto;padding:0 6px;font-size:13px;gap:4px}#store .sttabs [role=tab] svg{width:13px;height:13px}#store.tab-map .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#store .it.mapc p{display:none}}
 h1 .ring .cr{display:none}
 html[data-map=space] h1 .ring circle:nth-of-type(1){stroke:#1f8fcf}
 html[data-map=space] h1 .ring circle:nth-of-type(2){stroke:#3ad8ff}
