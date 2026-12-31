@@ -31,7 +31,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:
 nav{position:sticky;top:0;z-index:5;background:#0a272cee;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff12}
 nav .wrap{display:flex;align-items:center;gap:22px;padding:10px max(5vw,16px);flex-wrap:wrap}
 .logo{display:flex;align-items:center;font:700 28px Fredoka,sans-serif;text-decoration:none;letter-spacing:.5px}
-.logo svg{width:24px;height:24px;margin:0 1px}
+
 .links{display:flex;gap:18px;flex-wrap:wrap;margin-right:auto}
 .links a{color:var(--mute);text-decoration:none;font-weight:800;font-size:15px;padding:8px 2px}
 .links a:hover{color:var(--ink)}
@@ -42,7 +42,14 @@ nav .btn{min-height:44px;font-size:16px;padding:0 18px}
 .hero{background:linear-gradient(180deg,var(--night) 0%,#1a2a5a 34%,#155160 60%,var(--sea) 100%);padding-bottom:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(56px,9vw,104px);letter-spacing:1px;display:flex;align-items:center;flex-wrap:wrap}
-.hero h1 svg{width:.82em;height:.82em;margin:0 .02em}
+/* logo just like the game's: spinning gold loops for the two o's and a tilted h */
+.hero h1>span,.logo>span{white-space:nowrap}
+.hero h1 .ring,.logo .ring{display:inline-block;width:.6em;height:.6em;margin:0 .02em;vertical-align:-.02em;animation:spin 3.2s ease-in-out infinite}
+.hero h1 .ring+.ring,.logo .ring+.ring{animation-delay:-1.6s}
+.hero h1 .ring svg,.logo .ring svg{display:block;width:100%;height:100%;overflow:visible;margin:0}
+.hero h1 .tilt,.logo .tilt{display:inline-block;transform:rotate(-8deg)}
+@keyframes spin{0%,70%,100%{transform:scaleX(1)}85%{transform:scaleX(.25)}}
+@media(prefers-reduced-motion:reduce){.hero h1 .ring,.logo .ring{animation:none}}
 .hero .tag{font:700 clamp(22px,2.6vw,30px)/1.2 Fredoka,sans-serif;color:var(--mint);margin-top:10px}
 .hero .lede{color:#d6ece6}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
@@ -229,7 +236,7 @@ h1 .hp.flap svg{animation:hFlap .32s ease-in-out infinite alternate;transform-or
 
 <nav aria-label="Site">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Loophole home">L<svg aria-hidden="true"><use href="#goldO"/></svg><svg aria-hidden="true"><use href="#goldO"/></svg>phole</a>
+    <a class="logo" href="#top" aria-label="Loophole home"><span aria-hidden="true">L<span class="ring"><svg aria-hidden="true" viewBox="0 0 40 40"><use href="#goldO"/></svg></span><span class="ring"><svg aria-hidden="true" viewBox="0 0 40 40"><use href="#goldO"/></svg></span>p<span class="tilt">h</span>ole</span></a>
     <div class="links">
       <a href="#how">How to play</a>
       <a href="#modes">Modes</a>
@@ -246,7 +253,7 @@ h1 .hp.flap svg{animation:hFlap .32s ease-in-out infinite alternate;transform-or
 <header class="band hero" id="top">
   <div class="wrap">
     <div>
-      <h1 aria-label="Loophole">L<svg aria-hidden="true"><use href="#goldO"/></svg><svg aria-hidden="true"><use href="#goldO"/></svg>phole</h1>
+      <h1 aria-label="Loophole"><span aria-hidden="true">L<span class="ring"><svg aria-hidden="true" viewBox="0 0 40 40"><use href="#goldO"/></svg></span><span class="ring"><svg aria-hidden="true" viewBox="0 0 40 40"><use href="#goldO"/></svg></span>p<span class="tilt">h</span>ole</span></h1>
       <p class="tag">Orbit, fling, latch. One tap is all it takes.</p>
       <p class="lede">Loopy circles a glowing ring on its own. You choose the moment to let go, and it flies off in a straight line toward the next ring. Climb as high as you can, jump the spikes, beat the ring timers and keep away from what lurks below. Then race the clock, take on the daily challenge, or work through 5,000 levels across 50 worlds.</p>
       <div class="cta">
