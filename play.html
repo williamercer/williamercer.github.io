@@ -2328,16 +2328,16 @@ function drawPoleRing(x,y,r,seed,active,ahead){
   for(let k=0;k<4;k++){const [bx,by]=onRing(x,y,r,k*Math.PI/2+seed,0);ctx.fillStyle='#f2c24a';ctx.beginPath();ctx.arc(bx,by,3.6,0,TAU);ctx.fill();ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.arc(bx-1,by-1,1.2,0,TAU);ctx.fill()}
   hilite(x,y,r,.5);
 }
-function drawPigeon(x,y,s,f,o){ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+function drawFlockPigeon(x,y,s,f,o){ctx.save();ctx.translate(x,y);ctx.scale(s,s);
   ctx.fillStyle='#8a8a9a';ctx.beginPath();ctx.ellipse(-4,0,14,8,0,0,TAU);ctx.fill();ctx.beginPath();ctx.moveTo(-14,0);ctx.lineTo(-26,-4);ctx.lineTo(-26,5);ctx.closePath();ctx.fill();
   ctx.fillStyle='#6a6a7a';ctx.beginPath();ctx.moveTo(-6,-2);ctx.quadraticCurveTo(-10,-22*f,-24,-20*f);ctx.lineTo(4,-2);ctx.fill();
   ctx.fillStyle='#5a9a8a';ctx.beginPath();ctx.ellipse(6,-2,6,5,0,0,TAU);ctx.fill();ctx.fillStyle='#7a7a8a';ctx.beginPath();ctx.arc(11,-5,5,0,TAU);ctx.fill();
   ctx.fillStyle='#ff8a2a';ctx.beginPath();ctx.arc(12,-6,1.6,0,TAU);ctx.fill();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(12.4,-6,.8,0,TAU);ctx.fill();
   ctx.fillStyle='#e8c0a0';ctx.beginPath();ctx.moveTo(15,-5-o*2);ctx.lineTo(20,-4);ctx.lineTo(15,-3+o*2);ctx.fill();ctx.restore()}
 function drawPigeons(pr,t){const o=pr.open;
-  for(const [dx,dy,s,ph] of [[-70,-34,.9,1],[-80,30,.85,2],[-40,-14,1,3],[-46,22,1,4],[-110,0,.8,5]])drawPigeon(dx,dy,s,Math.sin(t*16+ph),0);
+  for(const [dx,dy,s,ph] of [[-70,-34,.9,1],[-80,30,.85,2],[-40,-14,1,3],[-46,22,1,4],[-110,0,.8,5]])drawFlockPigeon(dx,dy,s,Math.sin(t*16+ph),0);
   // the lead pigeon carries a little string net to scoop Loopy up
-  drawPigeon(-12,4,1.4,Math.sin(t*16),o);
+  drawFlockPigeon(-12,4,1.4,Math.sin(t*16),o);
   ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-40,-14);ctx.lineTo(8,4);ctx.lineTo(-46,22);ctx.stroke();
 }
 
@@ -2828,7 +2828,7 @@ function drawCarnivalBack(t){
   for(const b of CARN.balloons){const y=H+40-wrapY(t*b.sp+b.ph,H+120),x=b.x+Math.sin(t+b.ph)*10;ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y+12);ctx.quadraticCurveTo(x+4,y+24,x,y+36);ctx.stroke();ctx.fillStyle=['#ff5a7a','#ffd23f','#5ad8ff','#8aff7a'][b.c];ctx.beginPath();ctx.ellipse(x,y,9,12,0,0,TAU);ctx.fill();ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(x-3,y-4,2.4,0,TAU);ctx.fill()}
   sides(CARN.bulbs,cam,(b,y,sx,d)=>{ctx.fillStyle=b.k%2?'#ff5a7a':'#fff';ctx.beginPath();ctx.moveTo(sx,y-14);ctx.lineTo(sx+d*b.len*.5,y);ctx.lineTo(sx,y+14);ctx.fill()});
 }
-function drawHoopRing(x,y,r,seed,active,ahead,t){
+function drawTossRing(x,y,r,seed,active,ahead,t){
   ringBase(x,y,r,active,'rgba(0,0,0,.35)','rgba(255,220,120,.4)','rgba(255,230,200,A)');
   const n=Math.max(8,Math.round(r/5)*2),a0=seed;ctx.lineWidth=11;for(let i=0;i<n;i++){ctx.strokeStyle=i%2?(ahead?'#c8c0c8':'#ffffff'):(ahead?'#a8283a':'#ff3a5a');ctx.beginPath();ctx.arc(x,y,r,a0+i/n*TAU,a0+(i+1)/n*TAU+.01);ctx.stroke()}
   hilite(x,y,r,.6);
@@ -2994,7 +2994,7 @@ function drawMarsBack(t){
   sides(MARS.ants,cam,(b,y,sx,d)=>{ctx.strokeStyle='#c8c8d0';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx,y);ctx.lineTo(sx+d*b.len*.5,y);ctx.lineTo(sx+d*b.len*.5,y-20);ctx.stroke();ctx.fillStyle='#e8e8f0';ctx.beginPath();ctx.arc(sx+d*b.len*.5,y-22,6,Math.PI*.9,Math.PI*2.1);ctx.fill();if(Math.sin(t*3+b.ph)>0){ctx.fillStyle='#ff3a3a';ctx.beginPath();ctx.arc(sx+d*b.len*.5,y-30,2,0,TAU);ctx.fill()}});
   motes(t,cam,'rgba(255,180,130,.7)',4,.6,30);
 }
-function drawWheelRing(x,y,r,seed,active,ahead,t){
+function drawRoverRing(x,y,r,seed,active,ahead,t){
   ringBase(x,y,r,active,'rgba(40,10,0,.4)','rgba(255,200,160,.4)','rgba(255,200,170,A)',14);
   ringStroke(x,y,r,14,ahead?'#3a3a44':'#4a4a58');const n=Math.max(10,Math.round(r/4)),a0=seed+t*(active?1:0);ctx.fillStyle=ahead?'#2a2a32':'#2e2e38';
   for(let i=0;i<n;i++){const a=a0+i/n*TAU;ctx.save();ctx.translate(...onRing(x,y,r,a,5));ctx.rotate(a);ctx.fillRect(-2,-4,5,8);ctx.restore()}
@@ -3422,7 +3422,7 @@ function drawMole(pr,t){
 }
 
 // the newest maps' scenery and ring painters
-const MAP_DRAW={pumpkin:[drawPumpkinBack,drawJackRing],autumn:[drawAutumnBack,drawAppleRing],valentine:[drawValentineBack,drawRoseRing],lunar:[drawLunarBack,drawLanternRing],jungle:[drawJungleBack,drawTempleRing],japan:[drawJapanBack,drawBambooRing],savanna:[drawSavannaBack,drawBasketRing],venice:[drawVeniceBack,drawPoleRing],fairy:[drawFairyBack,drawFairyRing],pirate:[drawPirateBack,drawWheelRing],dino:[drawDinoBack,drawBoneRing],cloud:[drawCloudBack,drawRainbowRing],toy:[drawToyBack,drawHoopRing],mine:[drawMineBack,drawCartWheelRing],bayou:[drawBayouBack,drawLilyRing],steam:[drawSteamBack,drawCogRing],atlantis:[drawAtlantisBack,drawRuneRing],alien:[drawAlienBack,drawCrystalRing],shroom:[drawShroomBack,drawCapRing],carnival:[drawCarnivalBack,drawHoopRing],bakery:[drawBakeryBack,drawBagelRing],library:[drawLibraryBack,drawBrassRing],viking:[drawVikingBack,drawShieldRing],west:[drawWestBack,drawLassoRing],mars:[drawMarsBack,drawWheelRing],bugs:[drawBugsBack,drawDewRing],clock:[drawClockBack,drawClockRing],rock:[drawRockBack,drawVinylRing],castle:[drawCastleBack,drawJoustRing],station:[drawStationBack,drawDockRing],arcade:[drawArcadeBack,drawPixelRing],paper:[drawPaperBack,drawFoldRing],lab:[drawLabBack,drawCoilRing],hive:[drawHiveBack,drawHexRing],tornado:[drawTornadoBack,drawVaneRing],outback:[drawOutbackBack,drawBoomerangRing],lights:[drawLightsBack,drawLampRing]};
+const MAP_DRAW={pumpkin:[drawPumpkinBack,drawJackRing],autumn:[drawAutumnBack,drawAppleRing],valentine:[drawValentineBack,drawRoseRing],lunar:[drawLunarBack,drawLanternRing],jungle:[drawJungleBack,drawTempleRing],japan:[drawJapanBack,drawBambooRing],savanna:[drawSavannaBack,drawBasketRing],venice:[drawVeniceBack,drawPoleRing],fairy:[drawFairyBack,drawFairyRing],pirate:[drawPirateBack,drawWheelRing],dino:[drawDinoBack,drawBoneRing],cloud:[drawCloudBack,drawRainbowRing],toy:[drawToyBack,drawHoopRing],mine:[drawMineBack,drawCartWheelRing],bayou:[drawBayouBack,drawLilyRing],steam:[drawSteamBack,drawCogRing],atlantis:[drawAtlantisBack,drawRuneRing],alien:[drawAlienBack,drawCrystalRing],shroom:[drawShroomBack,drawCapRing],carnival:[drawCarnivalBack,drawTossRing],bakery:[drawBakeryBack,drawBagelRing],library:[drawLibraryBack,drawBrassRing],viking:[drawVikingBack,drawShieldRing],west:[drawWestBack,drawLassoRing],mars:[drawMarsBack,drawRoverRing],bugs:[drawBugsBack,drawDewRing],clock:[drawClockBack,drawClockRing],rock:[drawRockBack,drawVinylRing],castle:[drawCastleBack,drawJoustRing],station:[drawStationBack,drawDockRing],arcade:[drawArcadeBack,drawPixelRing],paper:[drawPaperBack,drawFoldRing],lab:[drawLabBack,drawCoilRing],hive:[drawHiveBack,drawHexRing],tornado:[drawTornadoBack,drawVaneRing],outback:[drawOutbackBack,drawBoomerangRing],lights:[drawLightsBack,drawLampRing]};
 // which background and ring to draw for each map
 function drawBack(t){
   const T=th(), g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,T.sky[0]);g.addColorStop(1,T.sky[1]);
